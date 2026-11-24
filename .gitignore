@@ -24,3 +24,4 @@ reports/*
 .vscode/settings.json
 # Per-test coverage spike output
 traceability/out/
+*:Zone.Identifier

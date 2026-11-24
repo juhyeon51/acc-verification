@@ -14,7 +14,15 @@ PYTEST      ?= pytest
 PYTEST_ARGS ?=
 GCOVR       ?= gcovr
 
-.PHONY: build test lint coverage check clean env
+.PHONY: build test lint coverage check clean env build-trace trace trace-b clean-trace
+
+# Per-test coverage spike (decision 001). Kept outside build/ on purpose:
+# `make coverage` scans build/ recursively and would pick up these .gcno files.
+TRACE_DIR  := build-trace
+TRACE_LIB  := $(TRACE_DIR)/libhello.so
+TRACE_OBJS := $(TRACE_DIR)/hello.o $(TRACE_DIR)/gcov_control.o
+# Measurement-tool C code lives outside src/ (src/ = product code only).
+TRACE_CSRC := traceability/csrc
 
 build: $(LIB)
 
@@ -64,6 +72,34 @@ env:
 	@cppcheck --version
 	@$(PYTHON) --version
 	@$(PYTEST) --version
+
+# --- Per-test coverage (traceability spike, decision 001) -------------------
+# Coverage build that also exposes cov_reset()/cov_dump() (method B).
+build-trace: $(TRACE_LIB)
+
+$(TRACE_LIB): $(TRACE_OBJS)
+	$(CC) $(LDFLAGS) -o $@ $^
+
+$(TRACE_DIR)/hello.o: $(SRC_DIR)/hello.c $(SRC_DIR)/hello.h
+	@mkdir -p $(TRACE_DIR)
+	$(CC) $(CFLAGS) -DACC_GCOV_CONTROL -c -o $@ $<
+
+$(TRACE_DIR)/gcov_control.o: $(TRACE_CSRC)/gcov_control.c $(TRACE_CSRC)/gcov_control.h
+	@mkdir -p $(TRACE_DIR)
+	$(CC) $(CFLAGS) -DACC_GCOV_CONTROL -c -o $@ $<
+
+# Method A: one pytest process per test.
+trace: build
+	$(PYTHON) traceability/per_test_coverage.py
+
+# Method B: one pytest process, gcov reset/dump around each test.
+# The script rebuilds build-trace/ itself (make -B), since `make clean`
+# deletes .gcno files everywhere but leaves the .o/.so there.
+trace-b:
+	$(PYTHON) traceability/per_test_coverage_b.py
+
+clean-trace:
+	rm -rf $(TRACE_DIR)
 
 clean:
 	rm -rf $(BUILD_DIR) $(REPORT_DIR)

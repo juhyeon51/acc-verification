@@ -8,6 +8,7 @@
 - src/: 단순화된 ACC의 C 구현. 핵심은 순수 함수 acc_step().
 - 요구사항: requirements/acc_requirements.yaml (ID: REQ-ACC-NNN)
 - Python에서 ctypes로 build/libacc.so를 호출해 테스트한다.
+- src/에는 검증 대상 제품 코드만 둔다. 측정 도구용 C 코드(예: gcov 제어 래퍼)는 traceability/csrc/에 둔다.
 
 ## 명령
 - 빌드: make build / 커버리지: make coverage / 정적분석: make lint

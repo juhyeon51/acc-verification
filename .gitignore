@@ -9,6 +9,7 @@ __pycache__/
 
 # C 빌드/커버리지 산출물
 build/
+build-trace/
 *.o
 *.so
 *.gcda
@@ -21,3 +22,5 @@ reports/*
 
 # 에디터
 .vscode/settings.json
+# Per-test coverage spike output
+traceability/out/

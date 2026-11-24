@@ -1,9 +1,12 @@
 """ctypes wrapper for build/libhello.so."""
 
 import ctypes
+import os
 from pathlib import Path
 
-_LIB_PATH = Path(__file__).resolve().parent.parent / "build" / "libhello.so"
+_DEFAULT_LIB_PATH = Path(__file__).resolve().parent.parent / "build" / "libhello.so"
+# HELLO_LIB lets the per-test coverage spike load the build-trace/ variant.
+_LIB_PATH = Path(os.environ.get("HELLO_LIB", _DEFAULT_LIB_PATH))
 
 
 def _load_library() -> ctypes.CDLL:

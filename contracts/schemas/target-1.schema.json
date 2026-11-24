@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "target/1",
+  "title": "C1 부록: 대상 기술자 (C step 함수와 구조체 배치)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "name", "library", "functions", "structs"],
+  "properties": {
+    "format": {"const": "target/1"},
+    "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "library": {"type": "string", "description": "저장소 루트 기준 공유 라이브러리 경로"},
+    "functions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["init", "step"],
+      "properties": {
+        "init": {"type": "string", "description": "void init(State *s)"},
+        "step": {"type": "string", "description": "Output step(const State *prev, const Input *in, State *next)"}
+      }
+    },
+    "sizeof": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "size_t f(void) 형태의 크기 확인 함수. 있으면 러너가 ctypes 구조체 크기와 비교한다.",
+      "properties": {
+        "input": {"type": "string"}, "state": {"type": "string"}, "output": {"type": "string"}
+      }
+    },
+    "period_s": {"type": "number", "exclusiveMinimum": 0},
+    "enums": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "propertyNames": {"pattern": "^[A-Z][A-Z0-9_]*$"},
+        "additionalProperties": {"type": "integer"}
+      }
+    },
+    "structs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input", "state", "output"],
+      "properties": {
+        "input": {"$ref": "#/$defs/fields"},
+        "state": {"$ref": "#/$defs/fields"},
+        "output": {"$ref": "#/$defs/fields"}
+      }
+    }
+  },
+  "$defs": {
+    "fields": {
+      "type": "array",
+      "minItems": 1,
+      "description": "C 선언 순서 그대로",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "type"],
+        "properties": {
+          "name": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+          "type": {"enum": ["double", "float", "bool", "int8", "int16", "int32", "int64", "uint8", "uint16", "uint32", "uint64"]},
+          "enum": {"type": "string"}
+        }
+      }
+    }
+  }
+}

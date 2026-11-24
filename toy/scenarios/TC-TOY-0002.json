@@ -1,0 +1,52 @@
+{
+  "format": "scenario/1",
+  "id": "TC-TOY-0002",
+  "title": "저온에서 가열 시작, 출력은 주기당 0.1씩 1.0으로 수렴, 고온에서 IDLE로 돌아와 0으로 수렴",
+  "target": "toy_thermo",
+  "verifies": ["REQ-TOY-003", "REQ-TOY-004", "REQ-TOY-005"],
+  "origin": "human",
+  "defaults": {
+    "temp": 20.0, "set_point": 20.0, "sensor_valid": true,
+    "btn_on": false, "btn_off": false
+  },
+  "steps": [
+    {"pulse": {"btn_on": true}, "expect": [{"out": "mode", "eq": "IDLE"}]},
+    {
+      "note": "set_point - HYST 경계 바로 바깥(19.4 < 19.5)",
+      "in": {"temp": 19.4},
+      "expect": [
+        {"out": "mode", "eq": "HEATING", "req": "REQ-TOY-003"},
+        {"out": "power", "in": [0.0, 0.1], "req": "REQ-TOY-005"}
+      ]
+    },
+    {
+      "note": "12주기 동안 가열 유지: 매 주기 수렴 조건, 마지막에는 1.0 도달",
+      "repeat": 12,
+      "expect": [
+        {"out": "mode", "eq": "HEATING"},
+        {"out": "power", "converge": {"to": 1.0, "rate": 0.1}, "req": "REQ-TOY-005"},
+        {"expr": "abs(out.power - prev.power) <= 0.1 + 1e-9", "req": "REQ-TOY-005"}
+      ],
+      "expect_last": [
+        {"out": "power", "eq": 1.0}
+      ]
+    },
+    {
+      "note": "set_point + HYST 경계 바로 바깥",
+      "in": {"temp": 20.6},
+      "expect": [
+        {"out": "mode", "eq": "IDLE", "req": "REQ-TOY-004"},
+        {"out": "power", "eq": 0.9, "req": "REQ-TOY-005"}
+      ]
+    },
+    {
+      "repeat": 15,
+      "expect": [
+        {"out": "power", "converge": {"to": 0.0, "rate": 0.1}, "req": "REQ-TOY-005"}
+      ],
+      "expect_eventually": [
+        {"out": "power", "eq": 0.0}
+      ]
+    }
+  ]
+}

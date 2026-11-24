@@ -1,0 +1,37 @@
+{
+  "format": "target/1",
+  "name": "toy_thermo",
+  "library": "build-toy/libthermo.so",
+  "functions": {
+    "init": "thermo_init",
+    "step": "thermo_step"
+  },
+  "sizeof": {
+    "input": "thermo_sizeof_input",
+    "state": "thermo_sizeof_state",
+    "output": "thermo_sizeof_output"
+  },
+  "period_s": 1.0,
+  "enums": {
+    "ThermoMode": {"OFF": 0, "IDLE": 1, "HEATING": 2, "FAULT": 3}
+  },
+  "structs": {
+    "input": [
+      {"name": "temp", "type": "double"},
+      {"name": "set_point", "type": "double"},
+      {"name": "sensor_valid", "type": "bool"},
+      {"name": "btn_on", "type": "bool"},
+      {"name": "btn_off", "type": "bool"}
+    ],
+    "state": [
+      {"name": "mode", "type": "int32", "enum": "ThermoMode"},
+      {"name": "power", "type": "double"},
+      {"name": "invalid_count", "type": "int32"}
+    ],
+    "output": [
+      {"name": "mode", "type": "int32", "enum": "ThermoMode"},
+      {"name": "power", "type": "double"},
+      {"name": "fault", "type": "bool"}
+    ]
+  }
+}

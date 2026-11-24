@@ -1,0 +1,36 @@
+{
+  "format": "scenario/1",
+  "id": "TC-TOY-0001",
+  "title": "OFF에서 ON 버튼을 누르면 같은 주기에 IDLE",
+  "target": "toy_thermo",
+  "verifies": ["REQ-TOY-001"],
+  "origin": "human",
+  "defaults": {
+    "temp": 20.0, "set_point": 20.0, "sensor_valid": true,
+    "btn_on": false, "btn_off": false
+  },
+  "steps": [
+    {
+      "note": "아무것도 누르지 않으면 OFF 유지",
+      "repeat": 3,
+      "expect": [
+        {"out": "mode", "eq": "OFF"},
+        {"out": "power", "eq": 0.0}
+      ]
+    },
+    {
+      "note": "ON 펄스",
+      "pulse": {"btn_on": true},
+      "expect": [
+        {"out": "mode", "eq": "IDLE", "req": "REQ-TOY-001"}
+      ]
+    },
+    {
+      "note": "펄스가 끝나도 IDLE 유지 (온도가 히스테리시스 안쪽)",
+      "repeat": 5,
+      "expect": [
+        {"out": "mode", "eq": "IDLE"}
+      ]
+    }
+  ]
+}

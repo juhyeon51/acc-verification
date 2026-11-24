@@ -1,0 +1,92 @@
+# 장난감 온도 조절기 요구사항 — 도구 개발·시험용
+# 형식은 requirements/requirements.yaml(v0.2)의 필드 구성을 흉내 낸 것이다.
+# 실제 요구사항 형식이 바뀌어도 이 파일은 고치지 않아도 된다: 파이프라인은 로더 결과(C3)만 쓴다.
+# 수치 기호: HYST = 0.5 °C, DP_MAX = 0.1/주기, INVALID_LIMIT = 3주기 (thermo.h)
+meta:
+  document: toy-thermostat-requirements
+  version: "0.1"
+  allocation: toy/thermo.c
+
+requirements:
+  - id: REQ-TOY-001
+    title: ON 버튼으로 대기 진입
+    type: functional
+    safety_goal: []
+    asil: QM
+    status: accepted
+    text: >
+      mode가 OFF이고 btn_on이 true이며 btn_off가 false이면, 같은 주기에 mode를 IDLE로 전환해야 한다.
+    inputs: [btn_on, btn_off]
+    outputs: [mode]
+
+  - id: REQ-TOY-002
+    title: OFF 버튼으로 즉시 정지
+    type: safety
+    safety_goal: [SG-T1]
+    asil: B
+    status: accepted
+    text: >
+      btn_off가 true이면, 모드와 관계없이 같은 주기에 mode를 OFF로 전환하고 power = 0.0, fault = false를
+      출력해야 한다. 이 요구사항은 다른 모든 요구사항보다 우선한다.
+    inputs: [btn_off]
+    outputs: [mode, power, fault]
+
+  - id: REQ-TOY-003
+    title: 저온 시 가열 시작
+    type: functional
+    safety_goal: []
+    asil: QM
+    status: accepted
+    text: >
+      mode가 IDLE이고 sensor_valid가 true이며 temp < set_point - HYST이면, 같은 주기에 mode를 HEATING으로
+      전환해야 한다.
+    inputs: [temp, set_point, sensor_valid]
+    outputs: [mode]
+
+  - id: REQ-TOY-004
+    title: 고온 시 가열 중지
+    type: safety
+    safety_goal: [SG-T2]
+    asil: A
+    status: accepted
+    text: >
+      mode가 HEATING이고 sensor_valid가 true이며 temp > set_point + HYST이면, 같은 주기에 mode를 IDLE로
+      전환해야 한다.
+    inputs: [temp, set_point, sensor_valid]
+    outputs: [mode]
+
+  - id: REQ-TOY-005
+    title: 출력 변화율 제한과 즉시 차단
+    type: safety
+    safety_goal: [SG-T2]
+    asil: A
+    status: accepted
+    text: >
+      mode가 HEATING이면 power는 1.0으로, IDLE이면 0.0으로 수렴해야 하며, 주기당 변화량은 DP_MAX를 넘지
+      않아야 한다. mode가 OFF 또는 FAULT이면 같은 주기에 power = 0.0을 출력해야 한다.
+    inputs: [mode]
+    outputs: [power]
+
+  - id: REQ-TOY-006
+    title: 센서 고장 검출
+    type: safety
+    safety_goal: [SG-T2]
+    asil: B
+    status: accepted
+    text: >
+      mode가 IDLE 또는 HEATING일 때 sensor_valid가 INVALID_LIMIT 주기 연속으로 false이면, 그 주기에
+      mode를 FAULT로 전환하고 fault = true, power = 0.0을 출력해야 한다. 연속 횟수가 INVALID_LIMIT 미만인
+      동안에는 mode를 유지해야 한다.
+    inputs: [sensor_valid]
+    outputs: [mode, fault, power]
+
+  - id: REQ-TOY-007
+    title: 고장 상태 유지
+    type: safety
+    safety_goal: [SG-T2]
+    asil: B
+    status: accepted
+    text: >
+      mode가 FAULT이면 btn_off가 true가 될 때까지 mode를 FAULT로 유지해야 한다. btn_on은 무시한다.
+    inputs: [btn_on, btn_off]
+    outputs: [mode]

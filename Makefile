@@ -14,7 +14,7 @@ PYTEST      ?= pytest
 PYTEST_ARGS ?=
 GCOVR       ?= gcovr
 
-.PHONY: build test lint coverage check clean env build-trace trace trace-b clean-trace
+.PHONY: build test lint coverage check clean env build-trace trace trace-b clean-trace lint-tools
 
 # Per-test coverage spike (decision 001). Kept outside build/ on purpose:
 # `make coverage` scans build/ recursively and would pick up these .gcno files.
@@ -56,12 +56,19 @@ coverage:
 lint:
 	cppcheck --enable=warning,style,performance,portability --error-exitcode=1 --std=c11 $(SRC_DIR)/
 
+# Measurement-tool C code (decision 001): a bug here would taint every
+# experiment result, so lint it both without and with ACC_GCOV_CONTROL.
+lint-tools:
+	cppcheck --enable=warning,style,performance,portability --error-exitcode=1 --std=c11 -UACC_GCOV_CONTROL $(TRACE_CSRC)/
+	cppcheck --enable=warning,style,performance,portability --error-exitcode=1 --std=c11 -DACC_GCOV_CONTROL $(TRACE_CSRC)/
+
 # Each recipe line runs only after the previous one succeeds, so the order
 # holds even under `make -j`; any failure stops the chain immediately.
 check:
 	$(MAKE) clean
 	$(MAKE) build
 	$(MAKE) lint
+	$(MAKE) lint-tools
 	$(MAKE) test
 	$(MAKE) coverage
 

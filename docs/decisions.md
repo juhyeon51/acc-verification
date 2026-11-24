@@ -99,7 +99,7 @@ pytest는 모든 테스트를 한 프로세스에서 실행하고, gcov는 프�
   2. 제품 코드와 측정 장치를 디렉터리로 분리하면, ACC 코드에 `@implements` 태그가 붙는 범위가 명확해진다.
 - 위치를 옮긴 뒤 별도 exclude 없이 `--filter src/`만으로 래퍼가 테스트별 JSON에서 빠진다(확인 완료). 그래서 plugin의 `--exclude src/gcov_control.c`는 삭제했다.
 - 옮긴 뒤 `make check`, `make trace`, `make trace-b`를 다시 실행했다. 테스트별 JSON이 이전과 완전히 같았고, 모든 검사(union, leave-one-out, A=B)를 통과했다.
-- 남은 점: `make lint`는 `src/`만 검사하므로 `traceability/csrc/`는 cppcheck 대상이 아니다. 지금은 -Wall -Wextra 경고 0개로만 관리한다.
+- 측정 도구 C 코드도 lint 대상이다. 측정 도구의 버그는 실험 결과 전체를 오염시키기 때문이다. `make lint-tools`가 `traceability/csrc/`를 `ACC_GCOV_CONTROL` 매크로 없음/있음 두 경우로 cppcheck 검사하고, `make check`에서 `lint` 다음에 실행된다.
 
 ### 방법 A의 문제점
 - 테스트 하나에 약 0.24 s의 프로세스·pytest 초기화 비용이 들어 테스트 수에 비례해 늘어난다.

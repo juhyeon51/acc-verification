@@ -1,0 +1,23 @@
+# 비밀 정보
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# C 빌드/커버리지 산출물
+build/
+*.o
+*.so
+*.gcda
+*.gcno
+*.gcov
+
+# 생성되는 리포트
+reports/*
+!reports/.gitkeep
+
+# 에디터
+.vscode/settings.json

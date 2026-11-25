@@ -79,6 +79,14 @@ def test_requirement_set_basic():
         Requirement(id="REQ-TOY-003", title="t", text="x", kind="safety", asil="E", status="accepted")
 
 
+def test_requirement_kind_is_optional():
+    """YAML의 type 필드가 v0.3에서 바뀌거나 없어져도 객체를 만들 수 있어야 한다."""
+    r = Requirement(id="REQ-TOY-009", title="t", text="x", asil="QM", status="proposed")
+    assert r.kind is None
+    with pytest.raises(TypeError):     # 위치 인자 금지 (필드 순서 의존 방지)
+        Requirement("REQ-TOY-009", "t", "x", "QM", "proposed")
+
+
 # ---- C1, C4 스키마 ------------------------------------------------------
 
 def _validator(name):
@@ -95,6 +103,67 @@ def test_example_scenarios_match_schema(path):
     data = json.loads(path.read_text(encoding="utf-8"))
     v.validate(data)
     assert data["id"] == path.stem  # 파일 이름 = 시나리오 ID
+
+
+def _load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+SCENARIO_EXAMPLE = ROOT / "toy" / "scenarios" / "TC-TOY-0001.json"
+
+
+@pytest.mark.parametrize("field", ["format", "id", "target", "verifies", "origin", "steps"])
+def test_scenario_missing_required_field_is_rejected(field):
+    """망가뜨리기: 필수 필드를 하나 지우면 검증이 실패해야 한다."""
+    v = _validator("scenario-1.schema.json")
+    data = _load(SCENARIO_EXAMPLE)
+    v.validate(data)          # 원본은 통과
+    del data[field]
+    assert not v.is_valid(data)
+
+
+@pytest.mark.parametrize("breakage", [
+    ("verifies", []),                       # 빈 목록
+    ("verifies", ["REQ-TOY-1"]),            # ID 형식
+    ("origin", "gpt"),                      # 허용 값 밖
+    ("format", "scenario/2"),               # 버전
+    ("steps", []),                          # 단계 없음
+    ("unknown_field", 1),                   # 정의되지 않은 필드 (오타 방지)
+], ids=lambda b: f"{b[0]}={b[1]!r}")
+def test_scenario_bad_values_are_rejected(breakage):
+    v = _validator("scenario-1.schema.json")
+    data = _load(SCENARIO_EXAMPLE)
+    key, value = breakage
+    data[key] = value
+    assert not v.is_valid(data)
+
+
+def test_scenario_step_typo_is_rejected():
+    """'expect'를 'expects'로 잘못 쓰면 조건이 조용히 사라진다 → 스키마가 막아야 한다."""
+    v = _validator("scenario-1.schema.json")
+    data = _load(SCENARIO_EXAMPLE)
+    data["steps"][0]["expects"] = data["steps"][0].pop("expect")
+    assert not v.is_valid(data)
+
+
+@pytest.mark.parametrize("field", ["format", "name", "library", "functions", "structs"])
+def test_target_missing_required_field_is_rejected(field):
+    v = _validator("target-1.schema.json")
+    data = _load(ROOT / "toy" / "thermo.target.json")
+    del data[field]
+    assert not v.is_valid(data)
+
+
+@pytest.mark.parametrize("field", ["test_id", "verifies", "origin", "outcome"])
+def test_result_test_record_missing_required_field_is_rejected(field):
+    v = _validator("result-1.schema.json")
+    rec = {"test_id": "TC-TOY-0001", "verifies": ["REQ-TOY-001"], "origin": "human", "outcome": "pass"}
+    doc = {"format": "result/1", "kind": "test", "records": [rec],
+           "run": {"id": "20261125T101500Z-a1b2c3", "created": "2026-11-25T10:15:00Z",
+                   "tool": "runner/0.1", "target": "toy_thermo"}}
+    v.validate(doc)
+    del rec[field]
+    assert not v.is_valid(doc)
 
 
 def test_scenario_schema_rejects_ambiguous_check():

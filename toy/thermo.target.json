@@ -11,6 +11,11 @@
     "state": "thermo_sizeof_state",
     "output": "thermo_sizeof_output"
   },
+  "layout": {
+    "input": "thermo_layout_input",
+    "state": "thermo_layout_state",
+    "output": "thermo_layout_output"
+  },
   "period_s": 1.0,
   "enums": {
     "ThermoMode": {"OFF": 0, "IDLE": 1, "HEATING": 2, "FAULT": 3}

@@ -108,6 +108,52 @@ ThermoOutput thermo_step(const ThermoState *prev, const ThermoInput *in, ThermoS
     return out;
 }
 
+/* ---- 대상 기술자 검증용 (docs/interfaces.md A.3). 요구사항과 무관 ---- */
+
+typedef struct {
+    const char *name;
+    size_t offset;
+    size_t size;
+} FieldInfo;
+
+#define FIELD(T, f) { #f, offsetof(T, f), sizeof(((T *)0)->f) }
+#define N_FIELDS(a) (sizeof(a) / sizeof((a)[0]))
+
+static const FieldInfo INPUT_FIELDS[] = {
+    FIELD(ThermoInput, temp), FIELD(ThermoInput, set_point), FIELD(ThermoInput, sensor_valid),
+    FIELD(ThermoInput, btn_on), FIELD(ThermoInput, btn_off),
+};
+static const FieldInfo STATE_FIELDS[] = {
+    FIELD(ThermoState, mode), FIELD(ThermoState, power), FIELD(ThermoState, invalid_count),
+};
+static const FieldInfo OUTPUT_FIELDS[] = {
+    FIELD(ThermoOutput, mode), FIELD(ThermoOutput, power), FIELD(ThermoOutput, fault),
+};
+
+static size_t layout(const FieldInfo *t, size_t n, size_t i,
+                     const char **name, size_t *offset, size_t *size)
+{
+    if (i < n) {
+        *name = t[i].name;
+        *offset = t[i].offset;
+        *size = t[i].size;
+    }
+    return n;
+}
+
 size_t thermo_sizeof_input(void) { return sizeof(ThermoInput); }
 size_t thermo_sizeof_state(void) { return sizeof(ThermoState); }
 size_t thermo_sizeof_output(void) { return sizeof(ThermoOutput); }
+
+size_t thermo_layout_input(size_t i, const char **name, size_t *offset, size_t *size)
+{
+    return layout(INPUT_FIELDS, N_FIELDS(INPUT_FIELDS), i, name, offset, size);
+}
+size_t thermo_layout_state(size_t i, const char **name, size_t *offset, size_t *size)
+{
+    return layout(STATE_FIELDS, N_FIELDS(STATE_FIELDS), i, name, offset, size);
+}
+size_t thermo_layout_output(size_t i, const char **name, size_t *offset, size_t *size)
+{
+    return layout(OUTPUT_FIELDS, N_FIELDS(OUTPUT_FIELDS), i, name, offset, size);
+}

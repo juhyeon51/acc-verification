@@ -4,46 +4,110 @@
   "title": "C1 부록: 대상 기술자 (C step 함수와 구조체 배치)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["format", "name", "library", "functions", "structs"],
+  "required": [
+    "format",
+    "name",
+    "library",
+    "functions",
+    "structs"
+  ],
   "properties": {
-    "format": {"const": "target/1"},
-    "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
-    "library": {"type": "string", "description": "저장소 루트 기준 공유 라이브러리 경로"},
+    "format": {
+      "const": "target/1"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "library": {
+      "type": "string",
+      "description": "저장소 루트 기준 공유 라이브러리 경로"
+    },
     "functions": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["init", "step"],
+      "required": [
+        "init",
+        "step"
+      ],
       "properties": {
-        "init": {"type": "string", "description": "void init(State *s)"},
-        "step": {"type": "string", "description": "Output step(const State *prev, const Input *in, State *next)"}
+        "init": {
+          "type": "string",
+          "description": "void init(State *s)"
+        },
+        "step": {
+          "type": "string",
+          "description": "Output step(const State *prev, const Input *in, State *next)"
+        }
       }
     },
     "sizeof": {
       "type": "object",
       "additionalProperties": false,
-      "description": "size_t f(void) 형태의 크기 확인 함수. 있으면 러너가 ctypes 구조체 크기와 비교한다.",
+      "description": "size_t f(void) 형태의 구조체 크기 함수. 약한 검사: 정렬 패딩이 형 오류를 가릴 수 있다(A.3).",
       "properties": {
-        "input": {"type": "string"}, "state": {"type": "string"}, "output": {"type": "string"}
+        "input": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "output": {
+          "type": "string"
+        }
       }
     },
-    "period_s": {"type": "number", "exclusiveMinimum": 0},
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "size_t f(size_t i, const char **name, size_t *offset, size_t *size) 형태의 필드 배치 함수. 반환값 = 필드 개수. 러너는 이름 기준으로 offset·크기를 대조한다(A.3). 권장.",
+      "properties": {
+        "input": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "output": {
+          "type": "string"
+        }
+      }
+    },
+    "period_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
     "enums": {
       "type": "object",
       "additionalProperties": {
         "type": "object",
         "minProperties": 1,
-        "propertyNames": {"pattern": "^[A-Z][A-Z0-9_]*$"},
-        "additionalProperties": {"type": "integer"}
+        "propertyNames": {
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "additionalProperties": {
+          "type": "integer"
+        }
       }
     },
     "structs": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["input", "state", "output"],
+      "required": [
+        "input",
+        "state",
+        "output"
+      ],
       "properties": {
-        "input": {"$ref": "#/$defs/fields"},
-        "state": {"$ref": "#/$defs/fields"},
-        "output": {"$ref": "#/$defs/fields"}
+        "input": {
+          "$ref": "#/$defs/fields"
+        },
+        "state": {
+          "$ref": "#/$defs/fields"
+        },
+        "output": {
+          "$ref": "#/$defs/fields"
+        }
       }
     }
   },
@@ -55,11 +119,33 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["name", "type"],
+        "required": [
+          "name",
+          "type"
+        ],
         "properties": {
-          "name": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
-          "type": {"enum": ["double", "float", "bool", "int8", "int16", "int32", "int64", "uint8", "uint16", "uint32", "uint64"]},
-          "enum": {"type": "string"}
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          },
+          "type": {
+            "enum": [
+              "double",
+              "float",
+              "bool",
+              "int8",
+              "int16",
+              "int32",
+              "int64",
+              "uint8",
+              "uint16",
+              "uint32",
+              "uint64"
+            ]
+          },
+          "enum": {
+            "type": "string"
+          }
         }
       }
     }

@@ -15,21 +15,23 @@ STATUSES = ("proposed", "reviewed", "accepted", "verified")
 KINDS = ("safety", "functional")
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class Requirement:
     id: str                         # REQ-ACC-007 (contracts.ids.REQ_ID_RE)
     title: str
     text: str                       # 요구사항 본문. 테스트 생성 AI(W4)에 주는 내용
-    kind: str                       # KINDS 중 하나 (YAML의 'type')
     asil: str                       # ASIL_LEVELS 중 하나
     status: str                     # STATUSES 중 하나
+    # KINDS 중 하나 또는 None. YAML의 'type'은 v0.3에서 바뀔 수 있어(R-013) 선택 필드로 둔다.
+    # 파이프라인 핵심 로직(관문 ①②, 변이 점수)은 kind에 의존하지 않는다. 분석·리포트용.
+    kind: str | None = None
     safety_goals: tuple[str, ...] = ()
     # 위 필드 외의 원본 필드(inputs, outputs, iso15622 ...). 읽기 전용.
     # 파이프라인 핵심 로직은 extra에 의존하지 않는다. 리포트 표시용으로만 쓴다.
     extra: Mapping[str, Any] = field(default_factory=lambda: MappingProxyType({}))
 
     def __post_init__(self) -> None:
-        if self.kind not in KINDS:
+        if self.kind is not None and self.kind not in KINDS:
             raise ValueError(f"{self.id}: kind={self.kind!r}")
         if self.asil not in ASIL_LEVELS:
             raise ValueError(f"{self.id}: asil={self.asil!r}")

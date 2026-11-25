@@ -49,9 +49,19 @@ typedef struct {
 void thermo_init(ThermoState *s);
 ThermoOutput thermo_step(const ThermoState *prev, const ThermoInput *in, ThermoState *next);
 
-/* 대상 기술자 검증용: 러너가 ctypes 구조체 크기와 비교한다 (C1 부록 A.3) */
+/*
+ * 대상 기술자 검증용 (C1 부록 A.3). 제품 기능이 아니다.
+ * ACC에서는 이런 함수를 src/가 아니라 traceability/csrc/에 둔다. toy는 단순화를 위해 같은 파일에 둔다.
+ *
+ * sizeof: 구조체 전체 크기.
+ * layout: 필드 i(0부터)의 이름, offset, 크기를 돌려준다. 반환값은 필드 개수이며,
+ *         i가 범위 밖이면 출력 인자를 건드리지 않는다. 이름은 C 소스의 필드 이름 그대로(#f)다.
+ */
 size_t thermo_sizeof_input(void);
 size_t thermo_sizeof_state(void);
 size_t thermo_sizeof_output(void);
+size_t thermo_layout_input(size_t i, const char **name, size_t *offset, size_t *size);
+size_t thermo_layout_state(size_t i, const char **name, size_t *offset, size_t *size);
+size_t thermo_layout_output(size_t i, const char **name, size_t *offset, size_t *size);
 
 #endif

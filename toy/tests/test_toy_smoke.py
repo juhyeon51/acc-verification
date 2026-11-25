@@ -5,6 +5,7 @@
   2) thermo.target.json(대상 기술자)이 C 헤더의 구조체 배치와 일치하는지 확인
 시나리오 파일(toy/scenarios/*.json) 실행은 W2 러너의 몫이다.
 """
+import copy
 import ctypes
 import json
 import subprocess
@@ -65,11 +66,90 @@ class Sim:
         return out
 
 
+# ---- 대상 기술자 ↔ C 헤더 일치 검사 (docs/interfaces.md A.3) ---------------
+# W2 러너가 이 검사를 runner/ 모듈로 옮겨 시나리오 실행 전에 항상 수행한다.
+
+def c_layout(lib, fn_name):
+    """C의 layout 함수에서 {필드 이름: (offset, size)}를 읽는다."""
+    fn = getattr(lib, fn_name)
+    fn.argtypes = [ctypes.c_size_t, ctypes.POINTER(ctypes.c_char_p),
+                   ctypes.POINTER(ctypes.c_size_t), ctypes.POINTER(ctypes.c_size_t)]
+    fn.restype = ctypes.c_size_t
+    name, off, size = ctypes.c_char_p(), ctypes.c_size_t(), ctypes.c_size_t()
+    n = fn(0, ctypes.byref(name), ctypes.byref(off), ctypes.byref(size))
+    fields = {}
+    for i in range(n):
+        fn(i, ctypes.byref(name), ctypes.byref(off), ctypes.byref(size))
+        fields[name.value.decode()] = (off.value, size.value)
+    return fields
+
+
+def layout_mismatches(lib, target):
+    """기술자로 만든 ctypes 구조체와 C의 실제 배치를 비교해 불일치 목록을 돌려준다.
+
+    크기만 비교하면 정렬 패딩 때문에 int32→int64 같은 오류를 놓친다.
+    그래서 필드마다 이름 기준으로 offset과 크기를 대조한다.
+    """
+    problems = []
+    for kind in ("input", "state", "output"):
+        st = make_struct(kind, target["structs"][kind])
+        py = {f["name"]: (getattr(st, f["name"]).offset, getattr(st, f["name"]).size)
+              for f in target["structs"][kind]}
+        c = c_layout(lib, target["layout"][kind])
+        for missing in sorted(set(c) - set(py)):
+            problems.append(f"{kind}.{missing}: C에는 있고 기술자에는 없음")
+        for extra in sorted(set(py) - set(c)):
+            problems.append(f"{kind}.{extra}: 기술자에는 있고 C에는 없음")
+        for nm in sorted(set(c) & set(py)):
+            if c[nm] != py[nm]:
+                problems.append(f"{kind}.{nm}: C (offset, size)={c[nm]}, 기술자={py[nm]}")
+        c_size = getattr(lib, target["sizeof"][kind])()
+        if ctypes.sizeof(st) != c_size:
+            problems.append(f"{kind}: sizeof C={c_size}, 기술자={ctypes.sizeof(st)}")
+    return problems
+
+
 def test_descriptor_matches_c_layout(lib):
-    sizes = TARGET["sizeof"]
-    assert ctypes.sizeof(Input) == getattr(lib, sizes["input"])()
-    assert ctypes.sizeof(State) == getattr(lib, sizes["state"])()
-    assert ctypes.sizeof(Output) == getattr(lib, sizes["output"])()
+    assert layout_mismatches(lib, TARGET) == []
+
+
+def _mutate(target, kind, fn):
+    t = copy.deepcopy(target)
+    fn(t["structs"][kind])
+    return t
+
+
+def _set_type(name, typ):
+    def f(fields):
+        next(x for x in fields if x["name"] == name)["type"] = typ
+    return f
+
+
+def _swap(a, b):
+    def f(fields):
+        i = next(k for k, x in enumerate(fields) if x["name"] == a)
+        j = next(k for k, x in enumerate(fields) if x["name"] == b)
+        fields[i], fields[j] = fields[j], fields[i]
+    return f
+
+
+@pytest.mark.parametrize("kind, mutation", [
+    ("state", _set_type("invalid_count", "int64")),   # 크기는 같음(패딩) — 망가뜨리기 3
+    ("input", _swap("temp", "set_point")),            # 같은 형끼리 순서 교환 — 망가뜨리기 4
+    ("state", _set_type("power", "float")),           # 크기가 바뀜
+    ("output", _set_type("fault", "int32")),          # 크기는 같음(패딩)
+    ("input", lambda fs: fs.pop()),                   # 필드 누락
+], ids=["int32→int64", "swap-same-type", "double→float", "bool→int32", "missing-field"])
+def test_layout_check_detects_broken_descriptor(lib, kind, mutation):
+    """검사기 자체의 망가뜨리기 시험: 틀린 기술자는 반드시 불일치로 보고되어야 한다."""
+    assert layout_mismatches(lib, _mutate(TARGET, kind, mutation)) != []
+
+
+def test_size_only_check_is_blind_to_padding(lib):
+    """크기 비교만으로는 못 잡는 경우가 실제로 있음을 기록해 둔다 (A.3의 근거)."""
+    broken = _mutate(TARGET, "state", _set_type("invalid_count", "int64"))
+    st = make_struct("state", broken["structs"]["state"])
+    assert ctypes.sizeof(st) == lib.thermo_sizeof_state()
 
 
 def test_init_is_off(lib):

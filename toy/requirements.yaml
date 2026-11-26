@@ -4,8 +4,31 @@
 # 수치 기호: HYST = 0.5 °C, DP_MAX = 0.1/주기, INVALID_LIMIT = 3주기 (thermo.h)
 meta:
   document: toy-thermostat-requirements
-  version: "0.1"
+  version: "0.2"
   allocation: toy/thermo.c
+  # v0.2: C3 loader compatibility (verification, safety_goal_asil; 006/007 moved to SG-T3
+  # so each goal has one ASIL) and a definitions section for test generation (gen/).
+  safety_goal_asil: {SG-T1: B, SG-T2: A, SG-T3: B}
+
+definitions:
+  cycle_time: {symbol: T, value: 1.0}
+  inputs:
+    temp: 측정 온도 [°C]
+    set_point: 목표 온도 [°C]
+    sensor_valid: 센서 정상 여부 (bool)
+    btn_on / btn_off: 버튼 이벤트 (bool, 누른 주기 한 번만 true)
+  outputs:
+    mode: OFF | IDLE | HEATING | FAULT
+    power: 히터 출력 [0.0, 1.0]
+    fault: 고장 표시 (bool)
+  initial_state:
+    mode: OFF
+    power: 0.0
+    fault: false
+  terms:
+    HYST: "0.5 °C"
+    DP_MAX: "0.1 (주기당 power 변화 한계)"
+    INVALID_LIMIT: "3 주기"
 
 requirements:
   - id: REQ-TOY-001
@@ -14,6 +37,7 @@ requirements:
     safety_goal: []
     asil: QM
     status: accepted
+    verification: [test]
     text: >
       mode가 OFF이고 btn_on이 true이며 btn_off가 false이면, 같은 주기에 mode를 IDLE로 전환해야 한다.
     inputs: [btn_on, btn_off]
@@ -25,6 +49,7 @@ requirements:
     safety_goal: [SG-T1]
     asil: B
     status: accepted
+    verification: [test]
     text: >
       btn_off가 true이면, 모드와 관계없이 같은 주기에 mode를 OFF로 전환하고 power = 0.0, fault = false를
       출력해야 한다. 이 요구사항은 다른 모든 요구사항보다 우선한다.
@@ -37,6 +62,7 @@ requirements:
     safety_goal: []
     asil: QM
     status: accepted
+    verification: [test]
     text: >
       mode가 IDLE이고 sensor_valid가 true이며 temp < set_point - HYST이면, 같은 주기에 mode를 HEATING으로
       전환해야 한다.
@@ -49,6 +75,7 @@ requirements:
     safety_goal: [SG-T2]
     asil: A
     status: accepted
+    verification: [test]
     text: >
       mode가 HEATING이고 sensor_valid가 true이며 temp > set_point + HYST이면, 같은 주기에 mode를 IDLE로
       전환해야 한다.
@@ -61,6 +88,7 @@ requirements:
     safety_goal: [SG-T2]
     asil: A
     status: accepted
+    verification: [test]
     text: >
       mode가 HEATING이면 power는 1.0으로, IDLE이면 0.0으로 수렴해야 하며, 주기당 변화량은 DP_MAX를 넘지
       않아야 한다. mode가 OFF 또는 FAULT이면 같은 주기에 power = 0.0을 출력해야 한다.
@@ -70,9 +98,10 @@ requirements:
   - id: REQ-TOY-006
     title: 센서 고장 검출
     type: safety
-    safety_goal: [SG-T2]
+    safety_goal: [SG-T3]
     asil: B
     status: accepted
+    verification: [test]
     text: >
       mode가 IDLE 또는 HEATING일 때 sensor_valid가 INVALID_LIMIT 주기 연속으로 false이면, 그 주기에
       mode를 FAULT로 전환하고 fault = true, power = 0.0을 출력해야 한다. 연속 횟수가 INVALID_LIMIT 미만인
@@ -83,9 +112,10 @@ requirements:
   - id: REQ-TOY-007
     title: 고장 상태 유지
     type: safety
-    safety_goal: [SG-T2]
+    safety_goal: [SG-T3]
     asil: B
     status: accepted
+    verification: [test]
     text: >
       mode가 FAULT이면 btn_off가 true가 될 때까지 mode를 FAULT로 유지해야 한다. btn_on은 무시한다.
     inputs: [btn_on, btn_off]

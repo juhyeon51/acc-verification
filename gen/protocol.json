@@ -1,0 +1,18 @@
+{
+  "format": "protocol/1",
+  "sealed": false,
+  "note": "Fill requirement_ids and set sealed=true together with docs/protocol.md when sealing (student).",
+  "requirements": "requirements/requirements.yaml",
+  "target": "acc",
+  "requirement_ids": [],
+  "per_requirement": 5,
+  "model": "claude-sonnet-5-5",
+  "temperature": null,
+  "effort": "high",
+  "max_tokens": 64000,
+  "prompt_files": {
+    "system": "gen/prompts/system.md",
+    "user_template": "gen/prompts/user_template.md",
+    "format_doc": "gen/prompts/c1_for_generation.md"
+  }
+}

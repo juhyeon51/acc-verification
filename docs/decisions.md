@@ -277,3 +277,21 @@ A안. 규칙은 다음과 같다.
 
 - 검증 대상의 요구사항은 학습용 수치를 쓰며, 차량 수준 행위(ISO 15622 6.1의 제어 결과, 7절 시험)는 확인하지 않았다
 - MC/DC는 측정하지 않았다 (선택 항목으로 남은 경우)
+## 결정 006: AI 테스트 생성의 샘플링 설정
+
+- 날짜: 2026-11-26
+- 상태: **확정** (학생 판단). 봉인 값은 gen/protocol.json과 docs/protocol.md(봉인 때 작성)에 둔다
+- 계기: 생성 스크립트(gen/generate_tests.py) 작성 중 확인. claude-sonnet-5-5는 temperature의 기본값이 아닌 값을 400으로 거부하고, API 버전 2026-10-21부터는 모든 모델이 temperature 자체를 거부한다(claude-api 문서, 2026-11-03 기준)
+
+### 결정
+
+1. 모델은 claude-sonnet-5-5. 요구사항 하나에 API 호출 한 번으로 서로 다른 시나리오 N개를 생성한다.
+2. temperature는 보내지 않는다(protocol.json의 `temperature: null` = 모델 기본값).
+3. effort는 기본값 high를 protocol.json에 명시하고 요청에도 명시해 보낸다(기본값이 바뀌어도 설정이 남도록).
+4. 서버 측 refusal fallback은 쓰지 않는다. 다른 모델이 대신 답하면 생성 조건이 섞이기 때문이다. 거절은 stop_reason으로 기록한다.
+5. 재현 기록: 프롬프트 파일·protocol.json·requirements.yaml의 SHA-256, 요구사항별로 실제 보낸 프롬프트와 해시, 요청 모델 ID, 응답의 model과 request_id, 원본 응답 전문(gen/runs/<실행 ID>/).
+
+### 위협 요인 (보고서에 기록)
+
+- 생성은 비결정적이며, 결과는 실행 1회의 표본이다.
+- 향후 과제: 같은 프롬프트로 반복 생성해 생성 결과의 분산을 측정한다(현재 범위 밖).

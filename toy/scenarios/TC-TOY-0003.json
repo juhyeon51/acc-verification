@@ -1,0 +1,48 @@
+{
+  "format": "scenario/1",
+  "id": "TC-TOY-0003",
+  "title": "센서 무효 3주기 연속이면 FAULT, ON 버튼 무시, OFF 버튼으로만 해제",
+  "target": "toy_thermo",
+  "verifies": ["REQ-TOY-006", "REQ-TOY-007", "REQ-TOY-002"],
+  "origin": "human",
+  "defaults": {
+    "temp": 15.0, "set_point": 20.0, "sensor_valid": true,
+    "btn_on": false, "btn_off": false
+  },
+  "steps": [
+    {"pulse": {"btn_on": true}, "expect": [{"out": "mode", "eq": "IDLE"}]},
+    {"repeat": 3, "expect_last": [{"out": "mode", "eq": "HEATING"}]},
+    {
+      "note": "무효 2주기: 아직 모드 유지",
+      "in": {"sensor_valid": false},
+      "repeat": 2,
+      "expect": [
+        {"out": "mode", "eq": "HEATING", "req": "REQ-TOY-006"},
+        {"out": "fault", "eq": false}
+      ]
+    },
+    {
+      "note": "무효 3주기째",
+      "expect": [
+        {"out": "mode", "eq": "FAULT", "req": "REQ-TOY-006"},
+        {"out": "fault", "eq": true, "req": "REQ-TOY-006"},
+        {"out": "power", "eq": 0.0, "req": "REQ-TOY-006"}
+      ]
+    },
+    {
+      "note": "센서가 회복되고 ON을 눌러도 FAULT 유지",
+      "in": {"sensor_valid": true},
+      "pulse": {"btn_on": true},
+      "expect": [{"out": "mode", "eq": "FAULT", "req": "REQ-TOY-007"}]
+    },
+    {"repeat": 5, "expect": [{"out": "mode", "eq": "FAULT", "req": "REQ-TOY-007"}]},
+    {
+      "pulse": {"btn_off": true},
+      "expect": [
+        {"out": "mode", "eq": "OFF", "req": "REQ-TOY-002"},
+        {"out": "fault", "eq": false, "req": "REQ-TOY-002"},
+        {"out": "power", "eq": 0.0, "req": "REQ-TOY-002"}
+      ]
+    }
+  ]
+}

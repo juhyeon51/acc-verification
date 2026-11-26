@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "result/1",
+  "title": "C4 결과 기록 (실행 한 번 = 파일 하나)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "kind", "run", "records"],
+  "properties": {
+    "format": {"const": "result/1"},
+    "kind": {"enum": ["test", "coverage", "mutation"]},
+    "run": {"$ref": "#/$defs/run"},
+    "records": {"type": "array"}
+  },
+  "allOf": [
+    {"if": {"properties": {"kind": {"const": "test"}}},
+     "then": {"properties": {"records": {"items": {"$ref": "#/$defs/test_record"}}}}},
+    {"if": {"properties": {"kind": {"const": "coverage"}}},
+     "then": {"properties": {"records": {"items": {"$ref": "#/$defs/coverage_record"}}}}},
+    {"if": {"properties": {"kind": {"const": "mutation"}}},
+     "then": {"properties": {"records": {"items": {"$ref": "#/$defs/mutation_record"}}}}}
+  ],
+  "$defs": {
+    "req_id": {"type": "string", "pattern": "^REQ-[A-Z][A-Z0-9]*-[0-9]{3}$"},
+    "func_ref": {"type": "string", "pattern": "^[^:]+::[A-Za-z_][A-Za-z0-9_]*$"},
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "created", "tool", "target"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[0-9]{8}T[0-9]{6}Z-[0-9a-f]{6}$"},
+        "created": {"type": "string", "description": "ISO 8601 UTC"},
+        "tool": {"type": "string", "description": "<도구>/<버전>, 예: runner/0.1"},
+        "target": {"type": "string"},
+        "git": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["commit", "dirty"],
+          "properties": {"commit": {"type": "string"}, "dirty": {"type": "boolean"}}
+        },
+        "requirements": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {"source": {"type": "string"}, "version": {"type": "string"}}
+        },
+        "parent_run": {"type": "string", "description": "이 실행이 기반한 다른 실행의 id (예: 변이 실행이 쓴 커버리지 실행)"},
+        "extra": {"type": "object"}
+      }
+    },
+    "test_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["test_id", "verifies", "origin", "outcome"],
+      "properties": {
+        "test_id": {"type": "string"},
+        "verifies": {"type": "array", "items": {"$ref": "#/$defs/req_id"}},
+        "origin": {"enum": ["human", "ai"]},
+        "outcome": {"enum": ["pass", "fail", "error", "skip"]},
+        "duration_s": {"type": "number"},
+        "cycles": {"type": "integer"},
+        "failures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["step", "cycle", "check", "message"],
+            "properties": {
+              "step": {"type": "integer"},
+              "cycle": {"type": ["integer", "null"]},
+              "where": {"enum": ["expect", "expect_last", "expect_eventually"]},
+              "check": {"type": "object", "description": "시나리오의 check 객체 원본"},
+              "req": {"$ref": "#/$defs/req_id"},
+              "actual": {},
+              "message": {"type": "string"}
+            }
+          }
+        },
+        "error": {"type": ["string", "null"]}
+      }
+    },
+    "coverage_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["test_id", "functions"],
+      "properties": {
+        "test_id": {"type": "string"},
+        "functions": {
+          "type": "object",
+          "description": "함수 식별자 → 실행 횟수(0 포함). 측정 범위의 모든 함수를 적는다",
+          "propertyNames": {"pattern": "^[^:]+::[A-Za-z_][A-Za-z0-9_]*$"},
+          "additionalProperties": {"type": "integer", "minimum": 0}
+        },
+        "lines": {
+          "type": "object",
+          "description": "파일 경로 → 실행된 줄 번호 목록 (선택)",
+          "additionalProperties": {"type": "array", "items": {"type": "integer"}}
+        },
+        "branches": {
+          "type": "object",
+          "description": "파일 경로 → [줄 번호, 분기 번호, 실행 횟수] 목록 (선택)",
+          "additionalProperties": {"type": "array", "items": {"type": "array", "items": {"type": "integer"}, "minItems": 3, "maxItems": 3}}
+        }
+      }
+    },
+    "mutation_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mutant_id", "function", "targets", "operator", "location", "original", "replacement", "status"],
+      "properties": {
+        "mutant_id": {"type": "string"},
+        "function": {"$ref": "#/$defs/func_ref"},
+        "targets": {"type": "array", "items": {"$ref": "#/$defs/req_id"}, "description": "변이를 심은 함수의 @implements ID (태그 없으면 빈 목록)"},
+        "operator": {"type": "string", "description": "예: ROR, AOR, LCR, CRP"},
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["file", "line"],
+          "properties": {"file": {"type": "string"}, "line": {"type": "integer"}, "column": {"type": "integer"}}
+        },
+        "original": {"type": "string"},
+        "replacement": {"type": "string"},
+        "status": {"enum": ["killed", "survived", "timeout", "build_error", "equivalent", "error"]},
+        "tests_run": {"type": "array", "items": {"type": "string"}},
+        "killed_by": {"type": "array", "items": {"type": "string"}},
+        "duration_s": {"type": "number"}
+      }
+    }
+  }
+}

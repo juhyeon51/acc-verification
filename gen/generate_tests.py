@@ -42,7 +42,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from contracts import SCHEMA_DIR  # noqa: E402
-from runner.scenario_runner import run_scenario  # noqa: E402
+from runner.scenario_runner import ScenarioError, loads_strict, run_scenario  # noqa: E402
 from traceability.requirements_loader import load_requirements  # noqa: E402
 
 TOOL = "gen/0.1"
@@ -138,9 +138,9 @@ def parse_response(text: str):
         s = s.split("\n", 1)[1] if "\n" in s else ""
         s = s.rsplit("```", 1)[0]
     try:
-        obj = json.loads(s)
-    except json.JSONDecodeError as e:
-        return None, f"response is not JSON: {e}"
+        obj = loads_strict(s)  # bare NaN/Infinity are not JSON (C1 D-1: write "NaN")
+    except (json.JSONDecodeError, ScenarioError) as e:
+        return None, f"response is not standard JSON: {e}"
     if not isinstance(obj, dict) or not isinstance(obj.get("scenarios"), list):
         return None, 'response is not an object with a "scenarios" array'
     return obj["scenarios"], None

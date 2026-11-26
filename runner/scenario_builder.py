@@ -10,6 +10,10 @@ What it does:
   - `hold(n)`: the same (sticky) inputs for n cycles (C1 `repeat`)
   - `save(dir)`: writes `<id>.json`
 
+NaN inputs: pass float("nan") (or the string "NaN") for a float input; it is written
+as the string "NaN" (C1 D-1). Infinity, NaN in non-float inputs, and NaN anywhere
+else (initial_state, expectations) raise ScenarioBuildError.
+
 Inputs with no obvious "normal" value (numbers, pedals, lead vehicle flags) are
 NOT filled. If any input is still unset before the first cycle, `to_dict()` and
 `save()` raise ScenarioBuildError (C1-2: missing inputs are errors, never 0/false).
@@ -29,6 +33,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 from pathlib import Path
 
 from contracts import REQ_ID_RE, SCENARIO_FORMAT
@@ -40,6 +45,9 @@ NORMAL_INPUTS: dict[str, dict[str, bool]] = {
     "toy_thermo": {"sensor_valid": True},
     "acc": {"sensor_valid": True, "engine_fault": False, "brake_fault": False},
 }
+
+
+NAN_TOKEN = "NaN"
 
 
 class ScenarioBuildError(ValueError):
@@ -89,7 +97,17 @@ class ScenarioBuilder:
         if unknown:
             raise ScenarioBuildError(
                 f"{where}: unknown input field(s) {unknown} for target {self.target_name!r}")
-        return dict(values)
+        out = {}
+        for k, v in values.items():
+            is_float_field = self._fields[k] in ("double", "float")
+            if isinstance(v, float) and math.isnan(v) or v == NAN_TOKEN:
+                if not is_float_field:
+                    raise ScenarioBuildError(f"{where}: NaN is only allowed for float inputs, not {k}")
+                v = NAN_TOKEN
+            elif isinstance(v, float) and math.isinf(v):
+                raise ScenarioBuildError(f"{where}: {k}: infinity is not allowed in C1")
+            out[k] = v
+        return out
 
     def step(self, *, in_: dict | None = None, pulse: dict | None = None, repeat: int = 1,
              note: str | None = None, expect: list | None = None,
@@ -155,5 +173,9 @@ class ScenarioBuilder:
         if path.exists():
             raise ScenarioBuildError(f"{path} already exists; pick a new id or delete it first")
         directory.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        try:
+            text = json.dumps(d, ensure_ascii=False, indent=2, allow_nan=False)
+        except ValueError as e:  # NaN/inf left in initial_state or expectations
+            raise ScenarioBuildError(f"{self.id}: {e}; NaN is allowed only in float inputs") from e
+        path.write_text(text + "\n", encoding="utf-8")
         return path

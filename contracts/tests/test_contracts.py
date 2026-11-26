@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from contracts import (
-    SCHEMA_DIR, Requirement, RequirementSet,
+    SCHEMA_DIR, VERIFICATIONS, Requirement, RequirementSet,
     extract_implements, function_ref, parse_function_ref, REQ_ID_RE,
 )
 
@@ -67,25 +67,41 @@ def test_function_ref_roundtrip():
 # ---- C3 로더 출력 -------------------------------------------------------
 
 def test_requirement_set_basic():
-    r1 = Requirement(id="REQ-TOY-001", title="t", text="x", kind="functional", asil="QM", status="accepted")
+    r1 = Requirement(id="REQ-TOY-001", title="t", text="x", kind="functional", asil="QM", status="accepted",
+                     verification=("test",))
     r2 = Requirement(id="REQ-TOY-002", title="t", text="x", kind="safety", asil="B",
-                     status="accepted", safety_goals=("SG-T1",))
+                     status="accepted", safety_goals=("SG-T1",), verification=("test",))
     rs = RequirementSet(version="0.1", source="toy/requirements.yaml", items=(r1, r2))
     assert rs.ids == ("REQ-TOY-001", "REQ-TOY-002")
     assert "REQ-TOY-002" in rs and rs.get("REQ-TOY-002").asil == "B"
     with pytest.raises(ValueError):
         RequirementSet(version="0.1", source="x", items=(r1, r1))
     with pytest.raises(ValueError):
-        Requirement(id="REQ-TOY-003", title="t", text="x", kind="safety", asil="E", status="accepted")
+        Requirement(id="REQ-TOY-003", title="t", text="x", kind="safety", asil="E", status="accepted",
+                    verification=("test",))
 
 
 def test_requirement_kind_is_optional():
     """YAML의 type 필드가 v0.3에서 바뀌거나 없어져도 객체를 만들 수 있어야 한다."""
-    r = Requirement(id="REQ-TOY-009", title="t", text="x", asil="QM", status="proposed")
+    r = Requirement(id="REQ-TOY-009", title="t", text="x", asil="QM", status="proposed",
+                    verification=("review",))
     assert r.kind is None
     with pytest.raises(TypeError):     # 위치 인자 금지 (필드 순서 의존 방지)
         Requirement("REQ-TOY-009", "t", "x", "QM", "proposed")
 
+
+
+@pytest.mark.parametrize("bad", [(), ("tests",), ("test", "inspection"), ["test"], "test"])
+def test_requirement_verification_required_and_known(bad):
+    """Gate ② selects requirements by verification, so a missing/unknown value must not slip through."""
+    with pytest.raises(ValueError):
+        Requirement(id="REQ-TOY-010", title="t", text="x", asil="QM", status="proposed", verification=bad)
+
+
+def test_requirement_verification_accepts_all_known_values():
+    r = Requirement(id="REQ-TOY-011", title="t", text="x", asil="QM", status="proposed",
+                    verification=VERIFICATIONS)
+    assert r.verification == ("test", "analysis", "review")
 
 # ---- C1, C4 스키마 ------------------------------------------------------
 

@@ -13,6 +13,8 @@ from typing import Any, Iterator, Mapping
 ASIL_LEVELS = ("QM", "A", "B", "C", "D")
 STATUSES = ("proposed", "reviewed", "accepted", "verified")
 KINDS = ("safety", "functional")
+# How a requirement is verified (YAML meta.verification_field). Gate ② applies only to "test".
+VERIFICATIONS = ("test", "analysis", "review")
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -22,10 +24,13 @@ class Requirement:
     text: str                       # 요구사항 본문. 테스트 생성 AI(W4)에 주는 내용
     asil: str                       # ASIL_LEVELS 중 하나
     status: str                     # STATUSES 중 하나
-    # KINDS 중 하나 또는 None. YAML의 'type'은 v0.3에서 바뀔 수 있어(R-013) 선택 필드로 둔다.
+    # KINDS 중 하나 또는 None. YAML의 'type'은 v0.3에서 바뀔 수 있어(R-023) 선택 필드로 둔다.
     # 파이프라인 핵심 로직(관문 ①②, 변이 점수)은 kind에 의존하지 않는다. 분석·리포트용.
     kind: str | None = None
     safety_goals: tuple[str, ...] = ()
+    # VERIFICATIONS 중 하나 이상(필수, 비어 있으면 오류). 검증 관문 ②가 "test" 포함 여부로 대상을 고르므로
+    # extra가 아니라 정식 필드로 둔다. 기본값 ()은 키워드 전용 필드 순서 때문일 뿐, 그대로 두면 __post_init__이 거부한다.
+    verification: tuple[str, ...] = ()
     # 위 필드 외의 원본 필드(inputs, outputs, iso15622 ...). 읽기 전용.
     # 파이프라인 핵심 로직은 extra에 의존하지 않는다. 리포트 표시용으로만 쓴다.
     extra: Mapping[str, Any] = field(default_factory=lambda: MappingProxyType({}))
@@ -37,6 +42,11 @@ class Requirement:
             raise ValueError(f"{self.id}: asil={self.asil!r}")
         if self.status not in STATUSES:
             raise ValueError(f"{self.id}: status={self.status!r}")
+        if not isinstance(self.verification, tuple) or not self.verification:
+            raise ValueError(f"{self.id}: verification must be a non-empty tuple, got {self.verification!r}")
+        bad = [v for v in self.verification if v not in VERIFICATIONS]
+        if bad:
+            raise ValueError(f"{self.id}: verification={bad!r} (allowed: {VERIFICATIONS})")
 
 
 @dataclass(frozen=True)

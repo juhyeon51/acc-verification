@@ -19,11 +19,14 @@ from .ids import (  # noqa: E402
     parse_function_ref,
     extract_implements,
 )
-from .requirement import Requirement, RequirementSet  # noqa: E402
+from .requirement import (  # noqa: E402
+    ASIL_LEVELS, STATUSES, KINDS, VERIFICATIONS, Requirement, RequirementSet,
+)
 
 __all__ = [
     "SCENARIO_FORMAT", "TARGET_FORMAT", "RESULT_FORMAT", "SCHEMA_DIR",
     "REQ_ID_PATTERN", "REQ_ID_RE", "IMPLEMENTS_RE",
     "function_ref", "parse_function_ref", "extract_implements",
+    "ASIL_LEVELS", "STATUSES", "KINDS", "VERIFICATIONS",
     "Requirement", "RequirementSet",
 ]

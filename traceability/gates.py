@@ -1,8 +1,11 @@
 """Verification gates 1 and 2 for baseline and AI scenarios (decisions 001, 003, 004).
 
 Gate 1 (traceability by coverage): per-test coverage with method B (one pytest item per
-scenario, gcov reset/dump around it). A scenario passes gate 1 for REQ-X (X in its
-`verifies`) if it executed at least one line of at least one function tagged REQ-X.
+scenario, gcov reset/dump around it). A neutral scenario without expectations
+(gates/neutral/) runs in the same session; the lines it executes are "always executed"
+(acc_step evaluates every rule each cycle). A scenario passes gate 1 for REQ-X (X in its
+`verifies`) if it executed at least one line of the functions tagged REQ-X that is NOT
+always executed. A requirement with no such line is marked UNDECIDABLE.
 
 Gate 2 (targeted mutation): mutants only in bodies of functions tagged REQ-X
 (mutation/mutants.py). Each mutant is built separately and only the scenarios whose
@@ -43,6 +46,7 @@ BUILD = ROOT / "build-gates"
 GCOV_CONTROL = ROOT / "traceability" / "csrc" / "gcov_control.c"
 CFLAGS = ["-std=c11", "-O0", "-fPIC", "-w"]   # -O0 keeps function boundaries (decision 004)
 GROUPS = ("base", "ai")
+UNDECIDABLE = "판정 불가(항상 실행)"
 
 
 @dataclass
@@ -53,18 +57,19 @@ class TargetBuild:
     tag_files: list[str]      # files whose @implements tags define the gates
     cov_filter: str           # gcovr --filter
     requirements: Path
+    neutral: Path             # gate-1 neutral scenario (no expectations)
 
     @classmethod
     def load(cls, name: str, config: str | None) -> "TargetBuild":
         if config:
             c = json.loads(Path(config).read_text(encoding="utf-8"))
             return cls(c["name"], Path(c["src_root"]), c["sources"], c["tag_files"],
-                       c["cov_filter"], Path(c["requirements"]))
+                       c["cov_filter"], Path(c["requirements"]), Path(c["neutral"]))
         builtin = {
             "acc": cls("acc", ROOT, ["src/acc.c", "traceability/csrc/acc_layout.c"], ["src/acc.c"],
-                       "src/", ROOT / "requirements/requirements.yaml"),
+                       "src/", ROOT / "requirements/requirements.yaml", ROOT / "gates/neutral/NEUTRAL-ACC.json"),
             "toy_thermo": cls("toy_thermo", ROOT, ["toy/thermo.c"], ["toy/thermo.c"], "toy/",
-                              ROOT / "toy/requirements.yaml"),
+                              ROOT / "toy/requirements.yaml", ROOT / "gates/neutral/NEUTRAL-TOY.json"),
         }
         if name not in builtin:
             raise SystemExit(f"unknown target {name!r}; use --target-config")
@@ -134,8 +139,8 @@ def run_gate1(tb: TargetBuild, base: str | None, ai: str | None, work: Path) -> 
     if lib is None:
         raise SystemExit(f"trace build failed:\n{err}")
     raw = work / "gate1_raw.json"
-    groups = [[g, str(Path(f) if Path(f).is_absolute() else ROOT / f)]
-              for g, f in (("base", base), ("ai", ai)) if f]
+    groups = [["neutral", str(tb.neutral)]] + [[g, str(Path(f) if Path(f).is_absolute() else ROOT / f)]
+                                               for g, f in (("base", base), ("ai", ai)) if f]
     env = dict(os.environ, GATE_LIB=str(lib), GATE_ROOT=str(tb.src_root), GATE_FILTER=tb.cov_filter,
                GATE_OUT=str(raw), GATE_SCENARIOS=json.dumps(groups),
                **{f"RUNNER_LIB_{tb.name.upper()}": str(lib)})
@@ -146,23 +151,48 @@ def run_gate1(tb: TargetBuild, base: str | None, ai: str | None, work: Path) -> 
                        cwd=ROOT, env=env, capture_output=True, text=True)
     if r.returncode not in (0, 1) or not raw.exists():   # 1 = some scenarios failed: fine here
         raise SystemExit(f"gate 1 pytest run failed ({r.returncode}):\n{r.stdout[-3000:]}{r.stderr[-3000:]}")
-    return json.loads(raw.read_text())["tests"]
+    tests = json.loads(raw.read_text())["tests"]
+    neutral = [t for t in tests.values() if t["group"] == "neutral"]
+    if len(neutral) != 1 or neutral[0].get("scenario_outcome") != "pass":
+        raise SystemExit(f"neutral scenario {tb.neutral} did not run cleanly: {neutral}")
+    return tests
 
 
-def gate1_rows(tests: dict, tags: TagMap, reqs: list[str]) -> list[dict]:
+def remaining_lines(tests: dict, tags: TagMap, reqs: list[str]) -> dict[str, dict[str, set]]:
+    """req -> {file: instrumented lines of its tagged functions that the neutral run did not execute}."""
+    (neutral,) = [t for t in tests.values() if t["group"] == "neutral"]
+    always, inst = neutral["coverage"], neutral["instrumented"]
+    out = {}
+    for req in reqs:
+        rem: dict[str, set] = {}
+        for f in tags.for_req(req):
+            lines = {ln for ln in inst.get(f.path, []) if f.start_line <= ln <= f.end_line}
+            lines -= set(always.get(f.path, {}).get("lines", []))
+            rem.setdefault(f.path, set()).update(lines)
+        out[req] = {p: ls for p, ls in rem.items() if ls}
+    return out
+
+
+def gate1_rows(tests: dict, tags: TagMap, reqs: list[str], remaining: dict) -> list[dict]:
     rows = []
     for t in tests.values():
+        if t["group"] == "neutral":
+            continue
         cov = t.get("coverage", {})
         for req in t["verifies"]:
             if req not in reqs:
                 continue
             fns = tags.for_req(req)
+            rem = remaining.get(req, {})
             hit = [f.name for f in fns
-                   if any(f.start_line <= ln <= f.end_line for ln in cov.get(f.path, {}).get("lines", []))]
+                   if any(f.start_line <= ln <= f.end_line and ln in rem.get(f.path, ())
+                          for ln in cov.get(f.path, {}).get("lines", []))]
+            status = ("untagged" if not fns else UNDECIDABLE if not rem else "pass" if hit else "fail")
             rows.append({"group": t["group"], "test_id": t["test_id"], "req_id": req,
                          "tagged_functions": " ".join(f.name for f in fns),
+                         "remaining_lines": sum(len(v) for v in rem.values()),
                          "hit_functions": " ".join(hit),
-                         "gate1": "untagged" if not fns else ("pass" if hit else "fail"),
+                         "gate1": status,
                          "scenario_outcome": t.get("scenario_outcome", t["outcome"])})
     return rows
 
@@ -253,14 +283,17 @@ def mutant_rows(mutants, runs, scns: list[Scn]) -> list[dict]:
     return rows
 
 
-def summary_rows(reqs, tags: TagMap, scns, g1: list[dict], mutants, runs, eligible) -> list[dict]:
+def summary_rows(reqs, tags: TagMap, scns, g1: list[dict], mutants, runs, eligible,
+                 remaining: dict) -> list[dict]:
     rows = []
     for req in reqs:
         fns = tags.for_req(req)
         ms = [m for m in mutants if req in m.targets]
         built = [m for m in ms if runs[m.id]["status"] == "ran"]
         row = {"req_id": req, "one_to_many": any(f.one_to_many for f in fns),
-               "tagged_functions": len(fns), "mutants": len(built),
+               "tagged_functions": len(fns),
+               "gate1_remaining_lines": sum(len(v) for v in remaining.get(req, {}).values()),
+               "mutants": len(built),
                "build_errors": len(ms) - len(built)}
         for g in GROUPS:
             tests = [s for s in scns if s.group == g and req in s.verifies]
@@ -271,19 +304,23 @@ def summary_rows(reqs, tags: TagMap, scns, g1: list[dict], mutants, runs, eligib
                          for m in built)
             row[f"{g}_tests"] = len(tests)
             row[f"{g}_tests_passing_original"] = len(elig)
-            row[f"{g}_gate1_pass_rate"] = round(passed / len(g1r), 4) if g1r and fns else ""
+            undecidable = bool(fns) and not remaining.get(req)
+            row[f"{g}_gate1_pass_rate"] = (UNDECIDABLE if undecidable else
+                                           round(passed / len(g1r), 4) if g1r and fns else "")
             row[f"{g}_killed"] = killed if elig else ""
             row[f"{g}_mutation_score"] = round(killed / len(built), 4) if elig and built else ""
         rows.append(row)
     return rows
 
 
-SUMMARY_FIELDS = ["req_id", "one_to_many", "tagged_functions", "mutants", "build_errors"] + [
+SUMMARY_FIELDS = ["req_id", "one_to_many", "tagged_functions", "gate1_remaining_lines",
+                  "mutants", "build_errors"] + [
     f"{g}_{k}" for g in GROUPS for k in ("tests", "tests_passing_original", "gate1_pass_rate",
                                         "killed", "mutation_score")]
 MUTANT_FIELDS = ["id", "function", "targets", "one_to_many", "operator", "line", "col", "original",
                  "replacement", "status", "tests_run_base", "killed_by_base", "tests_run_ai", "killed_by_ai"]
-GATE1_FIELDS = ["group", "test_id", "req_id", "gate1", "tagged_functions", "hit_functions", "scenario_outcome"]
+GATE1_FIELDS = ["group", "test_id", "req_id", "gate1", "remaining_lines", "tagged_functions",
+                "hit_functions", "scenario_outcome"]
 
 
 def target_reqs(arg: str | None, protocol: str) -> list[str]:
@@ -326,19 +363,22 @@ def main(argv=None) -> int:
 
     t0 = time.perf_counter()
     g1_tests = run_gate1(tb, args.base, args.ai, work)
-    g1 = gate1_rows(g1_tests, tags, reqs)
+    remaining = remaining_lines(g1_tests, tags, reqs)
+    g1 = gate1_rows(g1_tests, tags, reqs, remaining)
     t1 = time.perf_counter()
     mutants, runs, meta = run_gate2(tb, scns, tags, reqs, work, args.jobs)
     t2 = time.perf_counter()
 
     _write_csv(out / "gate1.csv", g1, GATE1_FIELDS)
     _write_csv(out / "mutants.csv", mutant_rows(mutants, runs, scns), MUTANT_FIELDS)
-    summary = summary_rows(reqs, tags, scns, g1, mutants, runs, set(meta["eligible"]))
+    summary = summary_rows(reqs, tags, scns, g1, mutants, runs, set(meta["eligible"]), remaining)
     _write_csv(out / "summary.csv", summary, SUMMARY_FIELDS)
     (out / "gates_run.json").write_text(json.dumps({
         "target": tb.name, "src_root": str(tb.src_root), "reqs": reqs,
         "tagged_functions": [{"ref": f.ref, "reqs": f.reqs, "lines": [f.start_line, f.end_line]}
                              for f in tags.functions],
+        "neutral": str(tb.neutral),
+        "gate1_remaining_lines": {r: {p: sorted(v) for p, v in rem.items()} for r, rem in remaining.items()},
         "gate1_sec": round(t1 - t0, 2), "gate2_sec": round(t2 - t1, 2), "gate2": meta,
         "gate1_coverage": g1_tests}, indent=1) + "\n", encoding="utf-8")
     n_err = sum(r["status"] == "build_error" for r in runs.values())

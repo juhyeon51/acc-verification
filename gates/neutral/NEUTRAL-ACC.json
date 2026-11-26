@@ -1,0 +1,49 @@
+{
+  "format": "scenario/1",
+  "id": "NEUTRAL-ACC",
+  "title": "neutral: ON, SET at v_ego 20 / v_set 25, no lead vehicle, 20 cycles",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-001"
+  ],
+  "origin": "human",
+  "meta": {
+    "purpose": "gate-1 neutral run: lines it executes count as 'always executed'. Not a test: no expectations, excluded from all scores."
+  },
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": false,
+    "c": 0.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON",
+      "pulse": {
+        "btn_on": true
+      }
+    },
+    {
+      "note": "SET",
+      "pulse": {
+        "btn_set": true
+      }
+    },
+    {
+      "note": "same inputs, no lead vehicle",
+      "repeat": 20
+    }
+  ]
+}

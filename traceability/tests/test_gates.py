@@ -114,7 +114,8 @@ def test_test_running_only_other_requirements_fails_gate1(tmp_path):
     cfg = tmp_path / "target.json"
     cfg.write_text(json.dumps({"name": "toy_thermo", "src_root": str(src), "sources": ["toy/thermo.c"],
                                "tag_files": ["toy/thermo.c"], "cov_filter": "toy/",
-                               "requirements": str(src / "toy/requirements.yaml")}), encoding="utf-8")
+                               "requirements": str(src / "toy/requirements.yaml"),
+                               "neutral": str(ROOT / "gates/neutral/NEUTRAL-TOY.json")}), encoding="utf-8")
     base = tmp_path / "base"
     off = ScenarioBuilder(TOY, id="TC-TOY-7101", title="stays OFF", verifies=["REQ-TOY-005"],
                           defaults={"temp": 20.0, "set_point": 20.0})
@@ -153,3 +154,43 @@ def test_one_to_many_mutants_count_for_every_tagged_requirement(tmp_path):
     assert nm and all(r["one_to_many"] == "True" for r in nm)
     for req in ("REQ-TOY-001", "REQ-TOY-002", "REQ-TOY-007"):
         assert s[req]["one_to_many"] == "True" and int(s[req]["mutants"]) == len(nm)
+
+
+def test_other_requirement_lines_only_fails_gate1_on_original_toy(tmp_path):
+    """Original toy (tags untouched): a REQ-TOY-005 test that only adds REQ-TOY-006 lines fails."""
+    base = tmp_path / "base"
+    b = ScenarioBuilder(TOY, id="TC-TOY-7301", title="sensor glitch in IDLE", verifies=["REQ-TOY-005"],
+                        defaults={"temp": 20.0, "set_point": 20.0})
+    b.press("btn_on").hold(3).hold(2, in_={"sensor_valid": False}).hold(3, in_={"sensor_valid": True},
+                                                                           expect=[{"out": "power", "eq": 0.0}])
+    b.save(base)
+    _heat("TC-TOY-7302", "REQ-TOY-005").save(base)
+    out = tmp_path / "out"
+    assert gates.main(["--base", str(base), "--target", "toy_thermo", "--reqs", "REQ-TOY-005",
+                       "--out", str(out), "--work", str(tmp_path / "w")]) == 0
+    rows = {r["test_id"]: r for r in _gate1(out)}
+    assert rows["TC-TOY-7301"]["gate1"] == "fail" and rows["TC-TOY-7302"]["gate1"] == "pass"
+    run = json.loads((out / "gates_run.json").read_text(encoding="utf-8"))
+    cov = next(t for t in run["gate1_coverage"].values() if t["test_id"] == "TC-TOY-7301")["coverage"]
+    neutral = next(t for t in run["gate1_coverage"].values() if t["group"] == "neutral")["coverage"]
+    extra = set(cov["toy/thermo.c"]["lines"]) - set(neutral["toy/thermo.c"]["lines"])
+    assert extra and not extra & set(run["gate1_remaining_lines"]["REQ-TOY-005"]["toy/thermo.c"])
+    assert int(_summary(out)["REQ-TOY-005"]["gate1_remaining_lines"]) > 0
+
+
+def test_requirement_with_no_remaining_lines_is_undecidable():
+    from traceability.tags import TaggedFunction, TagMap
+    f = TaggedFunction("x.c", "always", ("REQ-X-001",), 10, 14, 0, 0)
+    g = TaggedFunction("x.c", "sometimes", ("REQ-X-002",), 20, 24, 0, 0)
+    tests = {"n": {"group": "neutral", "test_id": "N", "verifies": [],
+                   "coverage": {"x.c": {"lines": [10, 11, 12, 20]}},
+                   "instrumented": {"x.c": [10, 11, 12, 20, 21, 22]}},
+             "t": {"group": "base", "test_id": "T", "verifies": ["REQ-X-001", "REQ-X-002"],
+                   "coverage": {"x.c": {"lines": [10, 11, 12, 20, 22]}}, "outcome": "passed",
+                   "scenario_outcome": "pass"}}
+    tm = TagMap([f, g])
+    rem = gates.remaining_lines(tests, tm, ["REQ-X-001", "REQ-X-002"])
+    assert rem["REQ-X-001"] == {} and rem["REQ-X-002"] == {"x.c": {21, 22}}
+    rows = {r["req_id"]: r for r in gates.gate1_rows(tests, tm, ["REQ-X-001", "REQ-X-002"], rem)}
+    assert rows["REQ-X-001"]["gate1"] == gates.UNDECIDABLE
+    assert rows["REQ-X-002"]["gate1"] == "pass" and rows["REQ-X-002"]["remaining_lines"] == 2

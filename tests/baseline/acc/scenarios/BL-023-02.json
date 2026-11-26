@@ -1,0 +1,58 @@
+{
+  "format": "scenario/1",
+  "id": "BL-023-02",
+  "title": "가속 중 v_ego 10 → 20 급변",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-023"
+  ],
+  "origin": "human",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 50.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "in": {
+        "v_ego": 10.0,
+        "v_set": 40.0
+      },
+      "pulse": {
+        "btn_on": true
+      }
+    },
+    {
+      "pulse": {
+        "btn_set": true
+      }
+    },
+    {
+      "repeat": 30
+    },
+    {
+      "in": {
+        "v_ego": 20.0
+      },
+      "expect": [
+        {
+          "out": "target_accel",
+          "le": 2.0
+        }
+      ]
+    }
+  ]
+}

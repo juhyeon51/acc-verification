@@ -1,0 +1,75 @@
+{
+  "format": "scenario/1",
+  "id": "BL-031-03",
+  "title": "고지 중 재활성화 후 다시 저속 해제",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-031"
+  ],
+  "origin": "human",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 50.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "pulse": {
+        "btn_on": true
+      }
+    },
+    {
+      "pulse": {
+        "btn_set": true
+      }
+    },
+    {
+      "in": {
+        "v_ego": 5.5
+      },
+      "repeat": 5
+    },
+    {
+      "in": {
+        "v_ego": 20.0
+      },
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        },
+        {
+          "out": "deactivation_notice",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "in": {
+        "v_ego": 5.5
+      },
+      "expect": [
+        {
+          "out": "deactivation_notice",
+          "eq": true
+        }
+      ]
+    }
+  ]
+}

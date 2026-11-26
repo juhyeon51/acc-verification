@@ -1,0 +1,53 @@
+{
+  "format": "scenario/1",
+  "id": "BL-023-01",
+  "title": "v_ego 10에서 30주기 가속: 매 주기 상한 이하",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-023"
+  ],
+  "origin": "human",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 50.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "in": {
+        "v_ego": 10.0,
+        "v_set": 40.0
+      },
+      "pulse": {
+        "btn_on": true
+      }
+    },
+    {
+      "pulse": {
+        "btn_set": true
+      }
+    },
+    {
+      "repeat": 30,
+      "expect": [
+        {
+          "out": "target_accel",
+          "le": 3.3333333333333335
+        }
+      ]
+    }
+  ]
+}

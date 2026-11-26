@@ -1,0 +1,57 @@
+{
+  "format": "scenario/1",
+  "id": "BL-011-03",
+  "title": "가속 중(a_prev > 0) v_low 이하로 떨어짐: 같은 주기에 ≤ 0",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-011"
+  ],
+  "origin": "human",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 50.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "in": {
+        "v_set": 30.0
+      },
+      "pulse": {
+        "btn_on": true
+      }
+    },
+    {
+      "pulse": {
+        "btn_set": true
+      }
+    },
+    {
+      "repeat": 4
+    },
+    {
+      "in": {
+        "v_ego": 8.0
+      },
+      "expect": [
+        {
+          "out": "target_accel",
+          "le": 0.0
+        }
+      ]
+    }
+  ]
+}

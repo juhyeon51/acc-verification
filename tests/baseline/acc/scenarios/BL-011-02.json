@@ -1,0 +1,52 @@
+{
+  "format": "scenario/1",
+  "id": "BL-011-02",
+  "title": "v_ego = v_low 정확히 (경계)",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-011"
+  ],
+  "origin": "human",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 50.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "pulse": {
+        "btn_on": true
+      }
+    },
+    {
+      "pulse": {
+        "btn_set": true
+      }
+    },
+    {
+      "in": {
+        "v_ego": 8.33
+      },
+      "repeat": 3,
+      "expect": [
+        {
+          "out": "target_accel",
+          "le": 0.0
+        }
+      ]
+    }
+  ]
+}

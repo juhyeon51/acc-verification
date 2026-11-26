@@ -1,0 +1,51 @@
+{
+  "format": "scenario/1",
+  "id": "BL-004-02",
+  "title": "FAULT에서 OFF 버튼",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-004"
+  ],
+  "origin": "human",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 50.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "pulse": {
+        "btn_on": true
+      }
+    },
+    {
+      "in": {
+        "sensor_valid": false
+      }
+    },
+    {
+      "pulse": {
+        "btn_off": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "OFF"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "format": "scenario/1",
+  "id": "BL-025-02",
+  "title": "가속 중 오버라이드 1주기 후: a_prev = 0.0(009)에서 출발",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-025"
+  ],
+  "origin": "human",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 50.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "in": {
+        "v_set": 30.0
+      },
+      "pulse": {
+        "btn_on": true
+      }
+    },
+    {
+      "pulse": {
+        "btn_set": true
+      }
+    },
+    {
+      "repeat": 4
+    },
+    {
+      "in": {
+        "accel_override": true
+      }
+    },
+    {
+      "in": {
+        "accel_override": false
+      },
+      "expect": [
+        {
+          "out": "target_accel",
+          "in": [
+            -0.125,
+            0.125
+          ]
+        }
+      ]
+    }
+  ]
+}

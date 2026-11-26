@@ -1,0 +1,70 @@
+{
+  "format": "scenario/1",
+  "id": "BL-027-03",
+  "title": "해제 중 센서가 회복돼도 FAULT 유지, 해제 계속",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-027"
+  ],
+  "origin": "human",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 50.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "pulse": {
+        "btn_on": true
+      }
+    },
+    {
+      "pulse": {
+        "btn_set": true
+      }
+    },
+    {
+      "in": {
+        "lead_detected": true,
+        "range_valid": true,
+        "c": 15.0,
+        "dv": -2.0
+      },
+      "repeat": 10
+    },
+    {
+      "in": {
+        "sensor_valid": false
+      }
+    },
+    {
+      "in": {
+        "sensor_valid": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "FAULT"
+        },
+        {
+          "out": "target_accel",
+          "eq": -0.875,
+          "tol": 1e-06
+        }
+      ]
+    }
+  ]
+}

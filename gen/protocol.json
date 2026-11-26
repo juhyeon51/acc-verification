@@ -4,7 +4,11 @@
   "note": "Fill requirement_ids and set sealed=true together with docs/protocol.md when sealing (student).",
   "requirements": "requirements/requirements.yaml",
   "target": "acc",
-  "requirement_ids": [],
+  "requirement_ids": [
+    "REQ-ACC-004", "REQ-ACC-005", "REQ-ACC-007", "REQ-ACC-010",
+    "REQ-ACC-011", "REQ-ACC-013", "REQ-ACC-016", "REQ-ACC-023",
+    "REQ-ACC-025", "REQ-ACC-027", "REQ-ACC-031", "REQ-ACC-034"
+  ],
   "per_requirement": 5,
   "model": "claude-sonnet-5-5",
   "temperature": null,

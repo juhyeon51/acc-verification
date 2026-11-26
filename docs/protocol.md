@@ -99,3 +99,5 @@
 
 (봉인 뒤 생긴 일을 시간 순서로 적는다. 고친 것이 아니라 일어난 것을 적는다.)
 - 2026-11-27: tests/baseline/acc/test_acc_baseline.py(기준 시나리오 JSON을 pytest로 실행하는 연결 파일, 기대값·입력 없음)가 봉인 커밋에서 빠져 있어 추가 커밋함. 시나리오 JSON과 기대값은 봉인 커밋(c792042)과 같다. 관문(make gates)은 이 파일을 쓰지 않는다.
+- 2026-11-27: gen/protocol.json의 requirement_ids가 봉인 커밋(c792042)에서 비어 있어 생성 스크립트가 실행되지 않았다(API 호출 없음). protocol.md 1절의 대상 12개를 그대로 채워 커밋했다. 대상·모델·개수 등 다른 값은 바꾸지 않았다.
+- 2026-11-27: 4절의 "AI에게 주는 입력"에 gen/prompts/system.md, gen/prompts/user_template.md가 빠져 있다. 두 파일은 봉인 커밋 이전에 커밋되어 봉인 시점 상태로 고정되어 있으며, 생성에 사용된다(protocol.json의 prompt_files).

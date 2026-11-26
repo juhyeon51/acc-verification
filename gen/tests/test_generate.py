@@ -122,3 +122,13 @@ def test_override_run_refuses_gen_runs(tmp_path):
 
 def test_unsealed_protocol_refuses_real_run(tmp_path):
     assert g.main(["--out", str(tmp_path / "x")], client=Client("{}")) == 2
+
+
+def test_nan_string_input_is_valid_but_bare_nan_is_e3(tmp_path):
+    ok = _valid()
+    ok["defaults"]["temp"] = "NaN"
+    _, _, rows, _ = _run(tmp_path / "a", json.dumps({"scenarios": [ok]}), n=1)
+    assert (rows[0]["valid"], rows[0]["error"]) == ("1", "0")
+    bare = json.dumps({"scenarios": [ok]}).replace('"NaN"', "NaN")
+    _, _, rows, _ = _run(tmp_path / "b", bare, n=1)
+    assert (rows[0]["e3_unparsed_response"], rows[0]["valid"]) == ("1", "0")

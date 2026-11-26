@@ -27,6 +27,7 @@ TARGETS = {
 }
 
 DEFAULT_TOL = 1e-6  # absolute, float fields only (C1-3)
+NAN_TOKEN = "NaN"   # the only way to write NaN: float *input* fields only (C1 D-1)
 
 CTYPE = {
     "double": ctypes.c_double, "float": ctypes.c_float, "bool": ctypes.c_bool,
@@ -213,11 +214,20 @@ def _value_for(target: Target, kind: str, name: str, value, where: str):
         if not isinstance(value, bool):
             raise ScenarioError(f"{where}: {name} is bool, got {value!r}")
         return value
+    if value == NAN_TOKEN and kind == "input" and f["type"] in FLOAT_TYPES:
+        return math.nan
+    if isinstance(value, float) and not math.isfinite(value):
+        raise ScenarioError(f"{where}: {name}: non-finite number {value!r} "
+                            f"(write NaN as the string {NAN_TOKEN!r}, float inputs only; no infinity)")
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ScenarioError(f"{where}: {name} is {f['type']}, got {value!r}")
     if f["type"] not in FLOAT_TYPES and not float(value).is_integer():
         raise ScenarioError(f"{where}: {name} is {f['type']}, got non-integer {value!r}")
     return value if f["type"] in FLOAT_TYPES else int(value)
+
+
+def _finite(x) -> bool:
+    return not isinstance(x, bool) and isinstance(x, (int, float)) and math.isfinite(x)
 
 
 def _validate_check(target: Target, chk, where: str) -> None:
@@ -245,14 +255,13 @@ def _validate_check(target: Target, chk, where: str) -> None:
     elif not is_num:
         raise ScenarioError(f"{where}: {op!r} needs a numeric output, {name} is not")
     elif op == "in":
-        if (not isinstance(v, list) or len(v) != 2
-                or any(isinstance(x, bool) or not isinstance(x, (int, float)) for x in v) or v[0] > v[1]):
-            raise ScenarioError(f"{where}: 'in' needs [lo, hi] with lo <= hi, got {v!r}")
-    elif isinstance(v, bool) or not isinstance(v, (int, float)):
-        raise ScenarioError(f"{where}: {op!r} needs a number, got {v!r}")
+        if (not isinstance(v, list) or len(v) != 2 or not all(_finite(x) for x in v) or v[0] > v[1]):
+            raise ScenarioError(f"{where}: 'in' needs [lo, hi] with finite lo <= hi, got {v!r}")
+    elif not _finite(v):
+        raise ScenarioError(f"{where}: {op!r} needs a finite number, got {v!r}")
     if "tol" in chk:
         t = chk["tol"]
-        if not is_num or isinstance(t, bool) or not isinstance(t, (int, float)) or t < 0:
+        if not is_num or not _finite(t) or t < 0:
             raise ScenarioError(f"{where}: 'tol' must be a number >= 0 on a numeric output")
 
 
@@ -368,9 +377,18 @@ def run_scenario(scn: dict, library: str | Path | None = None) -> Result:
     return res
 
 
+def _reject_constant(name: str):
+    raise ScenarioError(f"non-standard JSON constant {name} (write NaN as the string {NAN_TOKEN!r})")
+
+
+def loads_strict(text: str):
+    """Standard JSON only: bare NaN / Infinity / -Infinity are rejected."""
+    return json.loads(text, parse_constant=_reject_constant)
+
+
 def load_scenario(path: str | Path) -> dict:
     path = Path(path)
-    scn = json.loads(path.read_text(encoding="utf-8"))
+    scn = loads_strict(path.read_text(encoding="utf-8"))
     if isinstance(scn, dict) and scn.get("id") and path.stem != scn["id"]:
         raise ScenarioError(f"{path.name}: file name must be <id>.json ({scn['id']}.json)")
     return scn

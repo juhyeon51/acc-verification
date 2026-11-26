@@ -111,3 +111,38 @@ def test_expectations_are_copied_not_shared():
     b.hold(1, expect=exp)
     exp[0]["eq"] = "IDLE"
     assert b.to_dict()["steps"][0]["expect"] == [{"out": "mode", "eq": "OFF"}]
+
+
+# ---- NaN inputs (C1 D-1) ---------------------------------------------------
+
+def test_float_nan_is_written_as_string_and_file_is_strict_json(tmp_path):
+    from runner.scenario_runner import loads_strict, run_scenario
+    b = ScenarioBuilder(TOY, id="TC-TOY-9010", title="t", verifies=["REQ-TOY-006"],
+                        defaults={"temp": float("nan"), "set_point": 20.0})
+    b.press("btn_on").hold(2, in_={"set_point": float("nan")})
+    d = b.to_dict()
+    assert d["defaults"]["temp"] == "NaN" and d["steps"][1]["in"] == {"set_point": "NaN"}
+    p = b.save(tmp_path)
+    assert loads_strict(p.read_text(encoding="utf-8")) == d
+    assert run_scenario(d).outcome == "pass"
+
+
+@pytest.mark.parametrize("call", [
+    lambda b: b.hold(1, in_={"temp": float("inf")}),
+    lambda b: b.hold(1, in_={"sensor_valid": float("nan")}),
+    lambda b: b.hold(1, in_={"btn_on": "NaN"}),
+], ids=["inf", "nan-bool", "nan-string-bool"])
+def test_bad_nan_input_is_error(call):
+    b = ScenarioBuilder(TOY, id="TC-TOY-9011", title="t", verifies=["REQ-TOY-006"],
+                        defaults={"temp": 20.0, "set_point": 20.0})
+    with pytest.raises(ScenarioBuildError):
+        call(b)
+
+
+def test_nan_in_expectation_refused_on_save(tmp_path):
+    b = ScenarioBuilder(TOY, id="TC-TOY-9012", title="t", verifies=["REQ-TOY-005"],
+                        defaults={"temp": 20.0, "set_point": 20.0})
+    b.hold(1, expect=[{"out": "power", "eq": float("nan")}])
+    with pytest.raises(ScenarioBuildError, match="NaN"):
+        b.save(tmp_path)
+    assert not (tmp_path / "TC-TOY-9012.json").exists()

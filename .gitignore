@@ -28,3 +28,6 @@ traceability/out/
 
 # Tool-check output of gen/generate_tests.py (not experiment results)
 gen/runs-toy/
+
+# Gate builds (traceability/gates.py)
+build-gates/

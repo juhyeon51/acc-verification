@@ -1,4 +1,4 @@
-# ACC 요구사항 v0.3 — reviewed
+# ACC 요구사항 v1.0 — 동결 (req-v1.0)
 # 상태: AI 초안 원본(코치 AI 작성). 학생 검토 전. 커밋 시 "draft(ai): ACC 요구사항 v0.3 (A1 판정 반영)"
 # 입력: requirements.yaml v0.2, docs/review-log.md(A1 판정), docs/decisions.md 결정 002(D-01~D-24, A1 보강 절)
 # 위험 분석: docs/hazard-analysis.md (v0.3, 동결)
@@ -18,9 +18,9 @@
 # 수치 표시: [ISO] ISO 15622 원문 값 / [D-nn] 결정 기록 근거 / [예시] 학습용 값 (결정 005: 이 값으로 동결, 차량 수준 타당성은 확인하지 않음)
 
 meta:
-  version: "0.3"
+  version: "1.0"
   date: "2026-11-26"
-  status: draft
+  status: frozen
   system_type: LSRA-2                                  # [D-01]
   allocated_to: "ACC 제어기 소프트웨어 (acc_step)"      # ISO 26262-8 6.4.2.3: 모든 요구사항의 할당 대상
   notation: "준정형 — 자연어 + 정의된 용어(definitions) + 수식 + 상태 전이표 + YAML 템플릿 (ISO 26262-8 표 1 1b, 각주 a·c)"
@@ -210,7 +210,7 @@ requirements:
   type: safety                  # R-023: functional → safety
   safety_goal: [SG-06]
   asil: A
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.1 상태도(ACC 켜짐*)", "6.6"]
   source: ISO15622
@@ -225,7 +225,7 @@ requirements:
   type: safety
   safety_goal: [SG-05]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.6 (자가 테스트 성공 전 재가동 금지)"]
   source: design   # D-16 ①: 실패 시 OFF 대신 FAULT로 가서 고지
@@ -240,7 +240,7 @@ requirements:
   type: safety                  # R-023
   safety_goal: [SG-06]
   asil: A
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["3 용어(ACC 꺼짐 상태)"]
   source: ISO15622
@@ -255,7 +255,7 @@ requirements:
   type: safety
   safety_goal: [SG-03]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.1 상태도(ACC 꺼짐*)", "6.6 표 2 3행(ACC 꺼짐 스위치 개입 후 즉시 종료)"]
   source: ISO15622
@@ -270,7 +270,7 @@ requirements:
   type: safety
   safety_goal: [SG-06]
   asil: A
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.1 (LSRA: v_low 이하 활성화 금지)", "6.4 (v_low ≥ 5 m/s)"]
   source: ISO15622   # C-4: 경계 "이하" → 활성화는 v_ego > v_low. R-005: 점진 해제 중 SET 무시
@@ -287,7 +287,7 @@ requirements:
   type: safety
   safety_goal: [SG-06]
   asil: A
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.1 (LSRA: v_low 이하 활성화 금지)"]
   source: ISO15622   # D-16 보강: v_set 범위 밖 수치는 SET 무시. R-005: a_prev < 0(점진 해제 중)이면 무시
@@ -303,7 +303,7 @@ requirements:
   type: safety
   safety_goal: [SG-03]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.3.1.2"]
   source: ISO15622   # D-12: 제동력 비교 대신 브레이크 입력만으로 해제 (ISO 최소 요구보다 엄격)
@@ -318,7 +318,7 @@ requirements:
   type: safety
   safety_goal: [SG-03]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.1 상태도(비활성화)"]
   source: ISO15622
@@ -333,7 +333,7 @@ requirements:
   type: safety
   safety_goal: [SG-03]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.3.1.4"]
   source: ISO15622   # D-13 ①, R-009: 전이 사건이 아니라 출력 수정자
@@ -348,7 +348,7 @@ requirements:
   type: safety
   safety_goal: [SG-05]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.1 (LSRA: 활성 → 대기 전환 허용)", "6.4 (5 m/s 이하에서 자동 비활성화 금지 → 제약 v_off > 5)"]
   source: ISO15622   # D-05 ②, R-018: v_off = 5.56은 프로젝트 선택값
@@ -363,7 +363,7 @@ requirements:
   type: safety
   safety_goal: [SG-02]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.1 (LSRA: v_low 이하 자동 가속 금지)", "6.4"]
   source: ISO15622   # D-05 ②, C-4(경계 "이하"), D-24(금지 조건 주기부터 즉시)
@@ -377,7 +377,7 @@ requirements:
   type: safety
   safety_goal: [SG-01]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.1 (더 낮은 속도로 자동 제어 — 이 식은 그 설계 구현, D-06 보강)", "6.2.1 (제어 모드 자동 전환)", "6.3.2 (선행 차량이 적응 제어에 사용됨)"]
   source: ISO15622   # D-06 ②. C-3(깜빡임): (a) 조치 없음 (결정 005)
@@ -394,7 +394,7 @@ requirements:
   type: safety
   safety_goal: [SG-01, SG-05]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.6 표 2 1~3행 (ACC 제어 정지)"]
   source: ISO15622   # D-14 ②, D-23 ①
@@ -409,7 +409,7 @@ requirements:
   type: safety
   safety_goal: [SG-01, SG-02]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: []
   source: design   # 센서 값 이상을 고장으로 취급 (ISO 15622 6.6 표 2 3행의 연장). R-001, C-1, D-16 보강
@@ -425,7 +425,7 @@ requirements:
   type: safety
   safety_goal: [SG-05]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.6 (고지는 시스템이 꺼질 때까지 유지, 자가 테스트 성공 전 재가동 금지)"]
   source: ISO15622   # D-23
@@ -440,7 +440,7 @@ requirements:
   type: safety
   safety_goal: [SG-03]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: []
   source: design
@@ -461,7 +461,7 @@ requirements:
   type: safety                  # R-023
   safety_goal: [SG-01]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.2.3.1"]
   source: ISO15622   # D-08 ②, R-011: ON과 GAP이 같은 주기이면 prev.mode = OFF 이므로 GAP 무시
@@ -476,7 +476,7 @@ requirements:
   type: safety
   safety_goal: [SG-01]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.3.1.8 (꺼짐 후 시간 간격 기본값 1.5 s 이상)"]
   source: ISO15622   # R-012로 REQ-ACC-017에서 분리, D-08 보강
@@ -494,7 +494,7 @@ requirements:
   type: safety                  # R-023
   safety_goal: [SG-02]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["3 용어(설정 속도는 최대 요구 속도)", "6.1"]
   source: design   # CK-h 예외 근거: D-06 ②(모드 판정 검증 가능성), ISO 26262-8 표 1 각주 d
@@ -508,7 +508,7 @@ requirements:
   type: safety                  # R-023
   safety_goal: [SG-01]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.2.3.1", "6.4 (근거리 검지·거리 미상)"]
   source: design   # CK-h 예외 근거: D-06 ②. R-012: 거리 무효 시 0.0은 REQ-ACC-020에서 이동
@@ -525,7 +525,7 @@ requirements:
   type: safety
   safety_goal: [SG-02]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.4 (d₀~d₁에서 검지되고 거리를 모르면 자동 가속 금지)"]
   source: ISO15622   # D-17 ①, D-24
@@ -539,7 +539,7 @@ requirements:
   type: safety
   safety_goal: [SG-01, SG-02]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.1 (더 낮은 속도로 자동 제어 — 이 식은 그 설계 구현, D-06 보강)"]
   source: ISO15622   # R-012: 저속 제한은 REQ-ACC-011로 이동. R-020: 차량 수준 행위 검증은 범위 밖, 위협 요인으로 기록 (결정 005)
@@ -553,7 +553,7 @@ requirements:
   type: safety
   safety_goal: [SG-02, SG-04]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.4"]
   source: design   # A1 공통 원칙 2: 기본 계산 → 가속 금지 → 변화율 제한 → 절대 한계
@@ -574,7 +574,7 @@ requirements:
   type: safety
   safety_goal: [SG-02]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test, analysis]   # R-015, R-019
   iso15622: ["6.4 (평균 자동 가속도 2초 평균: 20 m/s 이상 2, 5 m/s 이하 4 — 명령 순간값으로 파생)"]
   source: ISO15622   # D-09 ②, D-10 ①, D-22 ①, R-002(무효 속도 상수), R-003(모든 경로의 마지막 단계)
@@ -588,7 +588,7 @@ requirements:
   type: safety
   safety_goal: [SG-04]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test, analysis]   # R-015, R-019
   iso15622: ["6.4 (평균 자동 감속도 2초 평균: 20 m/s 이상 3.5, 5 m/s 이하 5 — 명령 순간값으로 파생)"]
   source: ISO15622   # R-002, R-003
@@ -602,7 +602,7 @@ requirements:
   type: safety
   safety_goal: [SG-04]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test, analysis]   # R-016, R-019
   iso15622: ["6.4 (네거티브 저크 1초 평균: 20 m/s 이상 2.5, 5 m/s 이하 5 — 명령 순간값으로 파생)"]
   source: ISO15622   # 양의 방향은 D-11 ①(편의)로 같은 한계 적용. 기준점 a_ref는 D-24
@@ -620,7 +620,7 @@ requirements:
   type: safety
   safety_goal: [SG-04]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test, analysis]
   iso15622: []
   source: design   # C-2: SG-04 "의도하지 않은 감속"을 다루는 요구사항
@@ -640,7 +640,7 @@ requirements:
   type: safety
   safety_goal: [SG-02, SG-06]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test, analysis]
   iso15622: ["3 용어(ACC 대기: 종방향 제어 없음)"]
   source: ISO15622   # R-012: OFF이면 항상 0(OFF는 releasing이 될 수 없음). 001·002·003·004·007·008의 0 출력을 이 요구사항이 담당
@@ -654,7 +654,7 @@ requirements:
   type: safety
   safety_goal: [SG-05, SG-02]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.6 표 2 1행(엔진 고장: 제동 유지 권고 — 의도적 차이, D-15 보강)", "6.6 표 2 3행(센서 고장: 마지막 유효 제동 명령에서 시작, 갑작스러운 해제 금지)"]
   source: ISO15622   # D-15 ①, R-003(절대 한계 마지막)
@@ -669,7 +669,7 @@ requirements:
   type: safety
   safety_goal: [SG-03]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.6 표 2 3행(제동 장치, 가속 페달, ACC 꺼짐 스위치 개입 후 즉시 종료)"]
   source: ISO15622   # R-021: btn_cancel은 운전자의 명시적 개입으로 프로젝트에서 추가. btn_off는 REQ-ACC-004 → 026
@@ -684,7 +684,7 @@ requirements:
   type: safety
   safety_goal: [SG-05]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.6 표 2 2행(제동 시스템 고장: ACC 제어 정지)"]
   source: ISO15622   # R-008: 전이 후 mode 기준이므로 ACTIVE에서 제동 고장이 난 첫 주기부터 적용
@@ -702,7 +702,7 @@ requirements:
   type: safety
   safety_goal: [SG-05]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test, analysis]
   iso15622: ["6.3.2", "6.6 (즉시 고지, 시스템이 꺼질 때까지 유지)"]
   source: ISO15622   # D-18 ②
@@ -716,7 +716,7 @@ requirements:
   type: safety
   safety_goal: [SG-05]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: ["6.3.2 (자동 비활성화 시 고지)"]
   source: ISO15622   # R-017. 고장 고지는 REQ-ACC-030이 담당 (R-021)
@@ -734,7 +734,7 @@ requirements:
   type: safety                  # R-023
   safety_goal: [SG-01]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test, analysis]
   iso15622: ["6.3.2 (선행 차량이 적응 제어에 사용되면 차량 검지 신호 활성화)"]
   source: ISO15622   # D-06 ②. C-3(깜빡임): (a) 조치 없음 (결정 005)
@@ -752,7 +752,7 @@ requirements:
   type: safety
   safety_goal: [SG-01]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test, analysis]
   iso15622: []
   source: extension   # ISO 15622는 전방 장애물 경고로의 확장을 허용함 (개요). ttc_th는 [예시]
@@ -766,7 +766,7 @@ requirements:
   type: safety
   safety_goal: [SG-01]
   asil: C
-  status: reviewed
+  status: accepted
   verification: [test]
   iso15622: []
   source: extension   # D-19 보강(R-025: 033만으로는 운전자 반응 시간 동안 접근이 계속됨), R-004, D-24. 세부 모드는 REQ-ACC-012

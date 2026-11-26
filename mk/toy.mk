@@ -10,7 +10,7 @@ TOY_BUILD  := build-toy
 TOY_LIB    := $(TOY_BUILD)/libthermo.so
 TOY_CFLAGS := -std=c11 -Wall -Wextra -Werror -O0 -g -fPIC
 TOY_PYTHON ?= python3
-# 공용 pytest.ini의 addopts(커버리지 옵션 등)가 장난감 테스트에 섞이지 않게 비운다
+# 공용 pytest.ini에는 현재 addopts가 없다. 나중에 추가되어도 장난감 테스트에 섞이지 않게 미리 비운다
 TOY_PYTEST := $(TOY_PYTHON) -m pytest -q -o addopts=""
 
 .PHONY: toy toy-test toy-clean
@@ -26,3 +26,5 @@ toy-test: toy
 
 toy-clean:
 	rm -rf $(TOY_BUILD)
+
+CHECK_EXTRA += toy-test

@@ -71,6 +71,7 @@ check:
 	$(MAKE) lint-tools
 	$(MAKE) test
 	$(MAKE) coverage
+	@for t in $(CHECK_EXTRA); do $(MAKE) $$t || exit 1; done
 
 env:
 	@$(CC) --version | head -n 1
@@ -113,4 +114,5 @@ clean:
 	find . -path ./.venv -prune -o \( -name '*.gcda' -o -name '*.gcno' -o -name '*.gcov' \) -type f -print -exec rm -f {} +
 
 # 작업별 make 타깃 (docs/interfaces.md 0절). 반드시 파일 끝에 둔다.
+CHECK_EXTRA :=
 -include mk/*.mk

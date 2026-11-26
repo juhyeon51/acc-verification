@@ -1,0 +1,164 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261126T152900Z-856565-0053",
+  "title": "고지 창 안에서 다시 ACTIVE가 되면 고지 즉시 중단, 새 진입 주기부터 40주기 다시 셈",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-031"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 20.0,
+    "lead_detected": false,
+    "range_valid": false,
+    "c": 0.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "활성화",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "deactivation_notice",
+          "eq": false,
+          "req": "REQ-ACC-031"
+        }
+      ]
+    },
+    {
+      "note": "첫 번째 진입 주기 k",
+      "in": {
+        "v_ego": 5.0
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        },
+        {
+          "out": "deactivation_notice",
+          "eq": true,
+          "req": "REQ-ACC-031"
+        }
+      ]
+    },
+    {
+      "note": "창 안에서 고지 유지 (k+1 ~ k+5)",
+      "repeat": 5,
+      "expect": [
+        {
+          "out": "deactivation_notice",
+          "eq": true,
+          "req": "REQ-ACC-031"
+        }
+      ]
+    },
+    {
+      "note": "창 안에서 SET 재활성화: mode가 ACTIVE인 주기가 생겼으므로 고지 false",
+      "in": {
+        "v_ego": 20.0
+      },
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        },
+        {
+          "out": "deactivation_notice",
+          "eq": false,
+          "req": "REQ-ACC-031"
+        }
+      ]
+    },
+    {
+      "note": "활성 유지 중 고지 없음",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        },
+        {
+          "out": "deactivation_notice",
+          "eq": false,
+          "req": "REQ-ACC-031"
+        }
+      ]
+    },
+    {
+      "note": "두 번째 진입 주기 k2: 고지 다시 true",
+      "in": {
+        "v_ego": 5.0
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        },
+        {
+          "out": "deactivation_notice",
+          "eq": true,
+          "req": "REQ-ACC-031"
+        }
+      ]
+    },
+    {
+      "note": "k2+1 ~ k2+39 고지 유지",
+      "repeat": 39,
+      "expect": [
+        {
+          "out": "deactivation_notice",
+          "eq": true,
+          "req": "REQ-ACC-031"
+        }
+      ]
+    },
+    {
+      "note": "k2+40: 고지 해제",
+      "expect": [
+        {
+          "out": "deactivation_notice",
+          "eq": false,
+          "req": "REQ-ACC-031"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261126T152900Z-856565",
+      "req_id": "REQ-ACC-031",
+      "index": 2,
+      "ai_id": "ACC-031-C"
+    }
+  }
+}

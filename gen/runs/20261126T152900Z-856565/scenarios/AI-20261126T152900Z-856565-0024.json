@@ -1,0 +1,98 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261126T152900Z-856565-0024",
+  "title": "양의 가속 중이던 ACTIVE에서 v_ego가 v_low 이하로 떨어진 첫 주기부터 가속 금지",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-011"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 15.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 100.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_cancel": false,
+    "btn_set": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 버튼으로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "SET으로 ACTIVE_SPEED 진입",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-012"
+        }
+      ]
+    },
+    {
+      "note": "v_ego 15에서 가속이 쌓이도록 몇 주기 유지(a_prev > 0 이 된다)",
+      "repeat": 5,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        }
+      ],
+      "expect_last": [
+        {
+          "out": "target_accel",
+          "gt": 0.5,
+          "req": "REQ-ACC-022"
+        }
+      ]
+    },
+    {
+      "note": "v_ego가 7.0으로 떨어짐: a_prev가 양수여도 전환 첫 주기부터 target_accel ≤ 0",
+      "in": {
+        "v_ego": 7.0
+      },
+      "repeat": 5,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        },
+        {
+          "out": "target_accel",
+          "le": 0.0,
+          "req": "REQ-ACC-011"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261126T152900Z-856565",
+      "req_id": "REQ-ACC-011",
+      "index": 3,
+      "ai_id": "REQ-ACC-011-D"
+    }
+  }
+}

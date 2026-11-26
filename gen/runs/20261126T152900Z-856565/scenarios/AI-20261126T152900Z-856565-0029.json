@@ -1,0 +1,116 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261126T152900Z-856565-0029",
+  "title": "ACTIVE에서 타당 범위 경계값은 고장 아님, 범위를 넘는 c는 FAULT",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-013"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": false,
+    "c": 0.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "note": "SET으로 활성화",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-012"
+        }
+      ]
+    },
+    {
+      "note": "경계값 v_ego=70, v_set=41.67, c=250, dv=-70은 모두 타당. 고장으로 전환하지 않고 ACTIVE 유지",
+      "in": {
+        "v_ego": 70.0,
+        "v_set": 41.67,
+        "lead_detected": true,
+        "range_valid": true,
+        "c": 250.0,
+        "dv": -70.0
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "ne": "FAULT",
+          "req": "REQ-ACC-013"
+        },
+        {
+          "out": "mode",
+          "ne": "STANDBY"
+        },
+        {
+          "out": "mode",
+          "ne": "OFF"
+        }
+      ]
+    },
+    {
+      "note": "c가 250을 약간 넘으면 비타당 입력: 이 주기에 FAULT",
+      "in": {
+        "c": 250.5
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "FAULT",
+          "req": "REQ-ACC-013"
+        }
+      ]
+    },
+    {
+      "note": "입력이 다시 타당해져도 FAULT 유지",
+      "in": {
+        "c": 100.0
+      },
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "FAULT"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261126T152900Z-856565",
+      "req_id": "REQ-ACC-013",
+      "index": 3,
+      "ai_id": "REQ-ACC-013-D"
+    }
+  }
+}

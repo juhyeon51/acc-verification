@@ -1,0 +1,100 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261126T152900Z-856565-0005",
+  "title": "ACTIVE_FOLLOW에서 NaN 입력과 함께 OFF 버튼을 눌러도 OFF",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-004"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": true,
+    "range_valid": true,
+    "c": 30.0,
+    "dv": -2.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "선행차가 검지된 상태에서 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스로 활성화. d_des = 30 이므로 a_gap = -1.2 < a_speed = 2.0 이고 ACTIVE_FOLLOW",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW",
+          "req": "REQ-ACC-012"
+        }
+      ]
+    },
+    {
+      "note": "OFF 펄스와 함께 v_ego, v_set, c, dv가 모두 NaN. 입력이 타당하지 않아도 OFF가 우선",
+      "pulse": {
+        "btn_off": true,
+        "v_ego": "NaN",
+        "v_set": "NaN",
+        "c": "NaN",
+        "dv": "NaN"
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "OFF",
+          "req": "REQ-ACC-004"
+        },
+        {
+          "out": "vehicle_detected",
+          "eq": false,
+          "req": "REQ-ACC-032"
+        },
+        {
+          "out": "fault_indicator",
+          "eq": false,
+          "req": "REQ-ACC-030"
+        }
+      ]
+    },
+    {
+      "note": "입력이 정상으로 돌아와도 OFF 유지",
+      "repeat": 3,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "OFF"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261126T152900Z-856565",
+      "req_id": "REQ-ACC-004",
+      "index": 4,
+      "ai_id": "AI-REQ-ACC-004-05"
+    }
+  }
+}

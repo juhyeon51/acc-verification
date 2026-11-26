@@ -1,0 +1,75 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261126T152900Z-856565-0056",
+  "title": "SET 진입 주기부터 충돌 임박이면 매 주기 da_max씩 감속을 키운다",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-034"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": true,
+    "range_valid": true,
+    "c": 20.0,
+    "dv": -10.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입. TTC = 20/10 = 2.0 s 이지만 아직 ACTIVE가 아니다",
+      "pulse": {
+        "btn_on": true
+      }
+    },
+    {
+      "note": "SET 펄스: 진입 주기에 ACTIVE이고 imminent(TTC 2.0 < 2.5). v_ego=20이므로 da_max=2.5×0.05=0.125, a_prev=0.0 이므로 -0.125",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "target_accel",
+          "eq": -0.125,
+          "req": "REQ-ACC-034"
+        }
+      ]
+    },
+    {
+      "note": "imminent가 계속되면 매 주기 0.125씩 감속이 커진다: -0.25, -0.375, -0.5, -0.625",
+      "repeat": 4,
+      "expect": [
+        {
+          "out": "target_accel",
+          "lt": -0.125,
+          "req": "REQ-ACC-034"
+        }
+      ],
+      "expect_last": [
+        {
+          "out": "target_accel",
+          "eq": -0.625,
+          "req": "REQ-ACC-034"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261126T152900Z-856565",
+      "req_id": "REQ-ACC-034",
+      "index": 0,
+      "ai_id": ""
+    }
+  }
+}

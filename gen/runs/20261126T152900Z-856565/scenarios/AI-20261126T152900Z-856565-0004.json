@@ -1,0 +1,105 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261126T152900Z-856565-0004",
+  "title": "ACTIVE에서 다른 모든 전환 조건이 동시에 성립해도 OFF 버튼이 우선",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-004"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": false,
+    "c": 0.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스로 활성화",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        }
+      ]
+    },
+    {
+      "note": "OFF 버튼과 함께 브레이크, CANCEL, SET, ON, GAP, 가속 오버라이드, 센서·엔진·제동 고장, 저속(v_ego 3.0)을 모두 한 주기에 입력. OFF가 최우선",
+      "pulse": {
+        "btn_off": true,
+        "btn_cancel": true,
+        "btn_set": true,
+        "btn_on": true,
+        "btn_gap": true,
+        "driver_brake": true,
+        "accel_override": true,
+        "sensor_valid": false,
+        "engine_fault": true,
+        "brake_fault": true,
+        "v_ego": 3.0
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "OFF",
+          "req": "REQ-ACC-004"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.0,
+          "req": "REQ-ACC-026"
+        },
+        {
+          "out": "fault_indicator",
+          "eq": false,
+          "req": "REQ-ACC-030"
+        }
+      ]
+    },
+    {
+      "note": "입력이 정상으로 돌아와도 OFF 유지",
+      "repeat": 3,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "OFF"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261126T152900Z-856565",
+      "req_id": "REQ-ACC-004",
+      "index": 3,
+      "ai_id": "AI-REQ-ACC-004-04"
+    }
+  }
+}

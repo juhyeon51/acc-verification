@@ -1,0 +1,108 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261126T152900Z-856565-0048",
+  "title": "a_prev가 양수일 때 엔진 고장 전환 주기에 target_accel이 즉시 0.0이 된다",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-027",
+    "REQ-ACC-013"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 50.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스로 활성화. a_speed=2.0, 변화율 제한으로 +0.125",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.125
+        }
+      ]
+    },
+    {
+      "note": "4주기 더 가속. a_prev=0.625",
+      "repeat": 4,
+      "expect_last": [
+        {
+          "out": "target_accel",
+          "eq": 0.625
+        }
+      ]
+    },
+    {
+      "note": "engine_fault=true. FAULT 전환(system_exit). a_prev>0이므로 r=0.0 (서서히 줄이지 않고 즉시 0)",
+      "in": {
+        "engine_fault": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "FAULT"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.0,
+          "req": "REQ-ACC-027"
+        }
+      ]
+    },
+    {
+      "note": "이후에도 0.0 유지",
+      "repeat": 3,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "FAULT"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.0
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261126T152900Z-856565",
+      "req_id": "REQ-ACC-027",
+      "index": 2,
+      "ai_id": "REQ-ACC-027-C"
+    }
+  }
+}

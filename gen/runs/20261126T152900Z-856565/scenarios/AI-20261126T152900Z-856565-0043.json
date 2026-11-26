@@ -1,0 +1,97 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261126T152900Z-856565-0043",
+  "title": "중간 속도(12.5 m/s)에서는 보간된 저크 한계(3.75)로 da_max=0.1875가 적용된다",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-025"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 12.5,
+    "v_set": 20.0,
+    "lead_detected": false,
+    "range_valid": false,
+    "c": 100.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스로 활성화. v_ego=12.5에서 J_max=3.75, da_max=0.1875, A_max=3.0. a_speed=3.0이 요구되지만 첫 주기는 I=[-0.1875, 0.1875]",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        },
+        {
+          "out": "target_accel",
+          "in": [
+            -0.1875,
+            0.1875
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    },
+    {
+      "note": "두 번째 활성 주기. 누적 변화는 0.375 이내",
+      "expect": [
+        {
+          "out": "target_accel",
+          "in": [
+            -0.375,
+            0.375
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    },
+    {
+      "note": "3~4번째 활성 주기. 누적 변화는 0.75 이내",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "target_accel",
+          "in": [
+            -0.75,
+            0.75
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261126T152900Z-856565",
+      "req_id": "REQ-ACC-025",
+      "index": 2,
+      "ai_id": "ACC-025-0003"
+    }
+  }
+}

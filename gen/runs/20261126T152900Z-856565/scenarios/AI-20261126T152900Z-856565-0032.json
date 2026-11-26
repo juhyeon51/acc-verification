@@ -1,0 +1,82 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261126T152900Z-856565-0032",
+  "title": "ACTIVE에서 고장 조건은 브레이크·CANCEL·저속 해제보다 우선하여 FAULT가 된다",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-016"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 100.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-016"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스로 ACTIVE 진입",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-016"
+        }
+      ]
+    },
+    {
+      "note": "엔진 고장, 운전자 브레이크, CANCEL, 저속이 동시에 성립하면 고장 조건이 우선하여 STANDBY가 아니라 FAULT",
+      "pulse": {
+        "btn_cancel": true
+      },
+      "in": {
+        "engine_fault": true,
+        "driver_brake": true,
+        "v_ego": 3.0
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "FAULT",
+          "req": "REQ-ACC-016"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261126T152900Z-856565",
+      "req_id": "REQ-ACC-016",
+      "index": 1,
+      "ai_id": ""
+    }
+  }
+}

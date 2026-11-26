@@ -1,0 +1,85 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261126T152900Z-856565-0022",
+  "title": "v_ego가 v_low를 약간 초과(8.34)하면 가속 금지가 적용되지 않는 경계 대조",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-011",
+    "REQ-ACC-022"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 15.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 100.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_cancel": false,
+    "btn_set": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 버튼으로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "SET으로 ACTIVE_SPEED 진입",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-012"
+        }
+      ]
+    },
+    {
+      "note": "v_ego 8.34 > v_low: 금지 조건이 아니므로 a_prev=0 기준 변화율 제한 da_max(약 0.222)만큼 양의 가속이 나와야 한다. 011이 '이하'에만 적용됨을 확인",
+      "in": {
+        "v_ego": 8.34
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        },
+        {
+          "out": "target_accel",
+          "in": [
+            0.2,
+            0.25
+          ],
+          "req": "REQ-ACC-022",
+          "note": "a_cmd=0.4*(25-8.34), da_max=J_max*T, J_max=5-2.5*3.34/15"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261126T152900Z-856565",
+      "req_id": "REQ-ACC-011",
+      "index": 1,
+      "ai_id": "REQ-ACC-011-B"
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261126T152900Z-856565-0045",
+  "title": "허용 구간 I가 비는 경우(D_max 축소로 a_ref가 한계 밖): target_accel은 a_ref에 가장 가까운 한계값 -D_max",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-025"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 10.0,
+    "v_set": 20.0,
+    "lead_detected": true,
+    "range_valid": true,
+    "c": 20.0,
+    "dv": -10.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스로 활성화. TTC=2 s < 2.5 s이므로 충돌 임박이고 REQ-ACC-034로 감속이 증가한다. v_ego=10에서 da_max≈0.2083, a_prev=0",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW"
+        },
+        {
+          "out": "target_accel",
+          "in": [
+            -0.2084,
+            0.2084
+          ],
+          "req": "REQ-ACC-025"
+        },
+        {
+          "out": "target_accel",
+          "eq": -0.2083333,
+          "tol": 1e-05,
+          "note": "REQ-ACC-034: min(a_prev,0)-da_max"
+        }
+      ]
+    },
+    {
+      "note": "v_ego=6.0(v_off 이상)으로 낮추어 15주기 충돌 임박 유지. da_max≈0.2417, D_max=4.9로 감속이 주기마다 커진다. 15주기 후 a_prev = -0.2083 - 15*0.2417 = -3.8333",
+      "in": {
+        "v_ego": 6.0
+      },
+      "repeat": 15,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW"
+        },
+        {
+          "out": "target_accel",
+          "in": [
+            -3.834,
+            0.0
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ],
+      "expect_last": [
+        {
+          "out": "target_accel",
+          "eq": -3.8333333,
+          "tol": 1e-05,
+          "note": "REQ-ACC-034에 따른 누적 감속"
+        }
+      ]
+    },
+    {
+      "note": "v_ego=20으로 상승. D_max=3.5, da_max=0.125이므로 [a_ref±da_max]=[-3.9583, -3.7083]는 [-3.5, 0]과 겹치지 않아 I가 비고, target_accel=clamp(a_ref, -3.5, 0)=-3.5",
+      "in": {
+        "v_ego": 20.0
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW"
+        },
+        {
+          "out": "target_accel",
+          "eq": -3.5,
+          "req": "REQ-ACC-025"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261126T152900Z-856565",
+      "req_id": "REQ-ACC-025",
+      "index": 4,
+      "ai_id": "ACC-025-0005"
+    }
+  }
+}

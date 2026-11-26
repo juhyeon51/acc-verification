@@ -1,0 +1,104 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261126T152900Z-856565-0044",
+  "title": "ACTIVE 중 v_ego가 v_low 이하로 내려가면 accel_inhibit으로 허용 구간 상한이 0이 된다",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-025"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 10.0,
+    "v_set": 20.0,
+    "lead_detected": false,
+    "range_valid": false,
+    "c": 100.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "v_ego=10 > v_low에서 SET으로 활성화. da_max≈0.2083이므로 I=[-0.2083, 0.2083]",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        },
+        {
+          "out": "target_accel",
+          "in": [
+            -0.2084,
+            0.2084
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    },
+    {
+      "note": "v_ego=8.0으로 하강. v_low 이하이고 v_off(5.56)보다는 커서 ACTIVE 유지. accel_inhibit이므로 U=0, a_ref=min(a_prev,0), da_max=0.225. 허용 구간은 [-0.434, 0]",
+      "in": {
+        "v_ego": 8.0
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        },
+        {
+          "out": "target_accel",
+          "in": [
+            -0.434,
+            0.0
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    },
+    {
+      "note": "v_ego=8.0 유지. 상한 0은 유지되고 하한만 주기당 0.225씩 넓어진다",
+      "repeat": 4,
+      "expect": [
+        {
+          "out": "target_accel",
+          "in": [
+            -1.334,
+            0.0
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261126T152900Z-856565",
+      "req_id": "REQ-ACC-025",
+      "index": 3,
+      "ai_id": "ACC-025-0004"
+    }
+  }
+}

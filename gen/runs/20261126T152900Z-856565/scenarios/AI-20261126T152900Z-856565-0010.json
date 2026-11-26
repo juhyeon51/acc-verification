@@ -1,0 +1,90 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261126T152900Z-856565-0010",
+  "title": "선행차가 있는 상태에서 SET으로 활성화하면 같은 주기에 ACTIVE_FOLLOW",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-005"
+  ],
+  "origin": "ai",
+  "meta": {
+    "calc": "time_gap=1.5(ON으로 초기화), d_des=max(5, 1.5*20)=30, a_gap=0.2*(20-30)+0.6*(-2)=-3.2, a_speed=0.4*(30-20)=4.0, TTC=20/2=10 ≥ 2.5 이므로 imminent 아님. a_gap < a_speed 이므로 ACTIVE_FOLLOW",
+    "generation": {
+      "run_id": "20261126T152900Z-856565",
+      "req_id": "REQ-ACC-005",
+      "index": 4,
+      "ai_id": "AI-REQ-ACC-005-05"
+    }
+  },
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 30.0,
+    "lead_detected": false,
+    "range_valid": false,
+    "c": 0.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "STANDBY 유지",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "선행차 접근 중(c=20, dv=-2)에 SET: 활성화되고 REQ-ACC-012에 따라 ACTIVE_FOLLOW",
+      "in": {
+        "lead_detected": true,
+        "range_valid": true,
+        "c": 20.0,
+        "dv": -2.0
+      },
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW",
+          "req": "REQ-ACC-005"
+        }
+      ]
+    },
+    {
+      "note": "입력이 그대로이므로 ACTIVE_FOLLOW 유지",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW"
+        }
+      ]
+    }
+  ]
+}

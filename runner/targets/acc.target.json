@@ -1,0 +1,58 @@
+{
+  "format": "target/1",
+  "name": "acc",
+  "library": "build-runner/libacc.so",
+  "functions": {
+    "init": "acc_init",
+    "step": "acc_step"
+  },
+  "sizeof": {
+    "input": "acc_sizeof_input",
+    "state": "acc_sizeof_state",
+    "output": "acc_sizeof_output"
+  },
+  "layout": {
+    "input": "acc_layout_input",
+    "state": "acc_layout_state",
+    "output": "acc_layout_output"
+  },
+  "period_s": 0.05,
+  "enums": {
+    "AccMode": {"OFF": 0, "STANDBY": 1, "ACTIVE_SPEED": 2, "ACTIVE_FOLLOW": 3, "FAULT": 4}
+  },
+  "structs": {
+    "input": [
+      {"name": "v_ego", "type": "double"},
+      {"name": "v_set", "type": "double"},
+      {"name": "lead_detected", "type": "bool"},
+      {"name": "range_valid", "type": "bool"},
+      {"name": "c", "type": "double"},
+      {"name": "dv", "type": "double"},
+      {"name": "driver_brake", "type": "bool"},
+      {"name": "accel_override", "type": "bool"},
+      {"name": "btn_on", "type": "bool"},
+      {"name": "btn_off", "type": "bool"},
+      {"name": "btn_set", "type": "bool"},
+      {"name": "btn_cancel", "type": "bool"},
+      {"name": "btn_gap", "type": "bool"},
+      {"name": "sensor_valid", "type": "bool"},
+      {"name": "engine_fault", "type": "bool"},
+      {"name": "brake_fault", "type": "bool"}
+    ],
+    "state": [
+      {"name": "mode", "type": "int32", "enum": "AccMode"},
+      {"name": "target_accel", "type": "double"},
+      {"name": "time_gap", "type": "double"},
+      {"name": "notice_remaining", "type": "int32"}
+    ],
+    "output": [
+      {"name": "mode", "type": "int32", "enum": "AccMode"},
+      {"name": "target_accel", "type": "double"},
+      {"name": "time_gap", "type": "double"},
+      {"name": "fault_indicator", "type": "bool"},
+      {"name": "deactivation_notice", "type": "bool"},
+      {"name": "vehicle_detected", "type": "bool"},
+      {"name": "takeover_request", "type": "bool"}
+    ]
+  }
+}

@@ -1,6 +1,8 @@
 # Run with the project virtualenv activated (gcovr and pytest live in .venv).
 CC      := gcc
-CFLAGS  := -Wall -Wextra -std=c11 -fPIC --coverage
+# -O0: build/ is the coverage build; keep function boundaries for per-function
+# tracing and mutation (decision 004). gcc's default is -O0 too; stated explicitly.
+CFLAGS  := -Wall -Wextra -std=c11 -fPIC -O0 --coverage
 LDFLAGS := -shared --coverage
 
 SRC_DIR    := src
@@ -8,6 +10,9 @@ BUILD_DIR  := build
 REPORT_DIR := reports/coverage
 LIB        := $(BUILD_DIR)/libhello.so
 OBJS       := $(BUILD_DIR)/hello.o
+# ACC product code (src/acc.c). Warnings are errors here to keep the warning count at 0.
+ACC_LIB    := $(BUILD_DIR)/libacc.so
+ACC_OBJS   := $(BUILD_DIR)/acc.o
 
 PYTHON      ?= python
 PYTEST      ?= pytest
@@ -24,10 +29,17 @@ TRACE_OBJS := $(TRACE_DIR)/hello.o $(TRACE_DIR)/gcov_control.o
 # Measurement-tool C code lives outside src/ (src/ = product code only).
 TRACE_CSRC := traceability/csrc
 
-build: $(LIB)
+build: $(LIB) $(ACC_LIB)
 
 $(LIB): $(OBJS)
 	$(CC) $(LDFLAGS) -o $@ $^
+
+$(ACC_LIB): $(ACC_OBJS)
+	$(CC) $(LDFLAGS) -o $@ $^
+
+$(BUILD_DIR)/acc.o: $(SRC_DIR)/acc.c $(SRC_DIR)/acc.h
+	@mkdir -p $(BUILD_DIR)
+	$(CC) $(CFLAGS) -Werror -c -o $@ $<
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c $(SRC_DIR)/hello.h
 	@mkdir -p $(BUILD_DIR)

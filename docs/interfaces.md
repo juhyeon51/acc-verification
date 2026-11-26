@@ -138,7 +138,7 @@ ACC에는 상태가 있으므로 테스트 케이스 하나는 **초기 상태 +
 
 ### C1 D-1. 러너 지원 범위
 
-러너(`runner/scenario_runner.py`)가 판정하는 C1의 부분집합이다. 이 절은 AI 테스트 생성 프롬프트에 그대로 들어가므로, 이 절만 읽어도 판정 가능한 시나리오를 쓸 수 있게 적는다. 여기 없는 기능을 쓴 시나리오는 `error`(시나리오 결함)로 판정된다.
+러너(`runner/scenario_runner.py`)가 판정하는 C1의 부분집합이다. 이 절은 AI 테스트 생성 프롬프트에 그대로 들어가므로, 이 절만 읽어도 판정 가능한 시나리오를 쓸 수 있게 적는다. 여기 없는 기능을 쓴 시나리오는 `error`(시나리오 결함)로 판정된다. 생성 AI에 실제로 주는 문서는 `gen/prompts/c1_for_generation.md`이고 그 3절이 이 절의 사본이므로, 이 절을 고치면 그 문서도 함께 고친다.
 
 **입력**
 - 첫 주기 전에 모든 입력 필드가 값을 가져야 한다(`defaults` 또는 첫 단계의 `in`). 하나라도 빠지면 `error`다. 0이나 false로 채우지 않는다.
@@ -238,9 +238,13 @@ static ThermoMode next_mode(...)
 | `extra` | 읽기 전용 dict | 나머지 필드 | **리포트 표시 전용.** 핵심 로직이 의존하면 안 된다 |
 | `RequirementSet.version` | str | `meta.version` 등 | C4 `run.requirements.version` |
 
+예외: 테스트 생성 프롬프트(W4, `gen/generate_tests.py`)는 요구사항 YAML 원문을 그대로 쓰므로 로더를 거치지 않는다(학생이 기준 테스트를 쓸 때 보는 것과 같은 정보를 주기 위해서다. 로더는 대상 ID가 있는지 확인하는 데만 쓴다).
+
 `kind`는 파이썬 내장 이름 `type`을 피한 이름이다. `type`, `inputs`, `outputs`는 v0.3에서 바뀔 수 있으므로(R-013, R-023) `inputs`/`outputs`는 `extra`로만 두고, `kind`는 선택 필드로 했다. 로더가 값을 못 찾으면 `None`을 넣는다. `Requirement`는 키워드 인자로만 만든다(필드 순서에 의존하지 않도록). `verification`은 관문 ②가 의존하므로 `extra`가 아니라 정식 필드이며, 비어 있거나 모르는 값이면 객체를 만들 수 없다.
 
 로더가 적재할 때 검사하는 것(하나라도 어긋나면 `RequirementsError`, 문제를 모두 모아 보고): ID 형식과 중복, 필수 필드, `verification` 값, `safety_goal`이 `meta.safety_goal_asil`에 있는지, `asil` = 연결된 안전 목표의 최고 ASIL(없으면 QM, R-024), `definitions.state_transitions`의 `req`가 모두 있는 ID인지. `RequirementSet.source`는 저장소 기준 상대 경로이고, 저장소 밖 파일은 `root`를 넘겨야 읽는다.
+
+생성 프롬프트는 YAML 원문을 쓰므로 로더를 거치지 않는다
 
 ---
 

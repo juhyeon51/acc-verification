@@ -25,3 +25,6 @@ reports/*
 # Per-test coverage spike output
 traceability/out/
 *:Zone.Identifier
+
+# Tool-check output of gen/generate_tests.py (not experiment results)
+gen/runs-toy/

@@ -56,7 +56,11 @@ class GatePerTest:
         for g in self._dir.rglob("*.gcda"):
             g.unlink()
         self._dump()
-        self.tests[item.nodeid]["coverage"] = executed(self._gcovr())
+        report = self._gcovr()
+        self.tests[item.nodeid]["coverage"] = executed(report)
+        if group == "neutral":  # also every instrumented line, to compute the remainder
+            self.tests[item.nodeid]["instrumented"] = {
+                f["file"]: sorted(ln["line_number"] for ln in f["lines"]) for f in report["files"]}
         return result
 
     def pytest_runtest_logreport(self, report) -> None:

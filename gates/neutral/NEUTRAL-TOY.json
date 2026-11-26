@@ -1,0 +1,32 @@
+{
+  "format": "scenario/1",
+  "id": "NEUTRAL-TOY",
+  "title": "neutral: ON, temperature at set point (IDLE), 20 cycles",
+  "target": "toy_thermo",
+  "verifies": [
+    "REQ-TOY-001"
+  ],
+  "origin": "human",
+  "meta": {
+    "purpose": "gate-1 neutral run: lines it executes count as 'always executed'. Not a test: no expectations, excluded from all scores."
+  },
+  "defaults": {
+    "temp": 20.0,
+    "set_point": 20.0,
+    "sensor_valid": true,
+    "btn_on": false,
+    "btn_off": false
+  },
+  "steps": [
+    {
+      "note": "ON",
+      "pulse": {
+        "btn_on": true
+      }
+    },
+    {
+      "note": "same inputs",
+      "repeat": 20
+    }
+  ]
+}

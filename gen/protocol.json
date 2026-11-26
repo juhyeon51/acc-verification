@@ -1,6 +1,6 @@
 {
   "format": "protocol/1",
-  "sealed": false,
+  "sealed": true,
   "note": "Fill requirement_ids and set sealed=true together with docs/protocol.md when sealing (student).",
   "requirements": "requirements/requirements.yaml",
   "target": "acc",

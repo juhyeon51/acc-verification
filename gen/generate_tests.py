@@ -1,8 +1,9 @@
 """AI test generation (W4): requirements -> C1 scenarios via the Claude API, then judge them.
 
-Independence (CLAUDE.md): the prompt contains only the requirements file (via the
-C3 loader, plus its `definitions` section verbatim) and the generation format doc
-(gen/prompts/c1_for_generation.md). No product code, no baseline tests.
+Independence (CLAUDE.md): the prompt contains only the requirements YAML file verbatim
+(the same document the student reads for baseline tests), the target requirement ID,
+and the generation format doc (gen/prompts/c1_for_generation.md). No product code, no
+baseline tests. The C3 loader is used only to check that the target IDs exist.
 
 Sealed settings come from gen/protocol.json. Command-line overrides (--requirements,
 --target, --req, --n) exist for tool checks on the toy target; a run that uses any
@@ -39,8 +40,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-
-import yaml  # noqa: E402
 
 from contracts import SCHEMA_DIR  # noqa: E402
 from runner.scenario_runner import run_scenario  # noqa: E402
@@ -95,24 +94,13 @@ def git_state() -> dict:
 
 # ---- prompt ----------------------------------------------------------------
 
-def load_definitions(req_path: Path) -> str:
-    """The `definitions` section verbatim (inputs, outputs, initial state, terms)."""
-    doc = yaml.safe_load(req_path.read_text(encoding="utf-8")) or {}
-    defs = doc.get("definitions")
-    if not defs:
-        raise GenError(f"{_rel(req_path)} has no definitions section (field names for the prompt)")
-    return yaml.safe_dump(defs, allow_unicode=True, sort_keys=False).rstrip()
-
-
-def render_prompt(proto: dict, reqset, definitions: str, req, n: int, target: str) -> tuple[str, str]:
+def render_prompt(proto: dict, requirements_yaml: str, req_id: str, n: int, target: str) -> tuple[str, str]:
     pf = proto["prompt_files"]
     system = _abs(pf["system"]).read_text(encoding="utf-8").strip()
     template = _abs(pf["user_template"]).read_text(encoding="utf-8")
     format_doc = _abs(pf["format_doc"]).read_text(encoding="utf-8").strip()
-    req_list = "\n".join(f"- **{r.id}** {r.title}: {' '.join(r.text.split())}" for r in reqset.items)
-    user = template.format(format_doc=format_doc, definitions=definitions, requirements=req_list,
-                           req_id=req.id, req_title=req.title, req_text=" ".join(req.text.split()),
-                           n=n, target=target)
+    user = template.format(format_doc=format_doc, requirements_yaml=requirements_yaml.rstrip(),
+                           req_id=req_id, n=n, target=target)
     return system, user
 
 
@@ -225,7 +213,9 @@ def main(argv=None, client=None) -> int:
         unknown = [r for r in proto["requirement_ids"] if r not in by_id]
         if unknown:
             raise GenError(f"requirement IDs not in {_rel(req_path)}: {unknown}")
-        definitions = load_definitions(req_path)
+        requirements_yaml = req_path.read_text(encoding="utf-8")
+        if "```" in requirements_yaml:
+            raise GenError(f"{_rel(req_path)} contains a code fence; it would break the prompt")
         validator = _validator()
     except GenError as e:
         print(f"error: {e}", file=sys.stderr)
@@ -252,8 +242,7 @@ def main(argv=None, client=None) -> int:
     }
     rows, results, seq = [], [], 0
     for req_id in proto["requirement_ids"]:
-        req = by_id[req_id]
-        system, user = render_prompt(proto, reqset, definitions, req, n, target)
+        system, user = render_prompt(proto, requirements_yaml, req_id, n, target)
         (out / "prompts").mkdir(parents=True, exist_ok=True)
         (out / "prompts" / f"{req_id}.system.md").write_text(system + "\n", encoding="utf-8")
         (out / "prompts" / f"{req_id}.user.md").write_text(user + "\n", encoding="utf-8")

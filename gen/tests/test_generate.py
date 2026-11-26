@@ -105,7 +105,9 @@ def test_request_sends_effort_and_no_temperature(tmp_path):
 def test_prompt_has_requirements_and_format_but_no_code(tmp_path):
     _, out, _, client = _run(tmp_path, json.dumps({"scenarios": []}), n=1)
     user = client.calls[0]["messages"][0]["content"]
-    assert "REQ-TOY-001" in user and "HYST" in user and "expect_eventually" in user
+    assert "REQ-TOY-001" in user and "expect_eventually" in user
+    yaml_text = (ROOT / "toy" / "requirements.yaml").read_text(encoding="utf-8").rstrip()
+    assert yaml_text in user  # the whole requirements file, verbatim
     code = (ROOT / "toy" / "thermo.c").read_text(encoding="utf-8")
     for ident in ("next_mode", "rate_limit", "#include", "thermo_step"):
         assert ident in code and ident not in user

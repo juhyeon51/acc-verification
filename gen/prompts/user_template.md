@@ -2,21 +2,15 @@
 
 {format_doc}
 
-# 요구사항 정의 (입력, 출력, 초기 상태, 용어)
+# 요구사항 문서 (원문)
 
 ```yaml
-{definitions}
+{requirements_yaml}
 ```
-
-# 전체 요구사항 목록 (맥락 참고용)
-
-{requirements}
 
 # 작업
 
-대상 요구사항: **{req_id}** — {req_title}
-
-> {req_text}
+대상 요구사항: **{req_id}** (위 요구사항 문서의 `id: {req_id}` 항목)
 
 이 요구사항을 검증하는 시나리오를 **서로 다른 {n}개** 만든다.
 - `target`은 `"{target}"`, `origin`은 `"ai"`로 쓴다.

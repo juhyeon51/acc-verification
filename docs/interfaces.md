@@ -185,7 +185,7 @@ static ThermoMode next_mode(...)
 
 ## C3. 요구사항 로더 출력
 
-`contracts/requirement.py`의 `Requirement`와 `RequirementSet`. YAML을 읽어 이 객체를 만드는 로더는 W1이 **한 곳에만** 구현한다(`load_requirements(path) -> RequirementSet`). 다른 모든 코드는 YAML 필드 이름을 직접 다루지 않는다. 요구사항 형식이 v0.3, v1.0에서 바뀌어도 로더만 고친다.
+`contracts/requirement.py`의 `Requirement`와 `RequirementSet`. YAML을 읽어 이 객체를 만드는 로더는 W1이 **한 곳에만** 구현한다: `traceability/requirements_loader.py`의 `load_requirements(path) -> RequirementSet` (0절 1항에 따라 `contracts/`에는 두지 않는다). 다른 모든 코드는 YAML 필드 이름을 직접 다루지 않는다. 요구사항 형식이 v0.3, v1.0에서 바뀌어도 로더만 고친다.
 
 | 필드 | 형 | YAML v0.2 대응 | 쓰는 곳 |
 |---|---|---|---|
@@ -196,10 +196,13 @@ static ThermoMode next_mode(...)
 | `asil` | `QM A B C D` | `asil` | 분석(ASIL별 변이 점수) |
 | `status` | `proposed reviewed accepted verified` | `status` | 실험은 `accepted` 이상만 사용 |
 | `safety_goals` | tuple[str] | `safety_goal` | 추적 매트릭스 |
+| `verification` | tuple[str], `test analysis review` 중 하나 이상 (**필수**) | `verification` (v0.3) | **검증 관문 ②: `test`가 있는 요구사항만 대상** |
 | `extra` | 읽기 전용 dict | 나머지 필드 | **리포트 표시 전용.** 핵심 로직이 의존하면 안 된다 |
 | `RequirementSet.version` | str | `meta.version` 등 | C4 `run.requirements.version` |
 
-`kind`는 파이썬 내장 이름 `type`을 피한 이름이다. `type`, `inputs`, `outputs`는 v0.3에서 바뀔 수 있으므로(R-013, R-023) `inputs`/`outputs`는 `extra`로만 두고, `kind`는 선택 필드로 했다. 로더가 값을 못 찾으면 `None`을 넣는다. `Requirement`는 키워드 인자로만 만든다(필드 순서에 의존하지 않도록).
+`kind`는 파이썬 내장 이름 `type`을 피한 이름이다. `type`, `inputs`, `outputs`는 v0.3에서 바뀔 수 있으므로(R-013, R-023) `inputs`/`outputs`는 `extra`로만 두고, `kind`는 선택 필드로 했다. 로더가 값을 못 찾으면 `None`을 넣는다. `Requirement`는 키워드 인자로만 만든다(필드 순서에 의존하지 않도록). `verification`은 관문 ②가 의존하므로 `extra`가 아니라 정식 필드이며, 비어 있거나 모르는 값이면 객체를 만들 수 없다.
+
+로더가 적재할 때 검사하는 것(하나라도 어긋나면 `RequirementsError`, 문제를 모두 모아 보고): ID 형식과 중복, 필수 필드, `verification` 값, `safety_goal`이 `meta.safety_goal_asil`에 있는지, `asil` = 연결된 안전 목표의 최고 ASIL(없으면 QM, R-024), `definitions.state_transitions`의 `req`가 모두 있는 ID인지. `RequirementSet.source`는 저장소 기준 상대 경로이고, 저장소 밖 파일은 `root`를 넘겨야 읽는다.
 
 ---
 
@@ -249,6 +252,7 @@ static ThermoMode next_mode(...)
 |---|---|---|
 | 11-25 | v1 초안 | C1~C4, 대상 기술자 |
 | 11-25 | v1 초안 보완 (병합 전) | 학생 검토의 망가뜨리기 결과 반영. ① A.3: 크기 비교만으로는 패딩 때문에 형 오류를 놓침 → 필드별 `layout` 검사 추가 ② C3: `kind`를 선택 필드로 ③ 기본 허용 오차 1e-9 → 1e-6 ④ 스키마의 필수 필드 삭제·잘못된 값 시험 추가. 아직 main에 병합되지 않았으므로 형식 버전은 1로 유지 |
+| 11-26 | v1 (C3 보강) | `Requirement.verification` 필드(필수)와 `VERIFICATIONS` 추가, 로더 위치·검사 항목 명시, `kind` 주석의 R-013 → R-023 정정. 파이썬 자료형 변경이라 JSON 형식 버전은 그대로 |
 
 ## 변경 절차
 

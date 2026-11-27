@@ -1,0 +1,7 @@
+cycle,step,in.v_ego,in.v_set,in.lead_detected,in.range_valid,in.c,in.dv,in.driver_brake,in.accel_override,in.btn_on,in.btn_off,in.btn_set,in.btn_cancel,in.btn_gap,in.sensor_valid,in.engine_fault,in.brake_fault,out.mode,out.target_accel,out.time_gap,out.fault_indicator,out.deactivation_notice,out.vehicle_detected,out.takeover_request
+0,0,20.0,25.0,True,True,20.0,-10.0,False,False,True,False,False,False,False,True,False,False,STANDBY,0.0,1.5,False,False,False,False
+1,1,20.0,25.0,True,True,20.0,-10.0,False,False,False,False,True,False,False,True,False,False,ACTIVE_FOLLOW,-0.125,1.5,False,False,True,True
+2,2,20.0,25.0,True,True,20.0,-10.0,False,False,False,False,False,False,False,True,False,False,ACTIVE_FOLLOW,-0.25,1.5,False,False,True,True
+3,2,20.0,25.0,True,True,20.0,-10.0,False,False,False,False,False,False,False,True,False,False,ACTIVE_FOLLOW,-0.375,1.5,False,False,True,True
+4,2,20.0,25.0,True,True,20.0,-10.0,False,False,False,False,False,False,False,True,False,False,ACTIVE_FOLLOW,-0.5,1.5,False,False,True,True
+5,2,20.0,25.0,True,True,20.0,-10.0,False,False,False,False,False,False,False,True,False,False,ACTIVE_FOLLOW,-0.625,1.5,False,False,True,True

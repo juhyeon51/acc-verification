@@ -1,0 +1,8 @@
+test_id,req,관문1 판정,근거
+BL-007-03,REQ-ACC-007,오탐(조건 불성립),"step 1: prev.mode STANDBY에서 driver_brake. 007 조건(ACTIVE) 불성립, 기대 STANDBY 유지"
+BL-010-02,REQ-ACC-010,오탐(경계),"step 2: v_ego=5.56은 v_ego<v_off 아님. 기대 ACTIVE_SPEED"
+BL-010-03,REQ-ACC-010,오탐(우선순위),"step 2: 저속 조건 성립하나 driver_brake 우선(016). 010 미적용, 기대 notice false"
+AI-20261126T152900Z-856565-0014,REQ-ACC-007,오탐(우선순위),"step 2: ACTIVE+브레이크+btn_off → OFF 우선. step 6: ACTIVE+브레이크+engine_fault → FAULT 우선. 두 경우 모두 007 미적용이 정답"
+AI-20261126T152900Z-856565-0018,REQ-ACC-010,오탐(우선순위),"step 2: ACTIVE, v_ego 3.0<v_off, btn_off 동시 → OFF 우선. ne STANDBY로 010 미적용을 직접 검사"
+AI-20261126T152900Z-856565-0019,REQ-ACC-010,오탐(우선순위),"step 2: ACTIVE, v_ego 3.0<v_off, sensor_valid false 동시 → 고장 우선 FAULT. 010 미적용이 정답"
+AI-20261126T152900Z-856565-0030,REQ-ACC-013,오탐(우선순위),"step 1: STANDBY, engine_fault, btn_off 동시 → OFF 우선. 013 미적용이 정답"

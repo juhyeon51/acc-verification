@@ -1,0 +1,6 @@
+id,function,targets,one_to_many,operator,line,col,original,replacement,status,tests_run_base,killed_by_base,tests_run_ai,killed_by_ai
+M0012,src/acc.c::rule_off_button,REQ-ACC-004,False,NEG,173,9,c->prev_mode != ACC_OFF && c->in->btn_off,!(c->prev_mode != ACC_OFF && c->in->btn_off),ran,3,BL2-004-01(fail) BL2-004-02(fail) BL2-004-03(fail),0,
+M0013,src/acc.c::rule_off_button,REQ-ACC-004,False,ROR,173,22,!=,==,ran,3,BL2-004-01(fail) BL2-004-02(fail) BL2-004-03(fail),0,
+M0014,src/acc.c::rule_off_button,REQ-ACC-004,False,LCR,173,33,&&,||,ran,3,BL2-004-01(fail) BL2-004-02(fail) BL2-004-03(fail),0,
+M0029,src/acc.c::rule_brake,REQ-ACC-007,False,NEG,212,9,is_active(c->prev_mode) && c->in->driver_brake,!(is_active(c->prev_mode) && c->in->driver_brake),ran,3,BL2-007-01(fail) BL2-007-02(fail),0,
+M0030,src/acc.c::rule_brake,REQ-ACC-007,False,LCR,212,33,&&,||,ran,3,BL2-007-01(fail) BL2-007-02(fail),0,

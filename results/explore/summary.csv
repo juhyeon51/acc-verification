@@ -1,0 +1,3 @@
+req_id,one_to_many,tagged_functions,gate1_remaining_lines,mutants,build_errors,base_tests,base_tests_passing_original,base_gate1_pass_rate,base_killed,base_mutation_score,ai_tests,ai_tests_passing_original,ai_gate1_pass_rate,ai_killed,ai_mutation_score
+REQ-ACC-004,False,1,1,3,0,3,3,1.0,3,1.0,0,0,,,
+REQ-ACC-007,False,1,1,2,0,3,3,0.6667,2,1.0,0,0,,,

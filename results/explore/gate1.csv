@@ -1,0 +1,7 @@
+group,test_id,req_id,gate1,remaining_lines,tagged_functions,hit_functions,scenario_outcome
+base,BL2-004-01,REQ-ACC-004,pass,1,rule_off_button,rule_off_button,pass
+base,BL2-004-02,REQ-ACC-004,pass,1,rule_off_button,rule_off_button,pass
+base,BL2-004-03,REQ-ACC-004,pass,1,rule_off_button,rule_off_button,pass
+base,BL2-007-01,REQ-ACC-007,pass,1,rule_brake,rule_brake,pass
+base,BL2-007-02,REQ-ACC-007,pass,1,rule_brake,rule_brake,pass
+base,BL2-007-03,REQ-ACC-007,fail,1,rule_brake,,pass

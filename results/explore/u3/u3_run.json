@@ -1,0 +1,4851 @@
+{
+ "started": "2026-11-29T17:54:13+00:00",
+ "inputs": [
+  "results/mutants.csv",
+  "results/gate1.csv",
+  "results/summary.csv",
+  "gen/runs/20261126T152900Z-856565/results.json",
+  "results/explore/u1/equivalence.csv"
+ ],
+ "excluded_failed_original": [
+  "AI-20261126T152900Z-856565-0022"
+ ],
+ "equivalent": [
+  "M0154",
+  "M0161",
+  "M0162",
+  "M0164",
+  "M0177",
+  "M0179",
+  "M0197",
+  "M0199"
+ ],
+ "reproduction": [
+  {
+   "req_id": "REQ-ACC-004",
+   "mutants": 3,
+   "base_killed": 1,
+   "base_score": 0.3333,
+   "base_summary": 0.3333,
+   "base_match": true,
+   "ai_killed": 3,
+   "ai_score": 1.0,
+   "ai_summary": 1.0,
+   "ai_match": true
+  },
+  {
+   "req_id": "REQ-ACC-005",
+   "mutants": 13,
+   "base_killed": 13,
+   "base_score": 1.0,
+   "base_summary": 1.0,
+   "base_match": true,
+   "ai_killed": 12,
+   "ai_score": 0.9231,
+   "ai_summary": 0.9231,
+   "ai_match": true
+  },
+  {
+   "req_id": "REQ-ACC-007",
+   "mutants": 2,
+   "base_killed": 0,
+   "base_score": 0.0,
+   "base_summary": 0.0,
+   "base_match": true,
+   "ai_killed": 2,
+   "ai_score": 1.0,
+   "ai_summary": 1.0,
+   "ai_match": true
+  },
+  {
+   "req_id": "REQ-ACC-010",
+   "mutants": 4,
+   "base_killed": 4,
+   "base_score": 1.0,
+   "base_summary": 1.0,
+   "base_match": true,
+   "ai_killed": 4,
+   "ai_score": 1.0,
+   "ai_summary": 1.0,
+   "ai_match": true
+  },
+  {
+   "req_id": "REQ-ACC-011",
+   "mutants": 2,
+   "base_killed": 2,
+   "base_score": 1.0,
+   "base_summary": 1.0,
+   "base_match": true,
+   "ai_killed": 2,
+   "ai_score": 1.0,
+   "ai_summary": 1.0,
+   "ai_match": true
+  },
+  {
+   "req_id": "REQ-ACC-013",
+   "mutants": 7,
+   "base_killed": 5,
+   "base_score": 0.7143,
+   "base_summary": 0.7143,
+   "base_match": true,
+   "ai_killed": 7,
+   "ai_score": 1.0,
+   "ai_summary": 1.0,
+   "ai_match": true
+  },
+  {
+   "req_id": "REQ-ACC-016",
+   "mutants": 11,
+   "base_killed": 6,
+   "base_score": 0.5455,
+   "base_summary": 0.5455,
+   "base_match": true,
+   "ai_killed": 9,
+   "ai_score": 0.8182,
+   "ai_summary": 0.8182,
+   "ai_match": true
+  },
+  {
+   "req_id": "REQ-ACC-023",
+   "mutants": 0,
+   "base_killed": 0,
+   "base_score": null,
+   "base_summary": null,
+   "base_match": true,
+   "ai_killed": 0,
+   "ai_score": null,
+   "ai_summary": null,
+   "ai_match": true
+  },
+  {
+   "req_id": "REQ-ACC-025",
+   "mutants": 4,
+   "base_killed": 3,
+   "base_score": 0.75,
+   "base_summary": 0.75,
+   "base_match": true,
+   "ai_killed": 2,
+   "ai_score": 0.5,
+   "ai_summary": 0.5,
+   "ai_match": true
+  },
+  {
+   "req_id": "REQ-ACC-027",
+   "mutants": 27,
+   "base_killed": 16,
+   "base_score": 0.5926,
+   "base_summary": 0.5926,
+   "base_match": true,
+   "ai_killed": 20,
+   "ai_score": 0.7407,
+   "ai_summary": 0.7407,
+   "ai_match": true
+  },
+  {
+   "req_id": "REQ-ACC-031",
+   "mutants": 13,
+   "base_killed": 10,
+   "base_score": 0.7692,
+   "base_summary": 0.7692,
+   "base_match": true,
+   "ai_killed": 11,
+   "ai_score": 0.8462,
+   "ai_summary": 0.8462,
+   "ai_match": true
+  },
+  {
+   "req_id": "REQ-ACC-034",
+   "mutants": 13,
+   "base_killed": 9,
+   "base_score": 0.6923,
+   "base_summary": 0.6923,
+   "base_match": true,
+   "ai_killed": 13,
+   "ai_score": 1.0,
+   "ai_summary": 1.0,
+   "ai_match": true
+  }
+ ],
+ "per_requirement": [
+  {
+   "req_id": "REQ-ACC-004",
+   "set": "A",
+   "k": 3,
+   "pool": 5,
+   "combinations": 10,
+   "mutants": 3,
+   "base_score": 0.3333,
+   "ai_min": 1.0,
+   "ai_mean": 1.0,
+   "ai_max": 1.0,
+   "ai_ge_base": 1.0,
+   "ai_gt_base": 1.0,
+   "merged_all_ratio": 1.0,
+   "mutants_wo_equiv": 3,
+   "base_score_wo_equiv": 0.3333,
+   "ai_mean_wo_equiv": 1.0,
+   "ai_ge_base_wo_equiv": 1.0
+  },
+  {
+   "req_id": "REQ-ACC-004",
+   "set": "B",
+   "k": 3,
+   "pool": 5,
+   "combinations": 10,
+   "mutants": 3,
+   "base_score": 0.3333,
+   "ai_min": 1.0,
+   "ai_mean": 1.0,
+   "ai_max": 1.0,
+   "ai_ge_base": 1.0,
+   "ai_gt_base": 1.0,
+   "merged_all_ratio": 1.0,
+   "mutants_wo_equiv": 3,
+   "base_score_wo_equiv": 0.3333,
+   "ai_mean_wo_equiv": 1.0,
+   "ai_ge_base_wo_equiv": 1.0
+  },
+  {
+   "req_id": "REQ-ACC-005",
+   "set": "A",
+   "k": 3,
+   "pool": 5,
+   "combinations": 10,
+   "mutants": 13,
+   "base_score": 1.0,
+   "ai_min": 0.9231,
+   "ai_mean": 0.9231,
+   "ai_max": 0.9231,
+   "ai_ge_base": 0.0,
+   "ai_gt_base": 0.0,
+   "merged_all_ratio": 1.0,
+   "mutants_wo_equiv": 13,
+   "base_score_wo_equiv": 1.0,
+   "ai_mean_wo_equiv": 0.9231,
+   "ai_ge_base_wo_equiv": 0.0
+  },
+  {
+   "req_id": "REQ-ACC-005",
+   "set": "B",
+   "k": 3,
+   "pool": 5,
+   "combinations": 10,
+   "mutants": 13,
+   "base_score": 1.0,
+   "ai_min": 0.9231,
+   "ai_mean": 0.9231,
+   "ai_max": 0.9231,
+   "ai_ge_base": 0.0,
+   "ai_gt_base": 0.0,
+   "merged_all_ratio": 1.0,
+   "mutants_wo_equiv": 13,
+   "base_score_wo_equiv": 1.0,
+   "ai_mean_wo_equiv": 0.9231,
+   "ai_ge_base_wo_equiv": 0.0
+  },
+  {
+   "req_id": "REQ-ACC-007",
+   "set": "A",
+   "k": 3,
+   "pool": 5,
+   "combinations": 10,
+   "mutants": 2,
+   "base_score": 0.0,
+   "ai_min": 1.0,
+   "ai_mean": 1.0,
+   "ai_max": 1.0,
+   "ai_ge_base": 1.0,
+   "ai_gt_base": 1.0,
+   "merged_all_ratio": 1.0,
+   "mutants_wo_equiv": 2,
+   "base_score_wo_equiv": 0.0,
+   "ai_mean_wo_equiv": 1.0,
+   "ai_ge_base_wo_equiv": 1.0
+  },
+  {
+   "req_id": "REQ-ACC-007",
+   "set": "B",
+   "k": 3,
+   "pool": 5,
+   "combinations": 10,
+   "mutants": 2,
+   "base_score": 0.0,
+   "ai_min": 1.0,
+   "ai_mean": 1.0,
+   "ai_max": 1.0,
+   "ai_ge_base": 1.0,
+   "ai_gt_base": 1.0,
+   "merged_all_ratio": 1.0,
+   "mutants_wo_equiv": 2,
+   "base_score_wo_equiv": 0.0,
+   "ai_mean_wo_equiv": 1.0,
+   "ai_ge_base_wo_equiv": 1.0
+  },
+  {
+   "req_id": "REQ-ACC-010",
+   "set": "A",
+   "k": 3,
+   "pool": 5,
+   "combinations": 10,
+   "mutants": 4,
+   "base_score": 1.0,
+   "ai_min": 0.75,
+   "ai_mean": 0.9,
+   "ai_max": 1.0,
+   "ai_ge_base": 0.6,
+   "ai_gt_base": 0.0,
+   "merged_all_ratio": 1.0,
+   "mutants_wo_equiv": 4,
+   "base_score_wo_equiv": 1.0,
+   "ai_mean_wo_equiv": 0.9,
+   "ai_ge_base_wo_equiv": 0.6
+  },
+  {
+   "req_id": "REQ-ACC-010",
+   "set": "B",
+   "k": 3,
+   "pool": 7,
+   "combinations": 35,
+   "mutants": 4,
+   "base_score": 1.0,
+   "ai_min": 0.5,
+   "ai_mean": 0.85,
+   "ai_max": 1.0,
+   "ai_ge_base": 0.4286,
+   "ai_gt_base": 0.0,
+   "merged_all_ratio": 1.0,
+   "mutants_wo_equiv": 4,
+   "base_score_wo_equiv": 1.0,
+   "ai_mean_wo_equiv": 0.85,
+   "ai_ge_base_wo_equiv": 0.4286
+  },
+  {
+   "req_id": "REQ-ACC-011",
+   "set": "A",
+   "k": 3,
+   "pool": 4,
+   "combinations": 4,
+   "mutants": 2,
+   "base_score": 1.0,
+   "ai_min": 0.5,
+   "ai_mean": 0.875,
+   "ai_max": 1.0,
+   "ai_ge_base": 0.75,
+   "ai_gt_base": 0.0,
+   "merged_all_ratio": 1.0,
+   "mutants_wo_equiv": 2,
+   "base_score_wo_equiv": 1.0,
+   "ai_mean_wo_equiv": 0.875,
+   "ai_ge_base_wo_equiv": 0.75
+  },
+  {
+   "req_id": "REQ-ACC-011",
+   "set": "B",
+   "k": 3,
+   "pool": 4,
+   "combinations": 4,
+   "mutants": 2,
+   "base_score": 1.0,
+   "ai_min": 0.5,
+   "ai_mean": 0.875,
+   "ai_max": 1.0,
+   "ai_ge_base": 0.75,
+   "ai_gt_base": 0.0,
+   "merged_all_ratio": 1.0,
+   "mutants_wo_equiv": 2,
+   "base_score_wo_equiv": 1.0,
+   "ai_mean_wo_equiv": 0.875,
+   "ai_ge_base_wo_equiv": 0.75
+  },
+  {
+   "req_id": "REQ-ACC-013",
+   "set": "A",
+   "k": 3,
+   "pool": 5,
+   "combinations": 10,
+   "mutants": 7,
+   "base_score": 0.7143,
+   "ai_min": 0.5714,
+   "ai_mean": 0.8286,
+   "ai_max": 1.0,
+   "ai_ge_base": 0.9,
+   "ai_gt_base": 0.6,
+   "merged_all_ratio": 1.0,
+   "mutants_wo_equiv": 7,
+   "base_score_wo_equiv": 0.7143,
+   "ai_mean_wo_equiv": 0.8286,
+   "ai_ge_base_wo_equiv": 0.9
+  },
+  {
+   "req_id": "REQ-ACC-013",
+   "set": "B",
+   "k": 3,
+   "pool": 8,
+   "combinations": 56,
+   "mutants": 7,
+   "base_score": 0.7143,
+   "ai_min": 0.5714,
+   "ai_mean": 0.824,
+   "ai_max": 1.0,
+   "ai_ge_base": 0.9643,
+   "ai_gt_base": 0.6607,
+   "merged_all_ratio": 1.0,
+   "mutants_wo_equiv": 7,
+   "base_score_wo_equiv": 0.7143,
+   "ai_mean_wo_equiv": 0.824,
+   "ai_ge_base_wo_equiv": 0.9643
+  },
+  {
+   "req_id": "REQ-ACC-016",
+   "set": "A",
+   "k": 3,
+   "pool": 5,
+   "combinations": 10,
+   "mutants": 11,
+   "base_score": 0.5455,
+   "ai_min": 0.6364,
+   "ai_mean": 0.7273,
+   "ai_max": 0.8182,
+   "ai_ge_base": 1.0,
+   "ai_gt_base": 1.0,
+   "merged_all_ratio": 0.0,
+   "mutants_wo_equiv": 11,
+   "base_score_wo_equiv": 0.5455,
+   "ai_mean_wo_equiv": 0.7273,
+   "ai_ge_base_wo_equiv": 1.0
+  },
+  {
+   "req_id": "REQ-ACC-016",
+   "set": "B",
+   "k": 3,
+   "pool": 7,
+   "combinations": 35,
+   "mutants": 11,
+   "base_score": 0.5455,
+   "ai_min": 0.5455,
+   "ai_mean": 0.7195,
+   "ai_max": 0.8182,
+   "ai_ge_base": 1.0,
+   "ai_gt_base": 0.9714,
+   "merged_all_ratio": 0.0,
+   "mutants_wo_equiv": 11,
+   "base_score_wo_equiv": 0.5455,
+   "ai_mean_wo_equiv": 0.7195,
+   "ai_ge_base_wo_equiv": 1.0
+  },
+  {
+   "req_id": "REQ-ACC-023",
+   "set": "A",
+   "k": 3,
+   "pool": 5,
+   "combinations": 10,
+   "mutants": 0,
+   "base_score": null,
+   "ai_min": null,
+   "ai_mean": null,
+   "ai_max": null,
+   "ai_ge_base": null,
+   "ai_gt_base": null,
+   "merged_all_ratio": null,
+   "mutants_wo_equiv": 0,
+   "base_score_wo_equiv": null,
+   "ai_mean_wo_equiv": null,
+   "ai_ge_base_wo_equiv": null
+  },
+  {
+   "req_id": "REQ-ACC-023",
+   "set": "B",
+   "k": 3,
+   "pool": 5,
+   "combinations": 10,
+   "mutants": 0,
+   "base_score": null,
+   "ai_min": null,
+   "ai_mean": null,
+   "ai_max": null,
+   "ai_ge_base": null,
+   "ai_gt_base": null,
+   "merged_all_ratio": null,
+   "mutants_wo_equiv": 0,
+   "base_score_wo_equiv": null,
+   "ai_mean_wo_equiv": null,
+   "ai_ge_base_wo_equiv": null
+  },
+  {
+   "req_id": "REQ-ACC-025",
+   "set": "A",
+   "k": 4,
+   "pool": 5,
+   "combinations": 5,
+   "mutants": 4,
+   "base_score": 0.75,
+   "ai_min": 0.25,
+   "ai_mean": 0.45,
+   "ai_max": 0.5,
+   "ai_ge_base": 0.0,
+   "ai_gt_base": 0.0,
+   "merged_all_ratio": 0.0,
+   "mutants_wo_equiv": 4,
+   "base_score_wo_equiv": 0.75,
+   "ai_mean_wo_equiv": 0.45,
+   "ai_ge_base_wo_equiv": 0.0
+  },
+  {
+   "req_id": "REQ-ACC-025",
+   "set": "B",
+   "k": 4,
+   "pool": 5,
+   "combinations": 5,
+   "mutants": 4,
+   "base_score": 0.75,
+   "ai_min": 0.25,
+   "ai_mean": 0.45,
+   "ai_max": 0.5,
+   "ai_ge_base": 0.0,
+   "ai_gt_base": 0.0,
+   "merged_all_ratio": 0.0,
+   "mutants_wo_equiv": 4,
+   "base_score_wo_equiv": 0.75,
+   "ai_mean_wo_equiv": 0.45,
+   "ai_ge_base_wo_equiv": 0.0
+  },
+  {
+   "req_id": "REQ-ACC-027",
+   "set": "A",
+   "k": 4,
+   "pool": 5,
+   "combinations": 5,
+   "mutants": 27,
+   "base_score": 0.5926,
+   "ai_min": 0.6296,
+   "ai_mean": 0.7111,
+   "ai_max": 0.7407,
+   "ai_ge_base": 1.0,
+   "ai_gt_base": 1.0,
+   "merged_all_ratio": 0.0,
+   "mutants_wo_equiv": 21,
+   "base_score_wo_equiv": 0.7619,
+   "ai_mean_wo_equiv": 0.9143,
+   "ai_ge_base_wo_equiv": 1.0
+  },
+  {
+   "req_id": "REQ-ACC-027",
+   "set": "B",
+   "k": 4,
+   "pool": 5,
+   "combinations": 5,
+   "mutants": 27,
+   "base_score": 0.5926,
+   "ai_min": 0.6296,
+   "ai_mean": 0.7111,
+   "ai_max": 0.7407,
+   "ai_ge_base": 1.0,
+   "ai_gt_base": 1.0,
+   "merged_all_ratio": 0.0,
+   "mutants_wo_equiv": 21,
+   "base_score_wo_equiv": 0.7619,
+   "ai_mean_wo_equiv": 0.9143,
+   "ai_ge_base_wo_equiv": 1.0
+  },
+  {
+   "req_id": "REQ-ACC-031",
+   "set": "A",
+   "k": 3,
+   "pool": 5,
+   "combinations": 10,
+   "mutants": 13,
+   "base_score": 0.7692,
+   "ai_min": 0.7692,
+   "ai_mean": 0.8385,
+   "ai_max": 0.8462,
+   "ai_ge_base": 1.0,
+   "ai_gt_base": 0.9,
+   "merged_all_ratio": 0.0,
+   "mutants_wo_equiv": 11,
+   "base_score_wo_equiv": 0.9091,
+   "ai_mean_wo_equiv": 0.9909,
+   "ai_ge_base_wo_equiv": 1.0
+  },
+  {
+   "req_id": "REQ-ACC-031",
+   "set": "B",
+   "k": 3,
+   "pool": 5,
+   "combinations": 10,
+   "mutants": 13,
+   "base_score": 0.7692,
+   "ai_min": 0.7692,
+   "ai_mean": 0.8385,
+   "ai_max": 0.8462,
+   "ai_ge_base": 1.0,
+   "ai_gt_base": 0.9,
+   "merged_all_ratio": 0.0,
+   "mutants_wo_equiv": 11,
+   "base_score_wo_equiv": 0.9091,
+   "ai_mean_wo_equiv": 0.9909,
+   "ai_ge_base_wo_equiv": 1.0
+  },
+  {
+   "req_id": "REQ-ACC-034",
+   "set": "A",
+   "k": 3,
+   "pool": 5,
+   "combinations": 10,
+   "mutants": 13,
+   "base_score": 0.6923,
+   "ai_min": 0.1538,
+   "ai_mean": 0.6615,
+   "ai_max": 1.0,
+   "ai_ge_base": 0.6,
+   "ai_gt_base": 0.6,
+   "merged_all_ratio": 0.6,
+   "mutants_wo_equiv": 13,
+   "base_score_wo_equiv": 0.6923,
+   "ai_mean_wo_equiv": 0.6615,
+   "ai_ge_base_wo_equiv": 0.6
+  },
+  {
+   "req_id": "REQ-ACC-034",
+   "set": "B",
+   "k": 3,
+   "pool": 5,
+   "combinations": 10,
+   "mutants": 13,
+   "base_score": 0.6923,
+   "ai_min": 0.1538,
+   "ai_mean": 0.6615,
+   "ai_max": 1.0,
+   "ai_ge_base": 0.6,
+   "ai_gt_base": 0.6,
+   "merged_all_ratio": 0.6,
+   "mutants_wo_equiv": 13,
+   "base_score_wo_equiv": 0.6923,
+   "ai_mean_wo_equiv": 0.6615,
+   "ai_ge_base_wo_equiv": 0.6
+  }
+ ],
+ "merged": {
+  "A": {
+   "requirements": 11,
+   "min": 6,
+   "max": 7,
+   "mean": 6.6,
+   "distribution": {
+    "6": 0.4,
+    "7": 0.6
+   },
+   "joint_combinations": 10000000000
+  },
+  "B": {
+   "requirements": 11,
+   "min": 6,
+   "max": 7,
+   "mean": 6.6,
+   "distribution": {
+    "6": 0.4,
+    "7": 0.6
+   },
+   "joint_combinations": 686000000000
+  }
+ },
+ "merged_original_all_tests": 7,
+ "u2_p": [
+  {
+   "id": "M0030",
+   "req_id": "REQ-ACC-007",
+   "k": 3,
+   "A_killers": [
+    "AI-0011",
+    "AI-0012",
+    "AI-0013",
+    "AI-0015"
+   ],
+   "A_hit": 10,
+   "A_combinations": 10,
+   "A_ratio": 1.0,
+   "B_killers": [
+    "AI-0011",
+    "AI-0012",
+    "AI-0013",
+    "AI-0015"
+   ],
+   "B_hit": 10,
+   "B_combinations": 10,
+   "B_ratio": 1.0
+  },
+  {
+   "id": "M0089",
+   "req_id": "REQ-ACC-016",
+   "k": 3,
+   "A_killers": [
+    "AI-0034"
+   ],
+   "A_hit": 6,
+   "A_combinations": 10,
+   "A_ratio": 0.6,
+   "B_killers": [
+    "AI-0034"
+   ],
+   "B_hit": 15,
+   "B_combinations": 35,
+   "B_ratio": 0.4286
+  },
+  {
+   "id": "M0113",
+   "req_id": "REQ-ACC-034",
+   "k": 3,
+   "A_killers": [
+    "AI-0058"
+   ],
+   "A_hit": 6,
+   "A_combinations": 10,
+   "A_ratio": 0.6,
+   "B_killers": [
+    "AI-0058"
+   ],
+   "B_hit": 6,
+   "B_combinations": 10,
+   "B_ratio": 0.6
+  },
+  {
+   "id": "M0114",
+   "req_id": "REQ-ACC-034",
+   "k": 3,
+   "A_killers": [
+    "AI-0058"
+   ],
+   "A_hit": 6,
+   "A_combinations": 10,
+   "A_ratio": 0.6,
+   "B_killers": [
+    "AI-0058"
+   ],
+   "B_hit": 6,
+   "B_combinations": 10,
+   "B_ratio": 0.6
+  },
+  {
+   "id": "M0115",
+   "req_id": "REQ-ACC-034",
+   "k": 3,
+   "A_killers": [
+    "AI-0058"
+   ],
+   "A_hit": 6,
+   "A_combinations": 10,
+   "A_ratio": 0.6,
+   "B_killers": [
+    "AI-0058"
+   ],
+   "B_hit": 6,
+   "B_combinations": 10,
+   "B_ratio": 0.6
+  },
+  {
+   "id": "M0117",
+   "req_id": "REQ-ACC-034",
+   "k": 3,
+   "A_killers": [
+    "AI-0058"
+   ],
+   "A_hit": 6,
+   "A_combinations": 10,
+   "A_ratio": 0.6,
+   "B_killers": [
+    "AI-0058"
+   ],
+   "B_hit": 6,
+   "B_combinations": 10,
+   "B_ratio": 0.6
+  },
+  {
+   "id": "M0151",
+   "req_id": "REQ-ACC-027",
+   "k": 4,
+   "A_killers": [
+    "AI-0046"
+   ],
+   "A_hit": 4,
+   "A_combinations": 5,
+   "A_ratio": 0.8,
+   "B_killers": [
+    "AI-0046"
+   ],
+   "B_hit": 4,
+   "B_combinations": 5,
+   "B_ratio": 0.8
+  },
+  {
+   "id": "M0155",
+   "req_id": "REQ-ACC-027",
+   "k": 4,
+   "A_killers": [
+    "AI-0046"
+   ],
+   "A_hit": 4,
+   "A_combinations": 5,
+   "A_ratio": 0.8,
+   "B_killers": [
+    "AI-0046"
+   ],
+   "B_hit": 4,
+   "B_combinations": 5,
+   "B_ratio": 0.8
+  },
+  {
+   "id": "M0158",
+   "req_id": "REQ-ACC-027",
+   "k": 4,
+   "A_killers": [
+    "AI-0046"
+   ],
+   "A_hit": 4,
+   "A_combinations": 5,
+   "A_ratio": 0.8,
+   "B_killers": [
+    "AI-0046"
+   ],
+   "B_hit": 4,
+   "B_combinations": 5,
+   "B_ratio": 0.8
+  },
+  {
+   "id": "M0181",
+   "req_id": "REQ-ACC-027",
+   "k": 4,
+   "A_killers": [
+    "AI-0046",
+    "AI-0049",
+    "AI-0050"
+   ],
+   "A_hit": 5,
+   "A_combinations": 5,
+   "A_ratio": 1.0,
+   "B_killers": [
+    "AI-0046",
+    "AI-0049",
+    "AI-0050"
+   ],
+   "B_hit": 5,
+   "B_combinations": 5,
+   "B_ratio": 1.0
+  }
+ ],
+ "raw": {
+  "REQ-ACC-004": {
+   "k": 3,
+   "base_tests": [
+    "BL-004-01",
+    "BL-004-02",
+    "BL-004-03"
+   ],
+   "mutants": [
+    "M0012",
+    "M0013",
+    "M0014"
+   ],
+   "mutants_without_equivalent": [
+    "M0012",
+    "M0013",
+    "M0014"
+   ],
+   "base_killed": 1,
+   "base_killed_without_equivalent": 1,
+   "sets": {
+    "A": {
+     "pool": [
+      "AI-0001",
+      "AI-0002",
+      "AI-0003",
+      "AI-0004",
+      "AI-0005"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0001",
+        "AI-0002",
+        "AI-0003"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 3,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0001",
+        "AI-0002",
+        "AI-0004"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 3,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0001",
+        "AI-0002",
+        "AI-0005"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 3,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0001",
+        "AI-0003",
+        "AI-0004"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 3,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0001",
+        "AI-0003",
+        "AI-0005"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 3,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0001",
+        "AI-0004",
+        "AI-0005"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 3,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0002",
+        "AI-0003",
+        "AI-0004"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 3,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0002",
+        "AI-0003",
+        "AI-0005"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 3,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0002",
+        "AI-0004",
+        "AI-0005"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 3,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0003",
+        "AI-0004",
+        "AI-0005"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 3,
+       "merged_all": true
+      }
+     ]
+    },
+    "B": {
+     "pool": [
+      "AI-0001",
+      "AI-0002",
+      "AI-0003",
+      "AI-0004",
+      "AI-0005"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0001",
+        "AI-0002",
+        "AI-0003"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 3,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0001",
+        "AI-0002",
+        "AI-0004"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 3,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0001",
+        "AI-0002",
+        "AI-0005"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 3,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0001",
+        "AI-0003",
+        "AI-0004"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 3,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0001",
+        "AI-0003",
+        "AI-0005"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 3,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0001",
+        "AI-0004",
+        "AI-0005"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 3,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0002",
+        "AI-0003",
+        "AI-0004"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 3,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0002",
+        "AI-0003",
+        "AI-0005"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 3,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0002",
+        "AI-0004",
+        "AI-0005"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 3,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0003",
+        "AI-0004",
+        "AI-0005"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 3,
+       "merged_all": true
+      }
+     ]
+    }
+   }
+  },
+  "REQ-ACC-005": {
+   "k": 3,
+   "base_tests": [
+    "BL-005-01",
+    "BL-005-02",
+    "BL-005-03"
+   ],
+   "mutants": [
+    "M0038",
+    "M0039",
+    "M0040",
+    "M0041",
+    "M0042",
+    "M0043",
+    "M0044",
+    "M0045",
+    "M0046",
+    "M0047",
+    "M0048",
+    "M0049",
+    "M0050"
+   ],
+   "mutants_without_equivalent": [
+    "M0038",
+    "M0039",
+    "M0040",
+    "M0041",
+    "M0042",
+    "M0043",
+    "M0044",
+    "M0045",
+    "M0046",
+    "M0047",
+    "M0048",
+    "M0049",
+    "M0050"
+   ],
+   "base_killed": 13,
+   "base_killed_without_equivalent": 13,
+   "sets": {
+    "A": {
+     "pool": [
+      "AI-0006",
+      "AI-0007",
+      "AI-0008",
+      "AI-0009",
+      "AI-0010"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0006",
+        "AI-0007",
+        "AI-0008"
+       ],
+       "ai_killed": 12,
+       "ai_killed_without_equivalent": 12,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0006",
+        "AI-0007",
+        "AI-0009"
+       ],
+       "ai_killed": 12,
+       "ai_killed_without_equivalent": 12,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0006",
+        "AI-0007",
+        "AI-0010"
+       ],
+       "ai_killed": 12,
+       "ai_killed_without_equivalent": 12,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0006",
+        "AI-0008",
+        "AI-0009"
+       ],
+       "ai_killed": 12,
+       "ai_killed_without_equivalent": 12,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0006",
+        "AI-0008",
+        "AI-0010"
+       ],
+       "ai_killed": 12,
+       "ai_killed_without_equivalent": 12,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0006",
+        "AI-0009",
+        "AI-0010"
+       ],
+       "ai_killed": 12,
+       "ai_killed_without_equivalent": 12,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0007",
+        "AI-0008",
+        "AI-0009"
+       ],
+       "ai_killed": 12,
+       "ai_killed_without_equivalent": 12,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0007",
+        "AI-0008",
+        "AI-0010"
+       ],
+       "ai_killed": 12,
+       "ai_killed_without_equivalent": 12,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0007",
+        "AI-0009",
+        "AI-0010"
+       ],
+       "ai_killed": 12,
+       "ai_killed_without_equivalent": 12,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0008",
+        "AI-0009",
+        "AI-0010"
+       ],
+       "ai_killed": 12,
+       "ai_killed_without_equivalent": 12,
+       "merged_killed": 13,
+       "merged_all": true
+      }
+     ]
+    },
+    "B": {
+     "pool": [
+      "AI-0006",
+      "AI-0007",
+      "AI-0008",
+      "AI-0009",
+      "AI-0010"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0006",
+        "AI-0007",
+        "AI-0008"
+       ],
+       "ai_killed": 12,
+       "ai_killed_without_equivalent": 12,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0006",
+        "AI-0007",
+        "AI-0009"
+       ],
+       "ai_killed": 12,
+       "ai_killed_without_equivalent": 12,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0006",
+        "AI-0007",
+        "AI-0010"
+       ],
+       "ai_killed": 12,
+       "ai_killed_without_equivalent": 12,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0006",
+        "AI-0008",
+        "AI-0009"
+       ],
+       "ai_killed": 12,
+       "ai_killed_without_equivalent": 12,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0006",
+        "AI-0008",
+        "AI-0010"
+       ],
+       "ai_killed": 12,
+       "ai_killed_without_equivalent": 12,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0006",
+        "AI-0009",
+        "AI-0010"
+       ],
+       "ai_killed": 12,
+       "ai_killed_without_equivalent": 12,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0007",
+        "AI-0008",
+        "AI-0009"
+       ],
+       "ai_killed": 12,
+       "ai_killed_without_equivalent": 12,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0007",
+        "AI-0008",
+        "AI-0010"
+       ],
+       "ai_killed": 12,
+       "ai_killed_without_equivalent": 12,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0007",
+        "AI-0009",
+        "AI-0010"
+       ],
+       "ai_killed": 12,
+       "ai_killed_without_equivalent": 12,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0008",
+        "AI-0009",
+        "AI-0010"
+       ],
+       "ai_killed": 12,
+       "ai_killed_without_equivalent": 12,
+       "merged_killed": 13,
+       "merged_all": true
+      }
+     ]
+    }
+   }
+  },
+  "REQ-ACC-007": {
+   "k": 3,
+   "base_tests": [
+    "BL-007-01",
+    "BL-007-02",
+    "BL-007-03"
+   ],
+   "mutants": [
+    "M0029",
+    "M0030"
+   ],
+   "mutants_without_equivalent": [
+    "M0029",
+    "M0030"
+   ],
+   "base_killed": 0,
+   "base_killed_without_equivalent": 0,
+   "sets": {
+    "A": {
+     "pool": [
+      "AI-0011",
+      "AI-0012",
+      "AI-0013",
+      "AI-0014",
+      "AI-0015"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0011",
+        "AI-0012",
+        "AI-0013"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0011",
+        "AI-0012",
+        "AI-0014"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0011",
+        "AI-0012",
+        "AI-0015"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0011",
+        "AI-0013",
+        "AI-0014"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0011",
+        "AI-0013",
+        "AI-0015"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0011",
+        "AI-0014",
+        "AI-0015"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0012",
+        "AI-0013",
+        "AI-0014"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0012",
+        "AI-0013",
+        "AI-0015"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0012",
+        "AI-0014",
+        "AI-0015"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0013",
+        "AI-0014",
+        "AI-0015"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      }
+     ]
+    },
+    "B": {
+     "pool": [
+      "AI-0011",
+      "AI-0012",
+      "AI-0013",
+      "AI-0014",
+      "AI-0015"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0011",
+        "AI-0012",
+        "AI-0013"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0011",
+        "AI-0012",
+        "AI-0014"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0011",
+        "AI-0012",
+        "AI-0015"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0011",
+        "AI-0013",
+        "AI-0014"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0011",
+        "AI-0013",
+        "AI-0015"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0011",
+        "AI-0014",
+        "AI-0015"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0012",
+        "AI-0013",
+        "AI-0014"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0012",
+        "AI-0013",
+        "AI-0015"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0012",
+        "AI-0014",
+        "AI-0015"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0013",
+        "AI-0014",
+        "AI-0015"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      }
+     ]
+    }
+   }
+  },
+  "REQ-ACC-010": {
+   "k": 3,
+   "base_tests": [
+    "BL-010-01",
+    "BL-010-02",
+    "BL-010-03"
+   ],
+   "mutants": [
+    "M0033",
+    "M0034",
+    "M0035",
+    "M0036"
+   ],
+   "mutants_without_equivalent": [
+    "M0033",
+    "M0034",
+    "M0035",
+    "M0036"
+   ],
+   "base_killed": 4,
+   "base_killed_without_equivalent": 4,
+   "sets": {
+    "A": {
+     "pool": [
+      "AI-0016",
+      "AI-0017",
+      "AI-0018",
+      "AI-0019",
+      "AI-0020"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0017",
+        "AI-0018"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0017",
+        "AI-0019"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0017",
+        "AI-0020"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0018",
+        "AI-0019"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0018",
+        "AI-0020"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0019",
+        "AI-0020"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0017",
+        "AI-0018",
+        "AI-0019"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0017",
+        "AI-0018",
+        "AI-0020"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0017",
+        "AI-0019",
+        "AI-0020"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0019",
+        "AI-0020"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      }
+     ]
+    },
+    "B": {
+     "pool": [
+      "AI-0016",
+      "AI-0017",
+      "AI-0018",
+      "AI-0019",
+      "AI-0020",
+      "AI-0046",
+      "AI-0050"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0017",
+        "AI-0018"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0017",
+        "AI-0019"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0017",
+        "AI-0020"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0017",
+        "AI-0046"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0017",
+        "AI-0050"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0018",
+        "AI-0019"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0018",
+        "AI-0020"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0018",
+        "AI-0046"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0018",
+        "AI-0050"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0019",
+        "AI-0020"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0019",
+        "AI-0046"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0019",
+        "AI-0050"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0020",
+        "AI-0046"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0020",
+        "AI-0050"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0016",
+        "AI-0046",
+        "AI-0050"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0017",
+        "AI-0018",
+        "AI-0019"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0017",
+        "AI-0018",
+        "AI-0020"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0017",
+        "AI-0018",
+        "AI-0046"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0017",
+        "AI-0018",
+        "AI-0050"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0017",
+        "AI-0019",
+        "AI-0020"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0017",
+        "AI-0019",
+        "AI-0046"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0017",
+        "AI-0019",
+        "AI-0050"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0017",
+        "AI-0020",
+        "AI-0046"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0017",
+        "AI-0020",
+        "AI-0050"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0017",
+        "AI-0046",
+        "AI-0050"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0019",
+        "AI-0020"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0019",
+        "AI-0046"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0019",
+        "AI-0050"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0020",
+        "AI-0046"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0020",
+        "AI-0050"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0046",
+        "AI-0050"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0020",
+        "AI-0046"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0020",
+        "AI-0050"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0046",
+        "AI-0050"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0020",
+        "AI-0046",
+        "AI-0050"
+       ],
+       "ai_killed": 3,
+       "ai_killed_without_equivalent": 3,
+       "merged_killed": 4,
+       "merged_all": true
+      }
+     ]
+    }
+   }
+  },
+  "REQ-ACC-011": {
+   "k": 3,
+   "base_tests": [
+    "BL-011-01",
+    "BL-011-02",
+    "BL-011-03"
+   ],
+   "mutants": [
+    "M0141",
+    "M0142"
+   ],
+   "mutants_without_equivalent": [
+    "M0141",
+    "M0142"
+   ],
+   "base_killed": 2,
+   "base_killed_without_equivalent": 2,
+   "sets": {
+    "A": {
+     "pool": [
+      "AI-0021",
+      "AI-0023",
+      "AI-0024",
+      "AI-0025"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0021",
+        "AI-0023",
+        "AI-0024"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0021",
+        "AI-0023",
+        "AI-0025"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0021",
+        "AI-0024",
+        "AI-0025"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0023",
+        "AI-0024",
+        "AI-0025"
+       ],
+       "ai_killed": 1,
+       "ai_killed_without_equivalent": 1,
+       "merged_killed": 2,
+       "merged_all": true
+      }
+     ]
+    },
+    "B": {
+     "pool": [
+      "AI-0021",
+      "AI-0023",
+      "AI-0024",
+      "AI-0025"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0021",
+        "AI-0023",
+        "AI-0024"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0021",
+        "AI-0023",
+        "AI-0025"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0021",
+        "AI-0024",
+        "AI-0025"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 2,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0023",
+        "AI-0024",
+        "AI-0025"
+       ],
+       "ai_killed": 1,
+       "ai_killed_without_equivalent": 1,
+       "merged_killed": 2,
+       "merged_all": true
+      }
+     ]
+    }
+   }
+  },
+  "REQ-ACC-013": {
+   "k": 3,
+   "base_tests": [
+    "BL-013-01",
+    "BL-013-02",
+    "BL-013-03"
+   ],
+   "mutants": [
+    "M0019",
+    "M0020",
+    "M0021",
+    "M0022",
+    "M0023",
+    "M0024",
+    "M0025"
+   ],
+   "mutants_without_equivalent": [
+    "M0019",
+    "M0020",
+    "M0021",
+    "M0022",
+    "M0023",
+    "M0024",
+    "M0025"
+   ],
+   "base_killed": 5,
+   "base_killed_without_equivalent": 5,
+   "sets": {
+    "A": {
+     "pool": [
+      "AI-0026",
+      "AI-0027",
+      "AI-0028",
+      "AI-0029",
+      "AI-0030"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0027",
+        "AI-0028"
+       ],
+       "ai_killed": 7,
+       "ai_killed_without_equivalent": 7,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0027",
+        "AI-0029"
+       ],
+       "ai_killed": 7,
+       "ai_killed_without_equivalent": 7,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0027",
+        "AI-0030"
+       ],
+       "ai_killed": 7,
+       "ai_killed_without_equivalent": 7,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0028",
+        "AI-0029"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0028",
+        "AI-0030"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0029",
+        "AI-0030"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0027",
+        "AI-0028",
+        "AI-0029"
+       ],
+       "ai_killed": 5,
+       "ai_killed_without_equivalent": 5,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0027",
+        "AI-0028",
+        "AI-0030"
+       ],
+       "ai_killed": 5,
+       "ai_killed_without_equivalent": 5,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0027",
+        "AI-0029",
+        "AI-0030"
+       ],
+       "ai_killed": 5,
+       "ai_killed_without_equivalent": 5,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0028",
+        "AI-0029",
+        "AI-0030"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 7,
+       "merged_all": true
+      }
+     ]
+    },
+    "B": {
+     "pool": [
+      "AI-0019",
+      "AI-0026",
+      "AI-0027",
+      "AI-0028",
+      "AI-0029",
+      "AI-0030",
+      "AI-0047",
+      "AI-0048"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0026",
+        "AI-0027"
+       ],
+       "ai_killed": 7,
+       "ai_killed_without_equivalent": 7,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0026",
+        "AI-0028"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0026",
+        "AI-0029"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0026",
+        "AI-0030"
+       ],
+       "ai_killed": 5,
+       "ai_killed_without_equivalent": 5,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0026",
+        "AI-0047"
+       ],
+       "ai_killed": 5,
+       "ai_killed_without_equivalent": 5,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0026",
+        "AI-0048"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0027",
+        "AI-0028"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0027",
+        "AI-0029"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0027",
+        "AI-0030"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0027",
+        "AI-0047"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0027",
+        "AI-0048"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0028",
+        "AI-0029"
+       ],
+       "ai_killed": 5,
+       "ai_killed_without_equivalent": 5,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0028",
+        "AI-0030"
+       ],
+       "ai_killed": 5,
+       "ai_killed_without_equivalent": 5,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0028",
+        "AI-0047"
+       ],
+       "ai_killed": 5,
+       "ai_killed_without_equivalent": 5,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0028",
+        "AI-0048"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0029",
+        "AI-0030"
+       ],
+       "ai_killed": 5,
+       "ai_killed_without_equivalent": 5,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0029",
+        "AI-0047"
+       ],
+       "ai_killed": 5,
+       "ai_killed_without_equivalent": 5,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0029",
+        "AI-0048"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0030",
+        "AI-0047"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0030",
+        "AI-0048"
+       ],
+       "ai_killed": 5,
+       "ai_killed_without_equivalent": 5,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0047",
+        "AI-0048"
+       ],
+       "ai_killed": 5,
+       "ai_killed_without_equivalent": 5,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0027",
+        "AI-0028"
+       ],
+       "ai_killed": 7,
+       "ai_killed_without_equivalent": 7,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0027",
+        "AI-0029"
+       ],
+       "ai_killed": 7,
+       "ai_killed_without_equivalent": 7,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0027",
+        "AI-0030"
+       ],
+       "ai_killed": 7,
+       "ai_killed_without_equivalent": 7,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0027",
+        "AI-0047"
+       ],
+       "ai_killed": 7,
+       "ai_killed_without_equivalent": 7,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0027",
+        "AI-0048"
+       ],
+       "ai_killed": 7,
+       "ai_killed_without_equivalent": 7,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0028",
+        "AI-0029"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0028",
+        "AI-0030"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0028",
+        "AI-0047"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0028",
+        "AI-0048"
+       ],
+       "ai_killed": 7,
+       "ai_killed_without_equivalent": 7,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0029",
+        "AI-0030"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0029",
+        "AI-0047"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0029",
+        "AI-0048"
+       ],
+       "ai_killed": 7,
+       "ai_killed_without_equivalent": 7,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0030",
+        "AI-0047"
+       ],
+       "ai_killed": 5,
+       "ai_killed_without_equivalent": 5,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0030",
+        "AI-0048"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0026",
+        "AI-0047",
+        "AI-0048"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0027",
+        "AI-0028",
+        "AI-0029"
+       ],
+       "ai_killed": 5,
+       "ai_killed_without_equivalent": 5,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0027",
+        "AI-0028",
+        "AI-0030"
+       ],
+       "ai_killed": 5,
+       "ai_killed_without_equivalent": 5,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0027",
+        "AI-0028",
+        "AI-0047"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0027",
+        "AI-0028",
+        "AI-0048"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0027",
+        "AI-0029",
+        "AI-0030"
+       ],
+       "ai_killed": 5,
+       "ai_killed_without_equivalent": 5,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0027",
+        "AI-0029",
+        "AI-0047"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0027",
+        "AI-0029",
+        "AI-0048"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0027",
+        "AI-0030",
+        "AI-0047"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0027",
+        "AI-0030",
+        "AI-0048"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0027",
+        "AI-0047",
+        "AI-0048"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0028",
+        "AI-0029",
+        "AI-0030"
+       ],
+       "ai_killed": 4,
+       "ai_killed_without_equivalent": 4,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0028",
+        "AI-0029",
+        "AI-0047"
+       ],
+       "ai_killed": 5,
+       "ai_killed_without_equivalent": 5,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0028",
+        "AI-0029",
+        "AI-0048"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0028",
+        "AI-0030",
+        "AI-0047"
+       ],
+       "ai_killed": 5,
+       "ai_killed_without_equivalent": 5,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0028",
+        "AI-0030",
+        "AI-0048"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0028",
+        "AI-0047",
+        "AI-0048"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0029",
+        "AI-0030",
+        "AI-0047"
+       ],
+       "ai_killed": 5,
+       "ai_killed_without_equivalent": 5,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0029",
+        "AI-0030",
+        "AI-0048"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0029",
+        "AI-0047",
+        "AI-0048"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 7,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0030",
+        "AI-0047",
+        "AI-0048"
+       ],
+       "ai_killed": 5,
+       "ai_killed_without_equivalent": 5,
+       "merged_killed": 7,
+       "merged_all": true
+      }
+     ]
+    }
+   }
+  },
+  "REQ-ACC-016": {
+   "k": 3,
+   "base_tests": [
+    "BL-016-01",
+    "BL-016-02",
+    "BL-016-03"
+   ],
+   "mutants": [
+    "M0083",
+    "M0084",
+    "M0085",
+    "M0086",
+    "M0087",
+    "M0088",
+    "M0089",
+    "M0090",
+    "M0091",
+    "M0092",
+    "M0093"
+   ],
+   "mutants_without_equivalent": [
+    "M0083",
+    "M0084",
+    "M0085",
+    "M0086",
+    "M0087",
+    "M0088",
+    "M0089",
+    "M0090",
+    "M0091",
+    "M0092",
+    "M0093"
+   ],
+   "base_killed": 6,
+   "base_killed_without_equivalent": 6,
+   "sets": {
+    "A": {
+     "pool": [
+      "AI-0031",
+      "AI-0032",
+      "AI-0033",
+      "AI-0034",
+      "AI-0035"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0031",
+        "AI-0032",
+        "AI-0033"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0031",
+        "AI-0032",
+        "AI-0034"
+       ],
+       "ai_killed": 9,
+       "ai_killed_without_equivalent": 9,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0031",
+        "AI-0032",
+        "AI-0035"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0031",
+        "AI-0033",
+        "AI-0034"
+       ],
+       "ai_killed": 9,
+       "ai_killed_without_equivalent": 9,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0031",
+        "AI-0033",
+        "AI-0035"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0031",
+        "AI-0034",
+        "AI-0035"
+       ],
+       "ai_killed": 7,
+       "ai_killed_without_equivalent": 7,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0032",
+        "AI-0033",
+        "AI-0034"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0032",
+        "AI-0033",
+        "AI-0035"
+       ],
+       "ai_killed": 7,
+       "ai_killed_without_equivalent": 7,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0032",
+        "AI-0034",
+        "AI-0035"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0033",
+        "AI-0034",
+        "AI-0035"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 9,
+       "merged_all": false
+      }
+     ]
+    },
+    "B": {
+     "pool": [
+      "AI-0018",
+      "AI-0019",
+      "AI-0031",
+      "AI-0032",
+      "AI-0033",
+      "AI-0034",
+      "AI-0035"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0019",
+        "AI-0031"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0019",
+        "AI-0032"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0019",
+        "AI-0033"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0019",
+        "AI-0034"
+       ],
+       "ai_killed": 9,
+       "ai_killed_without_equivalent": 9,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0019",
+        "AI-0035"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0031",
+        "AI-0032"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0031",
+        "AI-0033"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0031",
+        "AI-0034"
+       ],
+       "ai_killed": 7,
+       "ai_killed_without_equivalent": 7,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0031",
+        "AI-0035"
+       ],
+       "ai_killed": 6,
+       "ai_killed_without_equivalent": 6,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0032",
+        "AI-0033"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0032",
+        "AI-0034"
+       ],
+       "ai_killed": 9,
+       "ai_killed_without_equivalent": 9,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0032",
+        "AI-0035"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0033",
+        "AI-0034"
+       ],
+       "ai_killed": 9,
+       "ai_killed_without_equivalent": 9,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0033",
+        "AI-0035"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0018",
+        "AI-0034",
+        "AI-0035"
+       ],
+       "ai_killed": 7,
+       "ai_killed_without_equivalent": 7,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0031",
+        "AI-0032"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0031",
+        "AI-0033"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0031",
+        "AI-0034"
+       ],
+       "ai_killed": 9,
+       "ai_killed_without_equivalent": 9,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0031",
+        "AI-0035"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0032",
+        "AI-0033"
+       ],
+       "ai_killed": 7,
+       "ai_killed_without_equivalent": 7,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0032",
+        "AI-0034"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0032",
+        "AI-0035"
+       ],
+       "ai_killed": 7,
+       "ai_killed_without_equivalent": 7,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0033",
+        "AI-0034"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0033",
+        "AI-0035"
+       ],
+       "ai_killed": 7,
+       "ai_killed_without_equivalent": 7,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0019",
+        "AI-0034",
+        "AI-0035"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0031",
+        "AI-0032",
+        "AI-0033"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0031",
+        "AI-0032",
+        "AI-0034"
+       ],
+       "ai_killed": 9,
+       "ai_killed_without_equivalent": 9,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0031",
+        "AI-0032",
+        "AI-0035"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0031",
+        "AI-0033",
+        "AI-0034"
+       ],
+       "ai_killed": 9,
+       "ai_killed_without_equivalent": 9,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0031",
+        "AI-0033",
+        "AI-0035"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0031",
+        "AI-0034",
+        "AI-0035"
+       ],
+       "ai_killed": 7,
+       "ai_killed_without_equivalent": 7,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0032",
+        "AI-0033",
+        "AI-0034"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0032",
+        "AI-0033",
+        "AI-0035"
+       ],
+       "ai_killed": 7,
+       "ai_killed_without_equivalent": 7,
+       "merged_killed": 8,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0032",
+        "AI-0034",
+        "AI-0035"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0033",
+        "AI-0034",
+        "AI-0035"
+       ],
+       "ai_killed": 8,
+       "ai_killed_without_equivalent": 8,
+       "merged_killed": 9,
+       "merged_all": false
+      }
+     ]
+    }
+   }
+  },
+  "REQ-ACC-023": {
+   "k": 3,
+   "base_tests": [
+    "BL-023-01",
+    "BL-023-02",
+    "BL-023-03"
+   ],
+   "mutants": [],
+   "mutants_without_equivalent": [],
+   "base_killed": 0,
+   "base_killed_without_equivalent": 0,
+   "sets": {
+    "A": {
+     "pool": [
+      "AI-0036",
+      "AI-0037",
+      "AI-0038",
+      "AI-0039",
+      "AI-0040"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0036",
+        "AI-0037",
+        "AI-0038"
+       ],
+       "ai_killed": 0,
+       "ai_killed_without_equivalent": 0,
+       "merged_killed": 0,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0036",
+        "AI-0037",
+        "AI-0039"
+       ],
+       "ai_killed": 0,
+       "ai_killed_without_equivalent": 0,
+       "merged_killed": 0,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0036",
+        "AI-0037",
+        "AI-0040"
+       ],
+       "ai_killed": 0,
+       "ai_killed_without_equivalent": 0,
+       "merged_killed": 0,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0036",
+        "AI-0038",
+        "AI-0039"
+       ],
+       "ai_killed": 0,
+       "ai_killed_without_equivalent": 0,
+       "merged_killed": 0,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0036",
+        "AI-0038",
+        "AI-0040"
+       ],
+       "ai_killed": 0,
+       "ai_killed_without_equivalent": 0,
+       "merged_killed": 0,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0036",
+        "AI-0039",
+        "AI-0040"
+       ],
+       "ai_killed": 0,
+       "ai_killed_without_equivalent": 0,
+       "merged_killed": 0,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0037",
+        "AI-0038",
+        "AI-0039"
+       ],
+       "ai_killed": 0,
+       "ai_killed_without_equivalent": 0,
+       "merged_killed": 0,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0037",
+        "AI-0038",
+        "AI-0040"
+       ],
+       "ai_killed": 0,
+       "ai_killed_without_equivalent": 0,
+       "merged_killed": 0,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0037",
+        "AI-0039",
+        "AI-0040"
+       ],
+       "ai_killed": 0,
+       "ai_killed_without_equivalent": 0,
+       "merged_killed": 0,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0038",
+        "AI-0039",
+        "AI-0040"
+       ],
+       "ai_killed": 0,
+       "ai_killed_without_equivalent": 0,
+       "merged_killed": 0,
+       "merged_all": false
+      }
+     ]
+    },
+    "B": {
+     "pool": [
+      "AI-0036",
+      "AI-0037",
+      "AI-0038",
+      "AI-0039",
+      "AI-0040"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0036",
+        "AI-0037",
+        "AI-0038"
+       ],
+       "ai_killed": 0,
+       "ai_killed_without_equivalent": 0,
+       "merged_killed": 0,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0036",
+        "AI-0037",
+        "AI-0039"
+       ],
+       "ai_killed": 0,
+       "ai_killed_without_equivalent": 0,
+       "merged_killed": 0,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0036",
+        "AI-0037",
+        "AI-0040"
+       ],
+       "ai_killed": 0,
+       "ai_killed_without_equivalent": 0,
+       "merged_killed": 0,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0036",
+        "AI-0038",
+        "AI-0039"
+       ],
+       "ai_killed": 0,
+       "ai_killed_without_equivalent": 0,
+       "merged_killed": 0,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0036",
+        "AI-0038",
+        "AI-0040"
+       ],
+       "ai_killed": 0,
+       "ai_killed_without_equivalent": 0,
+       "merged_killed": 0,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0036",
+        "AI-0039",
+        "AI-0040"
+       ],
+       "ai_killed": 0,
+       "ai_killed_without_equivalent": 0,
+       "merged_killed": 0,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0037",
+        "AI-0038",
+        "AI-0039"
+       ],
+       "ai_killed": 0,
+       "ai_killed_without_equivalent": 0,
+       "merged_killed": 0,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0037",
+        "AI-0038",
+        "AI-0040"
+       ],
+       "ai_killed": 0,
+       "ai_killed_without_equivalent": 0,
+       "merged_killed": 0,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0037",
+        "AI-0039",
+        "AI-0040"
+       ],
+       "ai_killed": 0,
+       "ai_killed_without_equivalent": 0,
+       "merged_killed": 0,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0038",
+        "AI-0039",
+        "AI-0040"
+       ],
+       "ai_killed": 0,
+       "ai_killed_without_equivalent": 0,
+       "merged_killed": 0,
+       "merged_all": false
+      }
+     ]
+    }
+   }
+  },
+  "REQ-ACC-025": {
+   "k": 4,
+   "base_tests": [
+    "BL-025-01",
+    "BL-025-02",
+    "BL-025-03",
+    "BL-025-04"
+   ],
+   "mutants": [
+    "M0135",
+    "M0144",
+    "M0145",
+    "M0146"
+   ],
+   "mutants_without_equivalent": [
+    "M0135",
+    "M0144",
+    "M0145",
+    "M0146"
+   ],
+   "base_killed": 3,
+   "base_killed_without_equivalent": 3,
+   "sets": {
+    "A": {
+     "pool": [
+      "AI-0041",
+      "AI-0042",
+      "AI-0043",
+      "AI-0044",
+      "AI-0045"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0041",
+        "AI-0042",
+        "AI-0043",
+        "AI-0044"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 3,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0041",
+        "AI-0042",
+        "AI-0043",
+        "AI-0045"
+       ],
+       "ai_killed": 1,
+       "ai_killed_without_equivalent": 1,
+       "merged_killed": 3,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0041",
+        "AI-0042",
+        "AI-0044",
+        "AI-0045"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 3,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0041",
+        "AI-0043",
+        "AI-0044",
+        "AI-0045"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 3,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0042",
+        "AI-0043",
+        "AI-0044",
+        "AI-0045"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 3,
+       "merged_all": false
+      }
+     ]
+    },
+    "B": {
+     "pool": [
+      "AI-0041",
+      "AI-0042",
+      "AI-0043",
+      "AI-0044",
+      "AI-0045"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0041",
+        "AI-0042",
+        "AI-0043",
+        "AI-0044"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 3,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0041",
+        "AI-0042",
+        "AI-0043",
+        "AI-0045"
+       ],
+       "ai_killed": 1,
+       "ai_killed_without_equivalent": 1,
+       "merged_killed": 3,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0041",
+        "AI-0042",
+        "AI-0044",
+        "AI-0045"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 3,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0041",
+        "AI-0043",
+        "AI-0044",
+        "AI-0045"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 3,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0042",
+        "AI-0043",
+        "AI-0044",
+        "AI-0045"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 3,
+       "merged_all": false
+      }
+     ]
+    }
+   }
+  },
+  "REQ-ACC-027": {
+   "k": 4,
+   "base_tests": [
+    "BL-027-01",
+    "BL-027-02",
+    "BL-027-03",
+    "BL-027-04"
+   ],
+   "mutants": [
+    "M0135",
+    "M0151",
+    "M0152",
+    "M0153",
+    "M0154",
+    "M0155",
+    "M0156",
+    "M0157",
+    "M0158",
+    "M0159",
+    "M0160",
+    "M0161",
+    "M0162",
+    "M0163",
+    "M0164",
+    "M0165",
+    "M0166",
+    "M0176",
+    "M0177",
+    "M0178",
+    "M0179",
+    "M0180",
+    "M0181",
+    "M0182",
+    "M0184",
+    "M0185",
+    "M0186"
+   ],
+   "mutants_without_equivalent": [
+    "M0135",
+    "M0151",
+    "M0152",
+    "M0153",
+    "M0155",
+    "M0156",
+    "M0157",
+    "M0158",
+    "M0159",
+    "M0160",
+    "M0163",
+    "M0165",
+    "M0166",
+    "M0176",
+    "M0178",
+    "M0180",
+    "M0181",
+    "M0182",
+    "M0184",
+    "M0185",
+    "M0186"
+   ],
+   "base_killed": 16,
+   "base_killed_without_equivalent": 16,
+   "sets": {
+    "A": {
+     "pool": [
+      "AI-0046",
+      "AI-0047",
+      "AI-0048",
+      "AI-0049",
+      "AI-0050"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0046",
+        "AI-0047",
+        "AI-0048",
+        "AI-0049"
+       ],
+       "ai_killed": 20,
+       "ai_killed_without_equivalent": 20,
+       "merged_killed": 20,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0046",
+        "AI-0047",
+        "AI-0048",
+        "AI-0050"
+       ],
+       "ai_killed": 20,
+       "ai_killed_without_equivalent": 20,
+       "merged_killed": 20,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0046",
+        "AI-0047",
+        "AI-0049",
+        "AI-0050"
+       ],
+       "ai_killed": 19,
+       "ai_killed_without_equivalent": 19,
+       "merged_killed": 20,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0046",
+        "AI-0048",
+        "AI-0049",
+        "AI-0050"
+       ],
+       "ai_killed": 20,
+       "ai_killed_without_equivalent": 20,
+       "merged_killed": 20,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0047",
+        "AI-0048",
+        "AI-0049",
+        "AI-0050"
+       ],
+       "ai_killed": 17,
+       "ai_killed_without_equivalent": 17,
+       "merged_killed": 17,
+       "merged_all": false
+      }
+     ]
+    },
+    "B": {
+     "pool": [
+      "AI-0046",
+      "AI-0047",
+      "AI-0048",
+      "AI-0049",
+      "AI-0050"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0046",
+        "AI-0047",
+        "AI-0048",
+        "AI-0049"
+       ],
+       "ai_killed": 20,
+       "ai_killed_without_equivalent": 20,
+       "merged_killed": 20,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0046",
+        "AI-0047",
+        "AI-0048",
+        "AI-0050"
+       ],
+       "ai_killed": 20,
+       "ai_killed_without_equivalent": 20,
+       "merged_killed": 20,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0046",
+        "AI-0047",
+        "AI-0049",
+        "AI-0050"
+       ],
+       "ai_killed": 19,
+       "ai_killed_without_equivalent": 19,
+       "merged_killed": 20,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0046",
+        "AI-0048",
+        "AI-0049",
+        "AI-0050"
+       ],
+       "ai_killed": 20,
+       "ai_killed_without_equivalent": 20,
+       "merged_killed": 20,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0047",
+        "AI-0048",
+        "AI-0049",
+        "AI-0050"
+       ],
+       "ai_killed": 17,
+       "ai_killed_without_equivalent": 17,
+       "merged_killed": 17,
+       "merged_all": false
+      }
+     ]
+    }
+   }
+  },
+  "REQ-ACC-031": {
+   "k": 3,
+   "base_tests": [
+    "BL-031-01",
+    "BL-031-02",
+    "BL-031-03"
+   ],
+   "mutants": [
+    "M0190",
+    "M0191",
+    "M0192",
+    "M0193",
+    "M0194",
+    "M0195",
+    "M0196",
+    "M0197",
+    "M0198",
+    "M0199",
+    "M0200",
+    "M0201",
+    "M0202"
+   ],
+   "mutants_without_equivalent": [
+    "M0190",
+    "M0191",
+    "M0192",
+    "M0193",
+    "M0194",
+    "M0195",
+    "M0196",
+    "M0198",
+    "M0200",
+    "M0201",
+    "M0202"
+   ],
+   "base_killed": 10,
+   "base_killed_without_equivalent": 10,
+   "sets": {
+    "A": {
+     "pool": [
+      "AI-0051",
+      "AI-0052",
+      "AI-0053",
+      "AI-0054",
+      "AI-0055"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0051",
+        "AI-0052",
+        "AI-0053"
+       ],
+       "ai_killed": 11,
+       "ai_killed_without_equivalent": 11,
+       "merged_killed": 11,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0051",
+        "AI-0052",
+        "AI-0054"
+       ],
+       "ai_killed": 10,
+       "ai_killed_without_equivalent": 10,
+       "merged_killed": 11,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0051",
+        "AI-0052",
+        "AI-0055"
+       ],
+       "ai_killed": 11,
+       "ai_killed_without_equivalent": 11,
+       "merged_killed": 11,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0051",
+        "AI-0053",
+        "AI-0054"
+       ],
+       "ai_killed": 11,
+       "ai_killed_without_equivalent": 11,
+       "merged_killed": 11,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0051",
+        "AI-0053",
+        "AI-0055"
+       ],
+       "ai_killed": 11,
+       "ai_killed_without_equivalent": 11,
+       "merged_killed": 11,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0051",
+        "AI-0054",
+        "AI-0055"
+       ],
+       "ai_killed": 11,
+       "ai_killed_without_equivalent": 11,
+       "merged_killed": 11,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0052",
+        "AI-0053",
+        "AI-0054"
+       ],
+       "ai_killed": 11,
+       "ai_killed_without_equivalent": 11,
+       "merged_killed": 11,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0052",
+        "AI-0053",
+        "AI-0055"
+       ],
+       "ai_killed": 11,
+       "ai_killed_without_equivalent": 11,
+       "merged_killed": 11,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0052",
+        "AI-0054",
+        "AI-0055"
+       ],
+       "ai_killed": 11,
+       "ai_killed_without_equivalent": 11,
+       "merged_killed": 11,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0053",
+        "AI-0054",
+        "AI-0055"
+       ],
+       "ai_killed": 11,
+       "ai_killed_without_equivalent": 11,
+       "merged_killed": 11,
+       "merged_all": false
+      }
+     ]
+    },
+    "B": {
+     "pool": [
+      "AI-0051",
+      "AI-0052",
+      "AI-0053",
+      "AI-0054",
+      "AI-0055"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0051",
+        "AI-0052",
+        "AI-0053"
+       ],
+       "ai_killed": 11,
+       "ai_killed_without_equivalent": 11,
+       "merged_killed": 11,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0051",
+        "AI-0052",
+        "AI-0054"
+       ],
+       "ai_killed": 10,
+       "ai_killed_without_equivalent": 10,
+       "merged_killed": 11,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0051",
+        "AI-0052",
+        "AI-0055"
+       ],
+       "ai_killed": 11,
+       "ai_killed_without_equivalent": 11,
+       "merged_killed": 11,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0051",
+        "AI-0053",
+        "AI-0054"
+       ],
+       "ai_killed": 11,
+       "ai_killed_without_equivalent": 11,
+       "merged_killed": 11,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0051",
+        "AI-0053",
+        "AI-0055"
+       ],
+       "ai_killed": 11,
+       "ai_killed_without_equivalent": 11,
+       "merged_killed": 11,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0051",
+        "AI-0054",
+        "AI-0055"
+       ],
+       "ai_killed": 11,
+       "ai_killed_without_equivalent": 11,
+       "merged_killed": 11,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0052",
+        "AI-0053",
+        "AI-0054"
+       ],
+       "ai_killed": 11,
+       "ai_killed_without_equivalent": 11,
+       "merged_killed": 11,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0052",
+        "AI-0053",
+        "AI-0055"
+       ],
+       "ai_killed": 11,
+       "ai_killed_without_equivalent": 11,
+       "merged_killed": 11,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0052",
+        "AI-0054",
+        "AI-0055"
+       ],
+       "ai_killed": 11,
+       "ai_killed_without_equivalent": 11,
+       "merged_killed": 11,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0053",
+        "AI-0054",
+        "AI-0055"
+       ],
+       "ai_killed": 11,
+       "ai_killed_without_equivalent": 11,
+       "merged_killed": 11,
+       "merged_all": false
+      }
+     ]
+    }
+   }
+  },
+  "REQ-ACC-034": {
+   "k": 3,
+   "base_tests": [
+    "BL-034-01",
+    "BL-034-02",
+    "BL-034-03"
+   ],
+   "mutants": [
+    "M0112",
+    "M0113",
+    "M0114",
+    "M0115",
+    "M0116",
+    "M0117",
+    "M0118",
+    "M0119",
+    "M0120",
+    "M0135",
+    "M0138",
+    "M0139",
+    "M0140"
+   ],
+   "mutants_without_equivalent": [
+    "M0112",
+    "M0113",
+    "M0114",
+    "M0115",
+    "M0116",
+    "M0117",
+    "M0118",
+    "M0119",
+    "M0120",
+    "M0135",
+    "M0138",
+    "M0139",
+    "M0140"
+   ],
+   "base_killed": 9,
+   "base_killed_without_equivalent": 9,
+   "sets": {
+    "A": {
+     "pool": [
+      "AI-0056",
+      "AI-0057",
+      "AI-0058",
+      "AI-0059",
+      "AI-0060"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0056",
+        "AI-0057",
+        "AI-0058"
+       ],
+       "ai_killed": 13,
+       "ai_killed_without_equivalent": 13,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0056",
+        "AI-0057",
+        "AI-0059"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0056",
+        "AI-0057",
+        "AI-0060"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0056",
+        "AI-0058",
+        "AI-0059"
+       ],
+       "ai_killed": 13,
+       "ai_killed_without_equivalent": 13,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0056",
+        "AI-0058",
+        "AI-0060"
+       ],
+       "ai_killed": 13,
+       "ai_killed_without_equivalent": 13,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0056",
+        "AI-0059",
+        "AI-0060"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0057",
+        "AI-0058",
+        "AI-0059"
+       ],
+       "ai_killed": 13,
+       "ai_killed_without_equivalent": 13,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0057",
+        "AI-0058",
+        "AI-0060"
+       ],
+       "ai_killed": 13,
+       "ai_killed_without_equivalent": 13,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0057",
+        "AI-0059",
+        "AI-0060"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0058",
+        "AI-0059",
+        "AI-0060"
+       ],
+       "ai_killed": 13,
+       "ai_killed_without_equivalent": 13,
+       "merged_killed": 13,
+       "merged_all": true
+      }
+     ]
+    },
+    "B": {
+     "pool": [
+      "AI-0056",
+      "AI-0057",
+      "AI-0058",
+      "AI-0059",
+      "AI-0060"
+     ],
+     "combinations": [
+      {
+       "tests": [
+        "AI-0056",
+        "AI-0057",
+        "AI-0058"
+       ],
+       "ai_killed": 13,
+       "ai_killed_without_equivalent": 13,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0056",
+        "AI-0057",
+        "AI-0059"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0056",
+        "AI-0057",
+        "AI-0060"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0056",
+        "AI-0058",
+        "AI-0059"
+       ],
+       "ai_killed": 13,
+       "ai_killed_without_equivalent": 13,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0056",
+        "AI-0058",
+        "AI-0060"
+       ],
+       "ai_killed": 13,
+       "ai_killed_without_equivalent": 13,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0056",
+        "AI-0059",
+        "AI-0060"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0057",
+        "AI-0058",
+        "AI-0059"
+       ],
+       "ai_killed": 13,
+       "ai_killed_without_equivalent": 13,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0057",
+        "AI-0058",
+        "AI-0060"
+       ],
+       "ai_killed": 13,
+       "ai_killed_without_equivalent": 13,
+       "merged_killed": 13,
+       "merged_all": true
+      },
+      {
+       "tests": [
+        "AI-0057",
+        "AI-0059",
+        "AI-0060"
+       ],
+       "ai_killed": 2,
+       "ai_killed_without_equivalent": 2,
+       "merged_killed": 9,
+       "merged_all": false
+      },
+      {
+       "tests": [
+        "AI-0058",
+        "AI-0059",
+        "AI-0060"
+       ],
+       "ai_killed": 13,
+       "ai_killed_without_equivalent": 13,
+       "merged_killed": 13,
+       "merged_all": true
+      }
+     ]
+    }
+   }
+  }
+ }
+}

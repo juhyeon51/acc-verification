@@ -1,0 +1,96 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T185837Z-6beb31-0005",
+  "title": "STANDBY에서 v_ego가 NaN이고 여러 고장이 겹쳐도 OFF 버튼이면 OFF",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-004"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 100.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "note": "v_ego NaN, 센서·엔진·제동 고장이 겹치고 OFF 펄스. 고장 조건보다 OFF가 우선",
+      "in": {
+        "v_ego": "NaN",
+        "sensor_valid": false,
+        "engine_fault": true,
+        "brake_fault": true
+      },
+      "pulse": {
+        "btn_off": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "OFF",
+          "req": "REQ-ACC-004"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.0,
+          "req": "REQ-ACC-026"
+        },
+        {
+          "out": "fault_indicator",
+          "eq": false,
+          "req": "REQ-ACC-030"
+        }
+      ]
+    },
+    {
+      "note": "OFF 이후 고장 입력이 계속되어도 OFF 유지",
+      "repeat": 3,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "OFF",
+          "req": "REQ-ACC-003"
+        },
+        {
+          "out": "fault_indicator",
+          "eq": false,
+          "req": "REQ-ACC-030"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T185837Z-6beb31",
+      "req_id": "REQ-ACC-004",
+      "index": 4,
+      "ai_id": ""
+    }
+  }
+}

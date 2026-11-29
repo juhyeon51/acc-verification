@@ -1,0 +1,86 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T185837Z-6beb31-0031",
+  "title": "ACTIVE에서 OFF 버튼은 고장·브레이크·CANCEL·저속·SET·ON과 동시에 눌려도 최우선",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-016",
+    "REQ-ACC-004"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 100.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 정상 자가 테스트 후 STANDBY",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스로 ACTIVE 진입 (v_ego 20 > v_low, 선행차 없음)",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-012"
+        }
+      ]
+    },
+    {
+      "note": "OFF 버튼과 하위 우선순위 조건(엔진 고장, 브레이크, CANCEL, 저속, SET, ON)이 모두 같은 주기에 성립",
+      "in": {
+        "driver_brake": true,
+        "engine_fault": true,
+        "v_ego": 3.0
+      },
+      "pulse": {
+        "btn_off": true,
+        "btn_cancel": true,
+        "btn_set": true,
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "OFF",
+          "req": "REQ-ACC-016"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T185837Z-6beb31",
+      "req_id": "REQ-ACC-016",
+      "index": 0,
+      "ai_id": "TBD"
+    }
+  }
+}

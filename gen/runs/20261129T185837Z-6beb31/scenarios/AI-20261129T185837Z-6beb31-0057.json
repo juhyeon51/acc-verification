@@ -1,0 +1,104 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T185837Z-6beb31-0057",
+  "title": "가속 중(a_prev>0) 충돌 임박이 되면 a_prev가 아니라 0을 기준으로 -da_max 출력",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-034"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 21.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 30.0,
+    "dv": -20.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "선행차 없이 SET. v_set이 v_ego보다 커서 양의 가속이 시작된다",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        }
+      ]
+    },
+    {
+      "note": "가속을 이어 가서 a_prev를 양수로 만든다",
+      "repeat": 4,
+      "expect_last": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        },
+        {
+          "out": "target_accel",
+          "gt": 0.0,
+          "note": "사전 조건 확인: a_prev > 0"
+        }
+      ]
+    },
+    {
+      "note": "선행차 검지, TTC=30/20=1.5 s로 임박. min(a_prev,0)=0 이므로 a_k = -0.125 (a_prev-da_max가 아님). v_ego=20: da_max=0.125",
+      "in": {
+        "lead_detected": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW",
+          "req": "REQ-ACC-012"
+        },
+        {
+          "out": "target_accel",
+          "eq": -0.125,
+          "req": "REQ-ACC-034"
+        }
+      ]
+    },
+    {
+      "note": "임박 지속: -0.25",
+      "expect": [
+        {
+          "out": "target_accel",
+          "eq": -0.25,
+          "req": "REQ-ACC-034"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T185837Z-6beb31",
+      "req_id": "REQ-ACC-034",
+      "index": 1,
+      "ai_id": "AI-ACC-034-02"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T185837Z-6beb31-0044",
+  "title": "가속도를 올린 뒤 v_ego가 높아져 A_max가 낮아지면 허용 구간이 비어도 상한 A_max를 넘지 않는다",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-025"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 10.0,
+    "v_set": 40.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 100.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "note": "v_ego=10, v_set=40(a_speed=12.0)에서 SET 펄스로 ACTIVE 진입. A_max=3.3333. 허용 구간 [-0.20833, 0.20833]",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-012"
+        },
+        {
+          "out": "target_accel",
+          "in": [
+            -0.2084,
+            0.2084
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    },
+    {
+      "note": "20주기 동안 가속도를 올린다. 매 주기 A_max=3.3333 이하이다",
+      "repeat": 19,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-012"
+        },
+        {
+          "out": "target_accel",
+          "le": 3.3334,
+          "req": "REQ-ACC-025"
+        }
+      ]
+    },
+    {
+      "note": "v_ego를 25로 높이면 A_max=2.0, D_max=3.5, da_max=0.125가 된다. 직전 가속도가 2.125를 넘으면 구간 I가 비고 target_accel=clamp(a_ref,-D_max,2.0)이다. 어느 경우든 target_accel은 A_max를 넘지 않고 -D_max보다 낮지 않다",
+      "in": {
+        "v_ego": 25.0
+      },
+      "repeat": 3,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-012"
+        },
+        {
+          "out": "target_accel",
+          "le": 2.0,
+          "req": "REQ-ACC-025"
+        },
+        {
+          "out": "target_accel",
+          "ge": -3.5,
+          "req": "REQ-ACC-025"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T185837Z-6beb31",
+      "req_id": "REQ-ACC-025",
+      "index": 3,
+      "ai_id": "ACC-025-AI-04"
+    }
+  }
+}

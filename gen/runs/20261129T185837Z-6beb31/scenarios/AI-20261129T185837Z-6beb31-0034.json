@@ -1,0 +1,121 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T185837Z-6beb31-0034",
+  "title": "STANDBY에서 SET은 브레이크·CANCEL·v_low 경계에서 무시되고 조건 충족 시에만 ACTIVE",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-016",
+    "REQ-ACC-005",
+    "REQ-ACC-006"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 100.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "note": "브레이크와 CANCEL이 있는 상태의 SET, ON은 STANDBY 유지 (STANDBY에서 브레이크·CANCEL은 전환 조건 아님)",
+      "in": {
+        "driver_brake": true
+      },
+      "pulse": {
+        "btn_set": true,
+        "btn_on": true,
+        "btn_cancel": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-016"
+        }
+      ]
+    },
+    {
+      "note": "브레이크는 해제, CANCEL만 SET과 동시에 눌림: STANDBY 유지",
+      "in": {
+        "driver_brake": false
+      },
+      "pulse": {
+        "btn_set": true,
+        "btn_cancel": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-006"
+        }
+      ]
+    },
+    {
+      "note": "v_ego = v_low(8.33)는 '이하'이므로 SET 무시",
+      "in": {
+        "v_ego": 8.33
+      },
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-006"
+        }
+      ]
+    },
+    {
+      "note": "v_ego가 v_low를 약간 넘으면 SET으로 ACTIVE 진입 (ON 동시 입력은 SET보다 낮은 우선순위)",
+      "in": {
+        "v_ego": 8.34
+      },
+      "pulse": {
+        "btn_set": true,
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-005"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T185837Z-6beb31",
+      "req_id": "REQ-ACC-016",
+      "index": 3,
+      "ai_id": "TBD"
+    }
+  }
+}

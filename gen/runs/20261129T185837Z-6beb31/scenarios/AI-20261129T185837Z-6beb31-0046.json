@@ -1,0 +1,155 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T185837Z-6beb31-0046",
+  "title": "ACTIVE에서 센서 고장으로 FAULT 진입 시 제동이 주기당 da_max씩 점진 해제되어 0.0에 도달",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-027"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 20.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 100.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.0
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스로 ACTIVE 진입 (v_set = v_ego 이므로 a_speed = 0)",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.0
+        }
+      ]
+    },
+    {
+      "note": "선행차 접근: d_des=30, c=20, dv=0 이므로 a_gap=-2.0. v_ego=20에서 da_max=0.125, 4주기 후 a_prev=-0.5",
+      "in": {
+        "lead_detected": true,
+        "range_valid": true,
+        "c": 20.0,
+        "dv": 0.0
+      },
+      "repeat": 4,
+      "expect_last": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW"
+        },
+        {
+          "out": "target_accel",
+          "eq": -0.5
+        }
+      ]
+    },
+    {
+      "note": "센서 고장: ACTIVE에서 FAULT로 전환(system_exit). r = min(0, -0.5+0.125) = -0.375",
+      "in": {
+        "sensor_valid": false
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "FAULT"
+        },
+        {
+          "out": "target_accel",
+          "eq": -0.375,
+          "req": "REQ-ACC-027"
+        }
+      ]
+    },
+    {
+      "note": "FAULT에서 a_prev<0 이므로 해제 계속: -0.25",
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "FAULT"
+        },
+        {
+          "out": "target_accel",
+          "eq": -0.25,
+          "req": "REQ-ACC-027"
+        }
+      ]
+    },
+    {
+      "note": "해제 계속: -0.125",
+      "expect": [
+        {
+          "out": "target_accel",
+          "eq": -0.125,
+          "req": "REQ-ACC-027"
+        }
+      ]
+    },
+    {
+      "note": "해제 완료: 0.0",
+      "expect": [
+        {
+          "out": "target_accel",
+          "eq": 0.0,
+          "req": "REQ-ACC-027"
+        }
+      ]
+    },
+    {
+      "note": "해제가 끝난 뒤에는 0.0 유지(REQ-ACC-026)",
+      "repeat": 3,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "FAULT"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.0
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T185837Z-6beb31",
+      "req_id": "REQ-ACC-027",
+      "index": 0,
+      "ai_id": "REQ-ACC-027-A"
+    }
+  }
+}

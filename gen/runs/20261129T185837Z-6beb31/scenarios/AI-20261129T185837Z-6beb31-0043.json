@@ -1,0 +1,116 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T185837Z-6beb31-0043",
+  "title": "v_ego가 v_low와 같으면 가속 금지 구간이 되어 허용 구간 상한이 0이다",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-025"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 10.0,
+    "v_set": 30.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 100.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "note": "v_ego=10(>v_low)에서 SET 펄스로 ACTIVE 진입. J_max=lin(10,5,2.5)=4.1667, da_max=0.20833. 허용 구간은 [-0.20833, 0.20833]이다",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "target_accel",
+          "in": [
+            -0.2084,
+            0.2084
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    },
+    {
+      "note": "v_ego를 v_low 경계값 8.33으로 낮춘다. v_off(5.56)보다 높아 ACTIVE는 유지되고 accel_inhibit이 성립한다. U=0, a_ref=min(a_prev,0)이다. da_max=0.22225, a_prev≥-0.20833이므로 a_ref≥-0.20833이다. 따라서 target_accel은 [-0.4306, 0] 안에 있어야 한다",
+      "in": {
+        "v_ego": 8.33
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "ne": "STANDBY",
+          "req": "REQ-ACC-016"
+        },
+        {
+          "out": "mode",
+          "ne": "FAULT",
+          "req": "REQ-ACC-016"
+        },
+        {
+          "out": "target_accel",
+          "le": 0.0,
+          "req": "REQ-ACC-025"
+        },
+        {
+          "out": "target_accel",
+          "ge": -0.4306,
+          "req": "REQ-ACC-025"
+        }
+      ]
+    },
+    {
+      "note": "경계 속도를 유지하는 동안 계속 0 이하이고 D_max=4.6667 이상이다",
+      "repeat": 5,
+      "expect": [
+        {
+          "out": "mode",
+          "ne": "STANDBY",
+          "req": "REQ-ACC-016"
+        },
+        {
+          "out": "target_accel",
+          "le": 0.0,
+          "req": "REQ-ACC-025"
+        },
+        {
+          "out": "target_accel",
+          "ge": -4.667,
+          "req": "REQ-ACC-025"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T185837Z-6beb31",
+      "req_id": "REQ-ACC-025",
+      "index": 2,
+      "ai_id": "ACC-025-AI-03"
+    }
+  }
+}

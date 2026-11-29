@@ -1,0 +1,92 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T185837Z-6beb31-0018",
+  "title": "저속 해제 조건과 OFF 버튼 동시 성립 시 OFF가 우선",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-010"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 15.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 100.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "활성화",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        }
+      ]
+    },
+    {
+      "note": "v_ego 4.0(v_off 미만)과 OFF 버튼이 같은 주기. 더 높은 우선순위인 OFF 버튼이 적용되어 STANDBY가 아니라 OFF",
+      "in": {
+        "v_ego": 4.0
+      },
+      "pulse": {
+        "btn_off": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "OFF",
+          "req": "REQ-ACC-016"
+        },
+        {
+          "out": "mode",
+          "ne": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "이후 OFF 유지",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "OFF"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T185837Z-6beb31",
+      "req_id": "REQ-ACC-010",
+      "index": 2,
+      "ai_id": "REQ-ACC-010-C"
+    }
+  }
+}

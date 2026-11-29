@@ -1,0 +1,142 @@
+{
+  "id": "AI-20261129T185837Z-6beb31-0008",
+  "format": "scenario/1",
+  "title": "v_set 허용 범위의 하한 8.33과 상한 41.67에서 활성화",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-005"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 8.33,
+    "lead_detected": false,
+    "range_valid": false,
+    "c": 0.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "대기 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "note": "v_set = 8.33 (하한, 범위 안)에서 SET. 활성화",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "ne": "STANDBY",
+          "req": "REQ-ACC-005"
+        },
+        {
+          "out": "mode",
+          "ne": "OFF"
+        },
+        {
+          "out": "mode",
+          "ne": "FAULT"
+        }
+      ]
+    },
+    {
+      "note": "v_set이 범위 안이므로 활성 유지",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "ne": "STANDBY"
+        },
+        {
+          "out": "mode",
+          "ne": "FAULT"
+        }
+      ]
+    },
+    {
+      "note": "CANCEL로 대기 복귀. 시스템 주도 종료가 아니므로 점진 해제 없이 가속도 0.0, 따라서 a_prev = 0",
+      "pulse": {
+        "btn_cancel": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-008"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.0,
+          "req": "REQ-ACC-026"
+        }
+      ]
+    },
+    {
+      "note": "v_set = 41.67 (상한, 범위 안)에서 SET. 활성화",
+      "in": {
+        "v_set": 41.67
+      },
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "ne": "STANDBY",
+          "req": "REQ-ACC-005"
+        },
+        {
+          "out": "mode",
+          "ne": "OFF"
+        },
+        {
+          "out": "mode",
+          "ne": "FAULT"
+        }
+      ]
+    },
+    {
+      "note": "활성 유지",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "ne": "STANDBY"
+        },
+        {
+          "out": "mode",
+          "ne": "FAULT"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T185837Z-6beb31",
+      "req_id": "REQ-ACC-005",
+      "index": 2,
+      "ai_id": "REQ-ACC-005-C"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T185837Z-6beb31-0056",
+  "title": "SET 활성화 주기부터 충돌 임박이면 a_prev=0 기준으로 주기당 da_max씩 감속 증가 (v_ego=12.5)",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-034"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 12.5,
+    "v_set": 15.0,
+    "lead_detected": true,
+    "range_valid": true,
+    "c": 20.0,
+    "dv": -10.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 대기 진입. 선행차는 이미 TTC 2.0 s(임박)이지만 ACTIVE가 아니므로 034는 적용되지 않는다",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스로 ACTIVE 진입. 이번 주기 mode가 ACTIVE이고 imminent이므로 a_prev=0 → a_k = -da_max. v_ego=12.5이면 J_max=3.75, da_max=0.1875, D_max=4.25",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW",
+          "req": "REQ-ACC-012"
+        },
+        {
+          "out": "target_accel",
+          "eq": -0.1875,
+          "req": "REQ-ACC-034"
+        }
+      ]
+    },
+    {
+      "note": "다음 주기: a_prev=-0.1875 → -0.375",
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW"
+        },
+        {
+          "out": "target_accel",
+          "eq": -0.375,
+          "req": "REQ-ACC-034"
+        }
+      ]
+    },
+    {
+      "note": "다음 주기: -0.5625",
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW"
+        },
+        {
+          "out": "target_accel",
+          "eq": -0.5625,
+          "req": "REQ-ACC-034"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T185837Z-6beb31",
+      "req_id": "REQ-ACC-034",
+      "index": 0,
+      "ai_id": "AI-ACC-034-01"
+    }
+  }
+}

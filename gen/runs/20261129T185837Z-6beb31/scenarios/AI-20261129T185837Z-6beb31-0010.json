@@ -1,0 +1,115 @@
+{
+  "id": "AI-20261129T185837Z-6beb31-0010",
+  "format": "scenario/1",
+  "title": "더 높은 우선순위(OFF 버튼, 고장 조건)가 있으면 SET 조건을 모두 만족해도 활성화되지 않음",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-005",
+    "REQ-ACC-016"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": false,
+    "c": 0.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "대기 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "note": "SET과 OFF를 동시에 누름. OFF 버튼이 우선이므로 OFF",
+      "pulse": {
+        "btn_set": true,
+        "btn_off": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "OFF",
+          "req": "REQ-ACC-004"
+        }
+      ]
+    },
+    {
+      "note": "다시 ON으로 대기 진입 (OFF 상태 확인 후)",
+      "repeat": 1,
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "note": "엔진 고장과 SET을 동시에 입력. 고장 조건이 SET보다 우선하므로 FAULT",
+      "in": {
+        "engine_fault": true
+      },
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "FAULT",
+          "req": "REQ-ACC-013"
+        },
+        {
+          "out": "mode",
+          "ne": "ACTIVE_SPEED"
+        },
+        {
+          "out": "mode",
+          "ne": "ACTIVE_FOLLOW"
+        }
+      ]
+    },
+    {
+      "note": "FAULT 유지",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "FAULT",
+          "req": "REQ-ACC-015"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T185837Z-6beb31",
+      "req_id": "REQ-ACC-005",
+      "index": 4,
+      "ai_id": "REQ-ACC-005-E"
+    }
+  }
+}

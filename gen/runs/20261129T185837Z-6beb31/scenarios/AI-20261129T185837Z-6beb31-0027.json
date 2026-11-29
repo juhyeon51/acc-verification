@@ -1,0 +1,87 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T185837Z-6beb31-0027",
+  "title": "ACTIVE에서 엔진 고장이 발생하면 같은 주기에 FAULT",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-013"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 50.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스로 ACTIVE 진입 (선행차 없음, 속도 제어)",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-012"
+        }
+      ]
+    },
+    {
+      "note": "정상 ACTIVE 유지",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        }
+      ]
+    },
+    {
+      "note": "엔진 고장 발생: 같은 주기에 FAULT",
+      "in": {
+        "engine_fault": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "FAULT",
+          "req": "REQ-ACC-013"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T185837Z-6beb31",
+      "req_id": "REQ-ACC-013",
+      "index": 1,
+      "ai_id": "REQ-ACC-013-S2"
+    }
+  }
+}

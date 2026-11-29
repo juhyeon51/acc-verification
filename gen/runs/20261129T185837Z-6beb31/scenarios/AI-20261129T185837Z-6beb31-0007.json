@@ -1,0 +1,107 @@
+{
+  "id": "AI-20261129T185837Z-6beb31-0007",
+  "format": "scenario/1",
+  "title": "v_low 경계: v_ego = 8.33이면 활성화되지 않고 8.34이면 활성화됨",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-005",
+    "REQ-ACC-006"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 8.33,
+    "v_set": 15.0,
+    "lead_detected": false,
+    "range_valid": false,
+    "c": 0.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "대기 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "note": "v_ego = 8.33 = v_low 이므로 v_ego > v_low 가 아님. SET은 무시되고 대기 유지",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-006"
+        }
+      ]
+    },
+    {
+      "note": "v_ego = 8.34 > v_low, 나머지 조건 충족. 활성화",
+      "in": {
+        "v_ego": 8.34
+      },
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "ne": "STANDBY",
+          "req": "REQ-ACC-005"
+        },
+        {
+          "out": "mode",
+          "ne": "OFF"
+        },
+        {
+          "out": "mode",
+          "ne": "FAULT"
+        }
+      ]
+    },
+    {
+      "note": "v_ego 8.34는 v_off(5.56)보다 크므로 활성 유지",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "ne": "STANDBY"
+        },
+        {
+          "out": "mode",
+          "ne": "OFF"
+        },
+        {
+          "out": "mode",
+          "ne": "FAULT"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T185837Z-6beb31",
+      "req_id": "REQ-ACC-005",
+      "index": 1,
+      "ai_id": "REQ-ACC-005-B"
+    }
+  }
+}

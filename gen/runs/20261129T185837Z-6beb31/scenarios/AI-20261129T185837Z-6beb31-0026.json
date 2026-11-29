@@ -1,0 +1,87 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T185837Z-6beb31-0026",
+  "title": "STANDBY에서 센서 이상과 OFF 버튼이 동시에 오면 FAULT가 아니라 OFF",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-013"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 50.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "note": "STANDBY 유지 확인 (고장 조건 없음)",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "센서 이상과 OFF 버튼이 같은 주기에 성립: OFF 버튼이 우선하므로 FAULT로 전환하지 않는다",
+      "in": {
+        "sensor_valid": false
+      },
+      "pulse": {
+        "btn_off": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "OFF",
+          "req": "REQ-ACC-013"
+        }
+      ]
+    },
+    {
+      "note": "OFF 이후 센서 이상이 계속돼도 OFF 유지",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "OFF"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T185837Z-6beb31",
+      "req_id": "REQ-ACC-013",
+      "index": 0,
+      "ai_id": "REQ-ACC-013-S1"
+    }
+  }
+}

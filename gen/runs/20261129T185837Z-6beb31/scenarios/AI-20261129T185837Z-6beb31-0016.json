@@ -1,0 +1,95 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T185837Z-6beb31-0016",
+  "title": "활성 중 정차 수준 속도(0.0)로 떨어지면 같은 주기에 STANDBY",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-010"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 15.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 100.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스로 활성화(v_ego 15 > v_low, v_set 범위 안)",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        }
+      ]
+    },
+    {
+      "note": "활성 유지 확인",
+      "repeat": 3,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        }
+      ]
+    },
+    {
+      "note": "v_ego가 0.0으로 떨어짐(v_off 미만). 같은 주기에 STANDBY",
+      "in": {
+        "v_ego": 0.0
+      },
+      "expect_last": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-010"
+        }
+      ]
+    },
+    {
+      "note": "SET 등 다른 입력이 없으면 STANDBY 유지",
+      "repeat": 3,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T185837Z-6beb31",
+      "req_id": "REQ-ACC-010",
+      "index": 0,
+      "ai_id": "REQ-ACC-010-A"
+    }
+  }
+}

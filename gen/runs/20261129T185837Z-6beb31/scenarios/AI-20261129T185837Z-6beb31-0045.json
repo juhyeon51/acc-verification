@@ -1,0 +1,98 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T185837Z-6beb31-0045",
+  "title": "충돌 임박(imminent)이면 가속 금지 구간이 되어 허용 구간이 [a_ref−da_max, 0] 범위가 된다",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-025"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 30.0,
+    "lead_detected": true,
+    "range_valid": true,
+    "c": 10.0,
+    "dv": -10.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스로 ACTIVE 진입. TTC=10/10=1.0 s < 2.5 s이므로 imminent이다. da_max=0.125, a_ref=min(0,0)=0, U=min(2.0,0)=0. 허용 구간은 [-0.125, 0]이다",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW",
+          "req": "REQ-ACC-012"
+        },
+        {
+          "out": "target_accel",
+          "in": [
+            -0.125,
+            0.0
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    },
+    {
+      "note": "두 번째 활성 주기. 직전 값이 [-0.125, 0] 안이므로 허용 구간은 [-0.25, 0] 안이다",
+      "expect": [
+        {
+          "out": "target_accel",
+          "in": [
+            -0.25,
+            0.0
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    },
+    {
+      "note": "세 번째 활성 주기",
+      "expect": [
+        {
+          "out": "target_accel",
+          "in": [
+            -0.375,
+            0.0
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T185837Z-6beb31",
+      "req_id": "REQ-ACC-025",
+      "index": 4,
+      "ai_id": "ACC-025-AI-05"
+    }
+  }
+}

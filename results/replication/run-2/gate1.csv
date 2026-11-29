@@ -1,0 +1,105 @@
+group,test_id,req_id,gate1,remaining_lines,tagged_functions,hit_functions,scenario_outcome
+base,BL-004-01,REQ-ACC-004,pass,1,rule_off_button,rule_off_button,pass
+base,BL-004-02,REQ-ACC-004,pass,1,rule_off_button,rule_off_button,pass
+base,BL-004-03,REQ-ACC-004,pass,1,rule_off_button,rule_off_button,pass
+base,BL-005-01,REQ-ACC-005,판정 불가(항상 실행),0,rule_set_activate,,pass
+base,BL-005-02,REQ-ACC-005,판정 불가(항상 실행),0,rule_set_activate,,pass
+base,BL-005-03,REQ-ACC-005,판정 불가(항상 실행),0,rule_set_activate,,pass
+base,BL-007-01,REQ-ACC-007,pass,1,rule_brake,rule_brake,pass
+base,BL-007-02,REQ-ACC-007,pass,1,rule_brake,rule_brake,pass
+base,BL-007-03,REQ-ACC-007,fail,1,rule_brake,,pass
+base,BL-010-01,REQ-ACC-010,pass,1,rule_low_speed,rule_low_speed,pass
+base,BL-010-02,REQ-ACC-010,fail,1,rule_low_speed,,pass
+base,BL-010-03,REQ-ACC-010,fail,1,rule_low_speed,,pass
+base,BL-011-01,REQ-ACC-011,판정 불가(항상 실행),0,inhibit_low_speed,,pass
+base,BL-011-02,REQ-ACC-011,판정 불가(항상 실행),0,inhibit_low_speed,,pass
+base,BL-011-03,REQ-ACC-011,판정 불가(항상 실행),0,inhibit_low_speed,,pass
+base,BL-013-01,REQ-ACC-013,pass,1,rule_fault,rule_fault,pass
+base,BL-013-02,REQ-ACC-013,pass,1,rule_fault,rule_fault,pass
+base,BL-013-03,REQ-ACC-013,pass,1,rule_fault,rule_fault,pass
+base,BL-016-01,REQ-ACC-016,판정 불가(항상 실행),0,resolve_transition,,pass
+base,BL-016-02,REQ-ACC-016,판정 불가(항상 실행),0,resolve_transition,,pass
+base,BL-016-03,REQ-ACC-016,판정 불가(항상 실행),0,resolve_transition,,pass
+base,BL-023-01,REQ-ACC-023,판정 불가(항상 실행),0,apply_absolute_limits,,pass
+base,BL-023-02,REQ-ACC-023,판정 불가(항상 실행),0,apply_absolute_limits,,pass
+base,BL-023-03,REQ-ACC-023,판정 불가(항상 실행),0,apply_absolute_limits,,pass
+base,BL-025-01,REQ-ACC-025,판정 불가(항상 실행),0,accel_step_limit apply_rate_limit,,pass
+base,BL-025-02,REQ-ACC-025,판정 불가(항상 실행),0,accel_step_limit apply_rate_limit,,pass
+base,BL-025-03,REQ-ACC-025,판정 불가(항상 실행),0,accel_step_limit apply_rate_limit,,pass
+base,BL-025-04,REQ-ACC-025,판정 불가(항상 실행),0,accel_step_limit apply_rate_limit,,pass
+base,BL-027-01,REQ-ACC-027,pass,5,accel_step_limit is_releasing release_ramp_rule inactive_accel,release_ramp_rule inactive_accel,pass
+base,BL-027-02,REQ-ACC-027,pass,5,accel_step_limit is_releasing release_ramp_rule inactive_accel,release_ramp_rule inactive_accel,pass
+base,BL-027-03,REQ-ACC-027,pass,5,accel_step_limit is_releasing release_ramp_rule inactive_accel,release_ramp_rule inactive_accel,pass
+base,BL-027-04,REQ-ACC-027,pass,5,accel_step_limit is_releasing release_ramp_rule inactive_accel,release_ramp_rule inactive_accel,pass
+base,BL-031-01,REQ-ACC-031,pass,2,update_notice,update_notice,pass
+base,BL-031-02,REQ-ACC-031,pass,2,update_notice,update_notice,pass
+base,BL-031-03,REQ-ACC-031,pass,2,update_notice,update_notice,pass
+base,BL-034-01,REQ-ACC-034,pass,3,is_imminent accel_step_limit imminent_decel_rule,is_imminent imminent_decel_rule,pass
+base,BL-034-02,REQ-ACC-034,pass,3,is_imminent accel_step_limit imminent_decel_rule,is_imminent,pass
+base,BL-034-03,REQ-ACC-034,pass,3,is_imminent accel_step_limit imminent_decel_rule,is_imminent,pass
+ai,AI-20261129T185837Z-6beb31-0001,REQ-ACC-004,pass,1,rule_off_button,rule_off_button,pass
+ai,AI-20261129T185837Z-6beb31-0002,REQ-ACC-004,pass,1,rule_off_button,rule_off_button,pass
+ai,AI-20261129T185837Z-6beb31-0003,REQ-ACC-004,pass,1,rule_off_button,rule_off_button,pass
+ai,AI-20261129T185837Z-6beb31-0004,REQ-ACC-004,pass,1,rule_off_button,rule_off_button,pass
+ai,AI-20261129T185837Z-6beb31-0005,REQ-ACC-004,pass,1,rule_off_button,rule_off_button,pass
+ai,AI-20261129T185837Z-6beb31-0006,REQ-ACC-005,판정 불가(항상 실행),0,rule_set_activate,,pass
+ai,AI-20261129T185837Z-6beb31-0007,REQ-ACC-005,판정 불가(항상 실행),0,rule_set_activate,,pass
+ai,AI-20261129T185837Z-6beb31-0008,REQ-ACC-005,판정 불가(항상 실행),0,rule_set_activate,,pass
+ai,AI-20261129T185837Z-6beb31-0009,REQ-ACC-005,판정 불가(항상 실행),0,rule_set_activate,,pass
+ai,AI-20261129T185837Z-6beb31-0010,REQ-ACC-005,판정 불가(항상 실행),0,rule_set_activate,,pass
+ai,AI-20261129T185837Z-6beb31-0010,REQ-ACC-016,판정 불가(항상 실행),0,resolve_transition,,pass
+ai,AI-20261129T185837Z-6beb31-0011,REQ-ACC-007,pass,1,rule_brake,rule_brake,pass
+ai,AI-20261129T185837Z-6beb31-0012,REQ-ACC-007,pass,1,rule_brake,rule_brake,pass
+ai,AI-20261129T185837Z-6beb31-0013,REQ-ACC-007,pass,1,rule_brake,rule_brake,pass
+ai,AI-20261129T185837Z-6beb31-0014,REQ-ACC-007,pass,1,rule_brake,rule_brake,pass
+ai,AI-20261129T185837Z-6beb31-0015,REQ-ACC-007,fail,1,rule_brake,,pass
+ai,AI-20261129T185837Z-6beb31-0015,REQ-ACC-016,판정 불가(항상 실행),0,resolve_transition,,pass
+ai,AI-20261129T185837Z-6beb31-0016,REQ-ACC-010,pass,1,rule_low_speed,rule_low_speed,pass
+ai,AI-20261129T185837Z-6beb31-0017,REQ-ACC-010,pass,1,rule_low_speed,rule_low_speed,pass
+ai,AI-20261129T185837Z-6beb31-0018,REQ-ACC-010,fail,1,rule_low_speed,,pass
+ai,AI-20261129T185837Z-6beb31-0019,REQ-ACC-010,fail,1,rule_low_speed,,pass
+ai,AI-20261129T185837Z-6beb31-0020,REQ-ACC-010,pass,1,rule_low_speed,rule_low_speed,pass
+ai,AI-20261129T185837Z-6beb31-0021,REQ-ACC-011,판정 불가(항상 실행),0,inhibit_low_speed,,pass
+ai,AI-20261129T185837Z-6beb31-0022,REQ-ACC-011,판정 불가(항상 실행),0,inhibit_low_speed,,pass
+ai,AI-20261129T185837Z-6beb31-0023,REQ-ACC-011,판정 불가(항상 실행),0,inhibit_low_speed,,pass
+ai,AI-20261129T185837Z-6beb31-0024,REQ-ACC-011,판정 불가(항상 실행),0,inhibit_low_speed,,pass
+ai,AI-20261129T185837Z-6beb31-0025,REQ-ACC-011,판정 불가(항상 실행),0,inhibit_low_speed,,pass
+ai,AI-20261129T185837Z-6beb31-0026,REQ-ACC-013,fail,1,rule_fault,,pass
+ai,AI-20261129T185837Z-6beb31-0027,REQ-ACC-013,pass,1,rule_fault,rule_fault,pass
+ai,AI-20261129T185837Z-6beb31-0028,REQ-ACC-013,pass,1,rule_fault,rule_fault,pass
+ai,AI-20261129T185837Z-6beb31-0029,REQ-ACC-013,pass,1,rule_fault,rule_fault,pass
+ai,AI-20261129T185837Z-6beb31-0030,REQ-ACC-013,pass,1,rule_fault,rule_fault,pass
+ai,AI-20261129T185837Z-6beb31-0031,REQ-ACC-016,판정 불가(항상 실행),0,resolve_transition,,pass
+ai,AI-20261129T185837Z-6beb31-0031,REQ-ACC-004,pass,1,rule_off_button,rule_off_button,pass
+ai,AI-20261129T185837Z-6beb31-0032,REQ-ACC-016,판정 불가(항상 실행),0,resolve_transition,,pass
+ai,AI-20261129T185837Z-6beb31-0032,REQ-ACC-013,pass,1,rule_fault,rule_fault,pass
+ai,AI-20261129T185837Z-6beb31-0033,REQ-ACC-016,판정 불가(항상 실행),0,resolve_transition,,pass
+ai,AI-20261129T185837Z-6beb31-0033,REQ-ACC-010,pass,1,rule_low_speed,rule_low_speed,pass
+ai,AI-20261129T185837Z-6beb31-0034,REQ-ACC-016,판정 불가(항상 실행),0,resolve_transition,,pass
+ai,AI-20261129T185837Z-6beb31-0034,REQ-ACC-005,판정 불가(항상 실행),0,rule_set_activate,,pass
+ai,AI-20261129T185837Z-6beb31-0035,REQ-ACC-016,판정 불가(항상 실행),0,resolve_transition,,pass
+ai,AI-20261129T185837Z-6beb31-0036,REQ-ACC-023,판정 불가(항상 실행),0,apply_absolute_limits,,pass
+ai,AI-20261129T185837Z-6beb31-0037,REQ-ACC-023,판정 불가(항상 실행),0,apply_absolute_limits,,pass
+ai,AI-20261129T185837Z-6beb31-0038,REQ-ACC-023,판정 불가(항상 실행),0,apply_absolute_limits,,pass
+ai,AI-20261129T185837Z-6beb31-0039,REQ-ACC-023,판정 불가(항상 실행),0,apply_absolute_limits,,pass
+ai,AI-20261129T185837Z-6beb31-0040,REQ-ACC-023,판정 불가(항상 실행),0,apply_absolute_limits,,pass
+ai,AI-20261129T185837Z-6beb31-0041,REQ-ACC-025,판정 불가(항상 실행),0,accel_step_limit apply_rate_limit,,pass
+ai,AI-20261129T185837Z-6beb31-0042,REQ-ACC-025,판정 불가(항상 실행),0,accel_step_limit apply_rate_limit,,pass
+ai,AI-20261129T185837Z-6beb31-0043,REQ-ACC-025,판정 불가(항상 실행),0,accel_step_limit apply_rate_limit,,pass
+ai,AI-20261129T185837Z-6beb31-0044,REQ-ACC-025,판정 불가(항상 실행),0,accel_step_limit apply_rate_limit,,pass
+ai,AI-20261129T185837Z-6beb31-0045,REQ-ACC-025,판정 불가(항상 실행),0,accel_step_limit apply_rate_limit,,pass
+ai,AI-20261129T185837Z-6beb31-0046,REQ-ACC-027,pass,5,accel_step_limit is_releasing release_ramp_rule inactive_accel,release_ramp_rule inactive_accel,pass
+ai,AI-20261129T185837Z-6beb31-0047,REQ-ACC-027,pass,5,accel_step_limit is_releasing release_ramp_rule inactive_accel,release_ramp_rule inactive_accel,pass
+ai,AI-20261129T185837Z-6beb31-0048,REQ-ACC-027,pass,5,accel_step_limit is_releasing release_ramp_rule inactive_accel,release_ramp_rule inactive_accel,pass
+ai,AI-20261129T185837Z-6beb31-0049,REQ-ACC-027,pass,5,accel_step_limit is_releasing release_ramp_rule inactive_accel,release_ramp_rule inactive_accel,pass
+ai,AI-20261129T185837Z-6beb31-0050,REQ-ACC-027,pass,5,accel_step_limit is_releasing release_ramp_rule inactive_accel,release_ramp_rule inactive_accel,pass
+ai,AI-20261129T185837Z-6beb31-0051,REQ-ACC-031,pass,2,update_notice,update_notice,pass
+ai,AI-20261129T185837Z-6beb31-0052,REQ-ACC-031,pass,2,update_notice,update_notice,pass
+ai,AI-20261129T185837Z-6beb31-0053,REQ-ACC-031,pass,2,update_notice,update_notice,pass
+ai,AI-20261129T185837Z-6beb31-0054,REQ-ACC-031,pass,2,update_notice,update_notice,pass
+ai,AI-20261129T185837Z-6beb31-0055,REQ-ACC-031,fail,2,update_notice,,pass
+ai,AI-20261129T185837Z-6beb31-0056,REQ-ACC-034,pass,3,is_imminent accel_step_limit imminent_decel_rule,is_imminent imminent_decel_rule,pass
+ai,AI-20261129T185837Z-6beb31-0057,REQ-ACC-034,pass,3,is_imminent accel_step_limit imminent_decel_rule,is_imminent imminent_decel_rule,pass
+ai,AI-20261129T185837Z-6beb31-0058,REQ-ACC-034,pass,3,is_imminent accel_step_limit imminent_decel_rule,is_imminent imminent_decel_rule,pass
+ai,AI-20261129T185837Z-6beb31-0059,REQ-ACC-034,pass,3,is_imminent accel_step_limit imminent_decel_rule,is_imminent imminent_decel_rule,pass
+ai,AI-20261129T185837Z-6beb31-0060,REQ-ACC-034,pass,3,is_imminent accel_step_limit imminent_decel_rule,is_imminent imminent_decel_rule,pass

@@ -1,0 +1,131 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T185837Z-6beb31-0033",
+  "title": "ACTIVE에서 전환 조건이 없으면 유지, v_off 경계(5.56)는 해제 아님, 그 미만이면 STANDBY",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-016",
+    "REQ-ACC-010"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 100.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "note": "ACTIVE 진입",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-012"
+        }
+      ]
+    },
+    {
+      "note": "SET, ON, GAP 펄스와 가속 오버라이드는 ACTIVE의 전환 조건이 아니므로 ACTIVE 유지",
+      "in": {
+        "accel_override": true
+      },
+      "pulse": {
+        "btn_set": true,
+        "btn_on": true,
+        "btn_gap": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "ne": "OFF",
+          "req": "REQ-ACC-016"
+        },
+        {
+          "out": "mode",
+          "ne": "STANDBY",
+          "req": "REQ-ACC-016"
+        },
+        {
+          "out": "mode",
+          "ne": "FAULT",
+          "req": "REQ-ACC-016"
+        }
+      ]
+    },
+    {
+      "note": "v_ego = v_off(5.56)는 v_ego < v_off가 아니므로 ACTIVE 유지",
+      "in": {
+        "accel_override": false,
+        "v_ego": 5.56
+      },
+      "repeat": 3,
+      "expect": [
+        {
+          "out": "mode",
+          "ne": "OFF",
+          "req": "REQ-ACC-016"
+        },
+        {
+          "out": "mode",
+          "ne": "STANDBY",
+          "req": "REQ-ACC-016"
+        },
+        {
+          "out": "mode",
+          "ne": "FAULT",
+          "req": "REQ-ACC-016"
+        }
+      ]
+    },
+    {
+      "note": "v_ego가 v_off 미만이면 저속 해제로 STANDBY",
+      "in": {
+        "v_ego": 5.55
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-010"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T185837Z-6beb31",
+      "req_id": "REQ-ACC-016",
+      "index": 2,
+      "ai_id": "TBD"
+    }
+  }
+}

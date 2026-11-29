@@ -94,3 +94,13 @@
 ## 8. 봉인 후 기록
 
 (봉인 후에 생긴 일은 고치지 않고 여기에 기록한다.)
+
+- 2026-11-30 (KST): R1~R3 생성과 관문은 학생 지시에 따라 Claude Code가 실행했다(파일럿 4절은 학생이 생성을 실행했다. 생성 입력은 같다). 명령은 3절 그대로다. 생성은 `.venv/bin/python gen/generate_tests.py --csv results/replication/run-K/generation.csv`, 관문은 `--reqs`(대상 12개, 파일럿 gates_run.json의 reqs와 같음), `--out results/replication/run-K/`, `--work build-replication/run-K/`, `--jobs 16`이다. 회차마다 `results/replication/run-K/round.json`에 기록했다. 실행 환경: gcc 13.3.0, Python 3.12.3, anthropic 2.13.0.
+- 실행 ID의 시각은 UTC(2026-11-29 18:47~19:19)이고 커밋 시각은 KST(2026-11-30 03:58~04:20)다. 봉인 커밋 55bf0aa는 2026-11-30 03:44 KST다. 회차 커밋: R1 2554e08(run 20261129T184701Z-92bbf3), R2 40ddc04(run 20261129T185837Z-6beb31), R3 da047b5(run 20261129T190930Z-92cdab).
+- 세 회차 모두 api_error가 없어 재시도는 0회다. 응답 12개의 model은 세 회차 모두 claude-sonnet-5-5이고, run.json의 dirty는 모두 false다.
+- R1의 REQ-ACC-027 응답에서 시나리오 5개가 모두 `format` 필드 누락으로 E3가 되었다(응답은 JSON으로 해석되었으므로 "응답 단위 실패"는 아니다). 3절에 따라 다시 생성하지 않았다. R1에는 027의 AI 테스트가 0개이고, run-1/summary.csv의 027 ai_mutation_score는 n/a다.
+- 판정 해석(R1 결과를 본 뒤 정함): 6절은 점수가 n/a인 회차의 처리를 정하지 않았다. 보수적으로 "그 회차에서는 성립하지 않음"으로 세고, n/a 회차를 빼고 남은 회차로 판정한 결과도 함께 보고한다.
+- 회차 확인: 세 회차 모두 결함 주입 목록 98행(id·함수·줄·열·원본·치환·status)이 results/mutants.csv와 같고(빌드 실패 M0037 1개도 같음), summary.csv의 기준 테스트 열 5개(base_tests, base_tests_passing_original, base_gate1_pass_rate, base_killed, base_mutation_score)가 12행 모두 results/summary.csv와 같다. 실행 지시에는 이 열이 "6개"로 적혀 있었으나 잘못 센 것이고, 실제 열 5개를 모두 비교했다. 관문 실행 뒤 results/ 바로 아래 파일과 그 밖의 추적 파일은 변경되지 않았다.
+- 세 회차 모두 원본 구현에서 실패한 AI 테스트는 0개다(파일럿 R0는 1개).
+- 확인에 쓴 스크립트(생성 확인, 관문 비교, round.json 작성, 보고)는 Claude Code 임시 폴더에서 만들었고, `tools/replication/checks/`로 옮겨 보존했다.
+- push는 SSH 키 인증 문제(비대화형 셸)로 Claude Code가 하지 못해 학생이 했다.

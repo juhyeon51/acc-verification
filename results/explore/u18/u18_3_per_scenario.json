@@ -1,0 +1,6326 @@
+{
+ "orig": {
+  "BL-004-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-004-02": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-004-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-005-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-005-02": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-005-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-007-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-007-02": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-007-03": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-010-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-010-02": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-010-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-011-01": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-011-02": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 3,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-011-03": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-013-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-013-02": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-013-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-016-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-016-02": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-016-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-023-01": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-023-02": {
+   "applicable_cycles": 32,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-023-03": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-025-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-025-02": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-025-03": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-025-04": {
+   "applicable_cycles": 32,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-027-01": {
+   "applicable_cycles": 11,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-027-02": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-027-03": {
+   "applicable_cycles": 11,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-027-04": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 30,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-031-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-031-02": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-031-03": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-034-01": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-034-02": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-034-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0001": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0002": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0003": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0004": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0005": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0006": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0007": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0008": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0009": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0010": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0011": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0012": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0013": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0014": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0015": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 3,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0016": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0017": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 3,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0018": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0019": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0020": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0021": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0022": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0023": {
+   "applicable_cycles": 11,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 10,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0024": {
+   "applicable_cycles": 11,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0025": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0026": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0027": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0028": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0029": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0030": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0031": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0032": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0033": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0034": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0035": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0036": {
+   "applicable_cycles": 41,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0037": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0038": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0039": {
+   "applicable_cycles": 36,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0040": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0041": {
+   "applicable_cycles": 20,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0042": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0043": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0044": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0045": {
+   "applicable_cycles": 17,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 17,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0046": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0047": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0048": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0049": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0050": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0051": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0052": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0053": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0054": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0055": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0056": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0057": {
+   "applicable_cycles": 33,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 33,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0058": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0059": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 4,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0060": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 3,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "U1-M0144-01": {
+   "applicable_cycles": 9,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 0,
+   "violation_cycles": []
+  }
+ },
+ "M0135": {
+  "BL-004-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-004-02": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-004-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-005-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-005-02": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-005-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 3.554666666666667,
+     "d_max": 4.666,
+     "da_max": 0.22216666666666668,
+     "U": 3.554666666666667,
+     "lo": -0.22216666666666668,
+     "hi": 0.22216666666666668,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 3.554666666666667,
+     "ok": false
+    }
+   ]
+  },
+  "BL-007-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-007-02": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-007-03": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-010-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-010-02": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-010-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-011-01": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-011-02": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 3,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-011-03": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-013-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-013-02": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-013-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-016-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-016-02": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-016-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-023-01": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 3.3333333333333335,
+     "d_max": 4.5,
+     "da_max": 0.20833333333333337,
+     "U": 3.3333333333333335,
+     "lo": -0.20833333333333337,
+     "hi": 0.20833333333333337,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 3.3333333333333335,
+     "ok": false
+    }
+   ]
+  },
+  "BL-023-02": {
+   "applicable_cycles": 32,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 3.3333333333333335,
+     "d_max": 4.5,
+     "da_max": 0.20833333333333337,
+     "U": 3.3333333333333335,
+     "lo": -0.20833333333333337,
+     "hi": 0.20833333333333337,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 3.3333333333333335,
+     "ok": false
+    }
+   ]
+  },
+  "BL-023-03": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-025-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-025-02": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 2,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    },
+    {
+     "cycle": 7,
+     "step": 4,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-025-03": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 2,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    },
+    {
+     "cycle": 7,
+     "step": 4,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 0.0,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.6,
+     "d_max": 4.7,
+     "da_max": 0.225,
+     "U": 0.0,
+     "lo": -0.225,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-025-04": {
+   "applicable_cycles": 32,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 3.3333333333333335,
+     "d_max": 4.5,
+     "da_max": 0.20833333333333337,
+     "U": 3.3333333333333335,
+     "lo": -0.20833333333333337,
+     "hi": 0.20833333333333337,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 3.3333333333333335,
+     "ok": false
+    }
+   ]
+  },
+  "BL-027-01": {
+   "applicable_cycles": 11,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 2,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    },
+    {
+     "cycle": 2,
+     "step": 2,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 2.0,
+     "inhibit": false,
+     "a_ref": 2.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": 1.875,
+     "hi": 2.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -3.5,
+     "ok": false
+    }
+   ]
+  },
+  "BL-027-02": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-027-03": {
+   "applicable_cycles": 11,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 2,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    },
+    {
+     "cycle": 2,
+     "step": 2,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 2.0,
+     "inhibit": false,
+     "a_ref": 2.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": 1.875,
+     "hi": 2.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -3.5,
+     "ok": false
+    }
+   ]
+  },
+  "BL-027-04": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 30,
+   "violations": 2,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 3.3333333333333335,
+     "d_max": 4.5,
+     "da_max": 0.20833333333333337,
+     "U": 3.3333333333333335,
+     "lo": -0.20833333333333337,
+     "hi": 0.20833333333333337,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 3.3333333333333335,
+     "ok": false
+    },
+    {
+     "cycle": 2,
+     "step": 2,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 3.3333333333333335,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.3333333333333335,
+     "d_max": 4.5,
+     "da_max": 0.20833333333333337,
+     "U": 0.0,
+     "lo": -0.20833333333333337,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -4.5,
+     "ok": false
+    }
+   ]
+  },
+  "BL-031-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-031-02": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-031-03": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 2,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    },
+    {
+     "cycle": 7,
+     "step": 3,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "BL-034-01": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 2,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    },
+    {
+     "cycle": 2,
+     "step": 2,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 2.0,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 0.0,
+     "lo": -0.125,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -3.5,
+     "ok": false
+    }
+   ]
+  },
+  "BL-034-02": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 2,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    },
+    {
+     "cycle": 2,
+     "step": 2,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 2.0,
+     "inhibit": false,
+     "a_ref": 2.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": 1.875,
+     "hi": 2.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -3.5,
+     "ok": false
+    }
+   ]
+  },
+  "BL-034-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0001": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0002": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0003": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0004": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0005": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -1.2,
+     "ok": false
+    }
+   ]
+  },
+  "0006": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 3,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0007": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 3,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 3.554666666666667,
+     "d_max": 4.666,
+     "da_max": 0.22216666666666668,
+     "U": 3.554666666666667,
+     "lo": -0.22216666666666668,
+     "hi": 0.22216666666666668,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 3.554666666666667,
+     "ok": false
+    }
+   ]
+  },
+  "0008": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 3,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0009": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 3,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.666666666666667,
+     "d_max": 4.0,
+     "da_max": 0.16666666666666666,
+     "U": 2.666666666666667,
+     "lo": -0.16666666666666666,
+     "hi": 0.16666666666666666,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -2.668,
+     "ok": false
+    }
+   ]
+  },
+  "0010": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 3,
+     "step": 2,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -3.2,
+     "ok": false
+    }
+   ]
+  },
+  "0011": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0012": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0013": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0014": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 2,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    },
+    {
+     "cycle": 6,
+     "step": 5,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0015": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 3,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0016": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0017": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 3,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0018": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0019": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0020": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0021": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.666666666666667,
+     "d_max": 4.0,
+     "da_max": 0.16666666666666666,
+     "U": 2.666666666666667,
+     "lo": -0.16666666666666666,
+     "hi": 0.16666666666666666,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.666666666666667,
+     "ok": false
+    }
+   ]
+  },
+  "0022": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 2,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.666666666666667,
+     "d_max": 4.0,
+     "da_max": 0.16666666666666666,
+     "U": 2.666666666666667,
+     "lo": -0.16666666666666666,
+     "hi": 0.16666666666666666,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.666666666666667,
+     "ok": false
+    },
+    {
+     "cycle": 2,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 2.666666666666667,
+     "inhibit": false,
+     "a_ref": 2.666666666666667,
+     "a_max": 3.554666666666667,
+     "d_max": 4.666,
+     "da_max": 0.22216666666666668,
+     "U": 3.554666666666667,
+     "lo": 2.4445,
+     "hi": 2.888833333333334,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 3.554666666666667,
+     "ok": false
+    }
+   ]
+  },
+  "0023": {
+   "applicable_cycles": 11,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 10,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.666666666666667,
+     "d_max": 4.0,
+     "da_max": 0.16666666666666666,
+     "U": 2.666666666666667,
+     "lo": -0.16666666666666666,
+     "hi": 0.16666666666666666,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.666666666666667,
+     "ok": false
+    }
+   ]
+  },
+  "0024": {
+   "applicable_cycles": 11,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.666666666666667,
+     "d_max": 4.0,
+     "da_max": 0.16666666666666666,
+     "U": 2.666666666666667,
+     "lo": -0.16666666666666666,
+     "hi": 0.16666666666666666,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.666666666666667,
+     "ok": false
+    }
+   ]
+  },
+  "0025": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 2,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.666666666666667,
+     "d_max": 4.0,
+     "da_max": 0.16666666666666666,
+     "U": 2.666666666666667,
+     "lo": -0.16666666666666666,
+     "hi": 0.16666666666666666,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -0.5,
+     "ok": false
+    },
+    {
+     "cycle": 2,
+     "step": 2,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": -0.5,
+     "inhibit": true,
+     "a_ref": -0.5,
+     "a_max": 3.6,
+     "d_max": 4.7,
+     "da_max": 0.225,
+     "U": 0.0,
+     "lo": -0.725,
+     "hi": -0.275,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -1.0,
+     "ok": false
+    }
+   ]
+  },
+  "0026": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0027": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0028": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0029": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 2,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    },
+    {
+     "cycle": 2,
+     "step": 2,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 2.0,
+     "inhibit": false,
+     "a_ref": 2.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": 1.875,
+     "hi": 2.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -3.5,
+     "ok": false
+    }
+   ]
+  },
+  "0030": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0031": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0032": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0033": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0034": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 3,
+     "step": 3,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0035": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0036": {
+   "applicable_cycles": 41,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0037": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 3.3333333333333335,
+     "d_max": 4.5,
+     "da_max": 0.20833333333333337,
+     "U": 3.3333333333333335,
+     "lo": -0.20833333333333337,
+     "hi": 0.20833333333333337,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 3.3333333333333335,
+     "ok": false
+    }
+   ]
+  },
+  "0038": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0039": {
+   "applicable_cycles": 36,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 3.0,
+     "d_max": 4.25,
+     "da_max": 0.1875,
+     "U": 3.0,
+     "lo": -0.1875,
+     "hi": 0.1875,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 3.0,
+     "ok": false
+    }
+   ]
+  },
+  "0040": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0041": {
+   "applicable_cycles": 20,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0042": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -3.2,
+     "ok": false
+    }
+   ]
+  },
+  "0043": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 3.0,
+     "d_max": 4.25,
+     "da_max": 0.1875,
+     "U": 3.0,
+     "lo": -0.1875,
+     "hi": 0.1875,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 3.0,
+     "ok": false
+    }
+   ]
+  },
+  "0044": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 3.3333333333333335,
+     "d_max": 4.5,
+     "da_max": 0.20833333333333337,
+     "U": 3.3333333333333335,
+     "lo": -0.20833333333333337,
+     "hi": 0.20833333333333337,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 3.3333333333333335,
+     "ok": false
+    }
+   ]
+  },
+  "0045": {
+   "applicable_cycles": 17,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 17,
+   "violations": 2,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 0.0,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.3333333333333335,
+     "d_max": 4.5,
+     "da_max": 0.20833333333333337,
+     "U": 0.0,
+     "lo": -0.20833333333333337,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -4.5,
+     "ok": false
+    },
+    {
+     "cycle": 2,
+     "step": 2,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": -4.5,
+     "inhibit": true,
+     "a_ref": -4.5,
+     "a_max": 3.8666666666666667,
+     "d_max": 4.9,
+     "da_max": 0.24166666666666667,
+     "U": 0.0,
+     "lo": -4.741666666666666,
+     "hi": -4.258333333333334,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -4.9,
+     "ok": false
+    }
+   ]
+  },
+  "0046": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0047": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0048": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  },
+  "0049": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 3.3333333333333335,
+     "d_max": 4.5,
+     "da_max": 0.20833333333333337,
+     "U": 3.3333333333333335,
+     "lo": -0.20833333333333337,
+     "hi": 0.20833333333333337,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -0.6000000000000001,
+     "ok": false
+    }
+   ]
+  },
+  "0050": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 3.3333333333333335,
+     "d_max": 4.5,
+     "da_max": 0.20833333333333337,
+     "U": 3.3333333333333335,
+     "lo": -0.20833333333333337,
+     "hi": 0.20833333333333337,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -0.6000000000000001,
+     "ok": false
+    }
+   ]
+  },
+  "0051": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0052": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0053": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0054": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0055": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0056": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 0.0,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 0.0,
+     "lo": -0.125,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -3.5,
+     "ok": false
+    }
+   ]
+  },
+  "0057": {
+   "applicable_cycles": 33,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 33,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 0.0,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 0.0,
+     "lo": -0.125,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -3.5,
+     "ok": false
+    }
+   ]
+  },
+  "0058": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 2,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.4,
+     "ok": false
+    },
+    {
+     "cycle": 5,
+     "step": 3,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 0.4,
+     "inhibit": false,
+     "a_ref": 0.4,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": 0.275,
+     "hi": 0.525,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -3.5,
+     "ok": false
+    }
+   ]
+  },
+  "0059": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 4,
+   "violations": 2,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 0.0,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 0.0,
+     "lo": -0.125,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -3.5,
+     "ok": false
+    },
+    {
+     "cycle": 5,
+     "step": 4,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 0.0,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 0.0,
+     "lo": -0.125,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -3.5,
+     "ok": false
+    }
+   ]
+  },
+  "0060": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 3,
+   "violations": 2,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 0.0,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 2.8,
+     "d_max": 4.1,
+     "da_max": 0.17500000000000002,
+     "U": 0.0,
+     "lo": -0.17500000000000002,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -4.1,
+     "ok": false
+    },
+    {
+     "cycle": 3,
+     "step": 3,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": -3.5,
+     "inhibit": true,
+     "a_ref": -3.5,
+     "a_max": 2.8,
+     "d_max": 4.1,
+     "da_max": 0.17500000000000002,
+     "U": 0.0,
+     "lo": -3.675,
+     "hi": -3.325,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": -4.1,
+     "ok": false
+    }
+   ]
+  },
+  "U1-M0144-01": {
+   "applicable_cycles": 9,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ]
+  }
+ },
+ "M0144": {
+  "BL-004-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-004-02": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-004-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-005-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-005-02": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-005-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-007-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-007-02": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-007-03": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-010-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-010-02": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-010-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-011-01": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-011-02": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 3,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-011-03": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 6,
+     "step": 3,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.625,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.6,
+     "d_max": 4.7,
+     "da_max": 0.225,
+     "U": 0.0,
+     "lo": -0.225,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.4,
+     "ok": false
+    }
+   ]
+  },
+  "BL-013-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-013-02": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-013-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-016-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-016-02": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-016-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-023-01": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-023-02": {
+   "applicable_cycles": 32,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-023-03": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-025-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-025-02": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-025-03": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-025-04": {
+   "applicable_cycles": 32,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-027-01": {
+   "applicable_cycles": 11,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-027-02": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-027-03": {
+   "applicable_cycles": 11,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-027-04": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 30,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-031-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-031-02": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-031-03": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-034-01": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-034-02": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-034-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0001": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0002": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0003": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0004": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0005": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0006": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0007": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0008": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0009": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0010": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0011": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0012": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0013": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0014": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0015": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 3,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0016": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0017": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 3,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0018": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0019": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0020": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0021": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0022": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0023": {
+   "applicable_cycles": 11,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 10,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0024": {
+   "applicable_cycles": 11,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 4,
+   "violation_cycles": [
+    {
+     "cycle": 7,
+     "step": 3,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.9999999999999999,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.7333333333333334,
+     "d_max": 4.8,
+     "da_max": 0.23333333333333336,
+     "U": 0.0,
+     "lo": -0.23333333333333336,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.7666666666666665,
+     "ok": false
+    },
+    {
+     "cycle": 8,
+     "step": 3,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.7666666666666665,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.7333333333333334,
+     "d_max": 4.8,
+     "da_max": 0.23333333333333336,
+     "U": 0.0,
+     "lo": -0.23333333333333336,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.5333333333333331,
+     "ok": false
+    },
+    {
+     "cycle": 9,
+     "step": 3,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.5333333333333331,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.7333333333333334,
+     "d_max": 4.8,
+     "da_max": 0.23333333333333336,
+     "U": 0.0,
+     "lo": -0.23333333333333336,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.2999999999999997,
+     "ok": false
+    },
+    {
+     "cycle": 10,
+     "step": 3,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.2999999999999997,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.7333333333333334,
+     "d_max": 4.8,
+     "da_max": 0.23333333333333336,
+     "U": 0.0,
+     "lo": -0.23333333333333336,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.06666666666666635,
+     "ok": false
+    }
+   ]
+  },
+  "0025": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0026": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0027": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0028": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0029": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0030": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0031": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0032": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0033": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0034": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0035": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0036": {
+   "applicable_cycles": 41,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0037": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0038": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0039": {
+   "applicable_cycles": 36,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0040": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0041": {
+   "applicable_cycles": 20,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0042": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0043": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0044": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0045": {
+   "applicable_cycles": 17,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 17,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0046": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0047": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0048": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0049": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0050": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0051": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0052": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0053": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0054": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0055": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0056": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0057": {
+   "applicable_cycles": 33,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 33,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0058": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0059": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 4,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0060": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 3,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "U1-M0144-01": {
+   "applicable_cycles": 9,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 9,
+     "step": 3,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 1.0,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 0.0,
+     "lo": -0.125,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.875,
+     "ok": false
+    }
+   ]
+  }
+ },
+ "M0145": {
+  "BL-004-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-004-02": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-004-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-005-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-005-02": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-005-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-007-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-007-02": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-007-03": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-010-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-010-02": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 2,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.125,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.9253333333333336,
+     "d_max": 4.944,
+     "da_max": 0.24533333333333332,
+     "U": 0.0,
+     "lo": -0.24533333333333332,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24533333333333332,
+     "ok": false
+    }
+   ]
+  },
+  "BL-010-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-011-01": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 5,
+   "violation_cycles": [
+    {
+     "cycle": 2,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.125,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.6,
+     "d_max": 4.7,
+     "da_max": 0.225,
+     "U": 0.0,
+     "lo": -0.225,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.225,
+     "ok": false
+    },
+    {
+     "cycle": 3,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.225,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.6,
+     "d_max": 4.7,
+     "da_max": 0.225,
+     "U": 0.0,
+     "lo": -0.225,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.225,
+     "ok": false
+    },
+    {
+     "cycle": 4,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.225,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.6,
+     "d_max": 4.7,
+     "da_max": 0.225,
+     "U": 0.0,
+     "lo": -0.225,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.225,
+     "ok": false
+    },
+    {
+     "cycle": 5,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.225,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.6,
+     "d_max": 4.7,
+     "da_max": 0.225,
+     "U": 0.0,
+     "lo": -0.225,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.225,
+     "ok": false
+    },
+    {
+     "cycle": 6,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.225,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.6,
+     "d_max": 4.7,
+     "da_max": 0.225,
+     "U": 0.0,
+     "lo": -0.225,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.225,
+     "ok": false
+    }
+   ]
+  },
+  "BL-011-02": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 3,
+   "violations": 3,
+   "violation_cycles": [
+    {
+     "cycle": 2,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.125,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.556,
+     "d_max": 4.667,
+     "da_max": 0.22225000000000003,
+     "U": 0.0,
+     "lo": -0.22225000000000003,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.22225000000000003,
+     "ok": false
+    },
+    {
+     "cycle": 3,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.22225000000000003,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.556,
+     "d_max": 4.667,
+     "da_max": 0.22225000000000003,
+     "U": 0.0,
+     "lo": -0.22225000000000003,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.22225000000000003,
+     "ok": false
+    },
+    {
+     "cycle": 4,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.22225000000000003,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.556,
+     "d_max": 4.667,
+     "da_max": 0.22225000000000003,
+     "U": 0.0,
+     "lo": -0.22225000000000003,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.22225000000000003,
+     "ok": false
+    }
+   ]
+  },
+  "BL-011-03": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 6,
+     "step": 3,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.625,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.6,
+     "d_max": 4.7,
+     "da_max": 0.225,
+     "U": 0.0,
+     "lo": -0.225,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.225,
+     "ok": false
+    }
+   ]
+  },
+  "BL-013-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-013-02": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-013-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-016-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-016-02": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-016-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-023-01": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-023-02": {
+   "applicable_cycles": 32,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-023-03": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-025-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-025-02": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-025-03": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 7,
+     "step": 4,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 0.0,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.6,
+     "d_max": 4.7,
+     "da_max": 0.225,
+     "U": 0.0,
+     "lo": -0.225,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.225,
+     "ok": false
+    }
+   ]
+  },
+  "BL-025-04": {
+   "applicable_cycles": 32,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-027-01": {
+   "applicable_cycles": 11,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-027-02": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-027-03": {
+   "applicable_cycles": 11,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-027-04": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 30,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-031-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-031-02": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-031-03": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-034-01": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-034-02": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-034-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0001": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0002": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0003": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0004": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0005": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0006": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0007": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0008": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0009": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0010": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0011": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0012": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0013": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0014": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0015": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 3,
+   "violations": 3,
+   "violation_cycles": [
+    {
+     "cycle": 2,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.125,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.92,
+     "d_max": 4.94,
+     "da_max": 0.24500000000000002,
+     "U": 0.0,
+     "lo": -0.24500000000000002,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24500000000000002,
+     "ok": false
+    },
+    {
+     "cycle": 3,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.24500000000000002,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.92,
+     "d_max": 4.94,
+     "da_max": 0.24500000000000002,
+     "U": 0.0,
+     "lo": -0.24500000000000002,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24500000000000002,
+     "ok": false
+    },
+    {
+     "cycle": 4,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.24500000000000002,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.92,
+     "d_max": 4.94,
+     "da_max": 0.24500000000000002,
+     "U": 0.0,
+     "lo": -0.24500000000000002,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24500000000000002,
+     "ok": false
+    }
+   ]
+  },
+  "0016": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0017": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 3,
+   "violations": 3,
+   "violation_cycles": [
+    {
+     "cycle": 2,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.125,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.9253333333333336,
+     "d_max": 4.944,
+     "da_max": 0.24533333333333332,
+     "U": 0.0,
+     "lo": -0.24533333333333332,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24533333333333332,
+     "ok": false
+    },
+    {
+     "cycle": 3,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.24533333333333332,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.9253333333333336,
+     "d_max": 4.944,
+     "da_max": 0.24533333333333332,
+     "U": 0.0,
+     "lo": -0.24533333333333332,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24533333333333332,
+     "ok": false
+    },
+    {
+     "cycle": 4,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.24533333333333332,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.9253333333333336,
+     "d_max": 4.944,
+     "da_max": 0.24533333333333332,
+     "U": 0.0,
+     "lo": -0.24533333333333332,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24533333333333332,
+     "ok": false
+    }
+   ]
+  },
+  "0018": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0019": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0020": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0021": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 5,
+   "violation_cycles": [
+    {
+     "cycle": 2,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.16666666666666666,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.556,
+     "d_max": 4.667,
+     "da_max": 0.22225000000000003,
+     "U": 0.0,
+     "lo": -0.22225000000000003,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.22225000000000003,
+     "ok": false
+    },
+    {
+     "cycle": 3,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.22225000000000003,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.556,
+     "d_max": 4.667,
+     "da_max": 0.22225000000000003,
+     "U": 0.0,
+     "lo": -0.22225000000000003,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.22225000000000003,
+     "ok": false
+    },
+    {
+     "cycle": 4,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.22225000000000003,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.556,
+     "d_max": 4.667,
+     "da_max": 0.22225000000000003,
+     "U": 0.0,
+     "lo": -0.22225000000000003,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.22225000000000003,
+     "ok": false
+    },
+    {
+     "cycle": 5,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.22225000000000003,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.556,
+     "d_max": 4.667,
+     "da_max": 0.22225000000000003,
+     "U": 0.0,
+     "lo": -0.22225000000000003,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.22225000000000003,
+     "ok": false
+    },
+    {
+     "cycle": 6,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.22225000000000003,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.556,
+     "d_max": 4.667,
+     "da_max": 0.22225000000000003,
+     "U": 0.0,
+     "lo": -0.22225000000000003,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.22225000000000003,
+     "ok": false
+    }
+   ]
+  },
+  "0022": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0023": {
+   "applicable_cycles": 11,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 10,
+   "violations": 10,
+   "violation_cycles": [
+    {
+     "cycle": 2,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.16666666666666666,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.92,
+     "d_max": 4.94,
+     "da_max": 0.24500000000000002,
+     "U": 0.0,
+     "lo": -0.24500000000000002,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24500000000000002,
+     "ok": false
+    },
+    {
+     "cycle": 3,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.24500000000000002,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.92,
+     "d_max": 4.94,
+     "da_max": 0.24500000000000002,
+     "U": 0.0,
+     "lo": -0.24500000000000002,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24500000000000002,
+     "ok": false
+    },
+    {
+     "cycle": 4,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.24500000000000002,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.92,
+     "d_max": 4.94,
+     "da_max": 0.24500000000000002,
+     "U": 0.0,
+     "lo": -0.24500000000000002,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24500000000000002,
+     "ok": false
+    },
+    {
+     "cycle": 5,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.24500000000000002,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.92,
+     "d_max": 4.94,
+     "da_max": 0.24500000000000002,
+     "U": 0.0,
+     "lo": -0.24500000000000002,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24500000000000002,
+     "ok": false
+    },
+    {
+     "cycle": 6,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.24500000000000002,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.92,
+     "d_max": 4.94,
+     "da_max": 0.24500000000000002,
+     "U": 0.0,
+     "lo": -0.24500000000000002,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24500000000000002,
+     "ok": false
+    },
+    {
+     "cycle": 7,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.24500000000000002,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.92,
+     "d_max": 4.94,
+     "da_max": 0.24500000000000002,
+     "U": 0.0,
+     "lo": -0.24500000000000002,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24500000000000002,
+     "ok": false
+    },
+    {
+     "cycle": 8,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.24500000000000002,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.92,
+     "d_max": 4.94,
+     "da_max": 0.24500000000000002,
+     "U": 0.0,
+     "lo": -0.24500000000000002,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24500000000000002,
+     "ok": false
+    },
+    {
+     "cycle": 9,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.24500000000000002,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.92,
+     "d_max": 4.94,
+     "da_max": 0.24500000000000002,
+     "U": 0.0,
+     "lo": -0.24500000000000002,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24500000000000002,
+     "ok": false
+    },
+    {
+     "cycle": 10,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.24500000000000002,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.92,
+     "d_max": 4.94,
+     "da_max": 0.24500000000000002,
+     "U": 0.0,
+     "lo": -0.24500000000000002,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24500000000000002,
+     "ok": false
+    },
+    {
+     "cycle": 11,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.24500000000000002,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.92,
+     "d_max": 4.94,
+     "da_max": 0.24500000000000002,
+     "U": 0.0,
+     "lo": -0.24500000000000002,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24500000000000002,
+     "ok": false
+    }
+   ]
+  },
+  "0024": {
+   "applicable_cycles": 11,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 5,
+   "violation_cycles": [
+    {
+     "cycle": 7,
+     "step": 3,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.9999999999999999,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.7333333333333334,
+     "d_max": 4.8,
+     "da_max": 0.23333333333333336,
+     "U": 0.0,
+     "lo": -0.23333333333333336,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.23333333333333336,
+     "ok": false
+    },
+    {
+     "cycle": 8,
+     "step": 3,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.23333333333333336,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.7333333333333334,
+     "d_max": 4.8,
+     "da_max": 0.23333333333333336,
+     "U": 0.0,
+     "lo": -0.23333333333333336,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.23333333333333336,
+     "ok": false
+    },
+    {
+     "cycle": 9,
+     "step": 3,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.23333333333333336,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.7333333333333334,
+     "d_max": 4.8,
+     "da_max": 0.23333333333333336,
+     "U": 0.0,
+     "lo": -0.23333333333333336,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.23333333333333336,
+     "ok": false
+    },
+    {
+     "cycle": 10,
+     "step": 3,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.23333333333333336,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.7333333333333334,
+     "d_max": 4.8,
+     "da_max": 0.23333333333333336,
+     "U": 0.0,
+     "lo": -0.23333333333333336,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.23333333333333336,
+     "ok": false
+    },
+    {
+     "cycle": 11,
+     "step": 3,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.23333333333333336,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.7333333333333334,
+     "d_max": 4.8,
+     "da_max": 0.23333333333333336,
+     "U": 0.0,
+     "lo": -0.23333333333333336,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.23333333333333336,
+     "ok": false
+    }
+   ]
+  },
+  "0025": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 5,
+   "violation_cycles": [
+    {
+     "cycle": 2,
+     "step": 2,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 0.16666666666666666,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.6,
+     "d_max": 4.7,
+     "da_max": 0.225,
+     "U": 0.0,
+     "lo": -0.225,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.225,
+     "ok": false
+    },
+    {
+     "cycle": 3,
+     "step": 2,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 0.225,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.6,
+     "d_max": 4.7,
+     "da_max": 0.225,
+     "U": 0.0,
+     "lo": -0.225,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.225,
+     "ok": false
+    },
+    {
+     "cycle": 4,
+     "step": 2,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 0.225,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.6,
+     "d_max": 4.7,
+     "da_max": 0.225,
+     "U": 0.0,
+     "lo": -0.225,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.225,
+     "ok": false
+    },
+    {
+     "cycle": 5,
+     "step": 2,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 0.225,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.6,
+     "d_max": 4.7,
+     "da_max": 0.225,
+     "U": 0.0,
+     "lo": -0.225,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.225,
+     "ok": false
+    },
+    {
+     "cycle": 6,
+     "step": 2,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 0.225,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.6,
+     "d_max": 4.7,
+     "da_max": 0.225,
+     "U": 0.0,
+     "lo": -0.225,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.225,
+     "ok": false
+    }
+   ]
+  },
+  "0026": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0027": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0028": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0029": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0030": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0031": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0032": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0033": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0034": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0035": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0036": {
+   "applicable_cycles": 41,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0037": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0038": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0039": {
+   "applicable_cycles": 36,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0040": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0041": {
+   "applicable_cycles": 20,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0042": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0043": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0044": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 5,
+   "violation_cycles": [
+    {
+     "cycle": 2,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.20833333333333337,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.6,
+     "d_max": 4.7,
+     "da_max": 0.225,
+     "U": 0.0,
+     "lo": -0.225,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.225,
+     "ok": false
+    },
+    {
+     "cycle": 3,
+     "step": 3,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.225,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.6,
+     "d_max": 4.7,
+     "da_max": 0.225,
+     "U": 0.0,
+     "lo": -0.225,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.225,
+     "ok": false
+    },
+    {
+     "cycle": 4,
+     "step": 3,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.225,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.6,
+     "d_max": 4.7,
+     "da_max": 0.225,
+     "U": 0.0,
+     "lo": -0.225,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.225,
+     "ok": false
+    },
+    {
+     "cycle": 5,
+     "step": 3,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.225,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.6,
+     "d_max": 4.7,
+     "da_max": 0.225,
+     "U": 0.0,
+     "lo": -0.225,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.225,
+     "ok": false
+    },
+    {
+     "cycle": 6,
+     "step": 3,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.225,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.6,
+     "d_max": 4.7,
+     "da_max": 0.225,
+     "U": 0.0,
+     "lo": -0.225,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.225,
+     "ok": false
+    }
+   ]
+  },
+  "0045": {
+   "applicable_cycles": 17,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 17,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0046": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0047": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0048": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0049": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0050": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0051": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0052": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 5,
+   "violation_cycles": [
+    {
+     "cycle": 2,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.125,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.9253333333333336,
+     "d_max": 4.944,
+     "da_max": 0.24533333333333332,
+     "U": 0.0,
+     "lo": -0.24533333333333332,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24533333333333332,
+     "ok": false
+    },
+    {
+     "cycle": 3,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.24533333333333332,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.9253333333333336,
+     "d_max": 4.944,
+     "da_max": 0.24533333333333332,
+     "U": 0.0,
+     "lo": -0.24533333333333332,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24533333333333332,
+     "ok": false
+    },
+    {
+     "cycle": 4,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.24533333333333332,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.9253333333333336,
+     "d_max": 4.944,
+     "da_max": 0.24533333333333332,
+     "U": 0.0,
+     "lo": -0.24533333333333332,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24533333333333332,
+     "ok": false
+    },
+    {
+     "cycle": 5,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.24533333333333332,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.9253333333333336,
+     "d_max": 4.944,
+     "da_max": 0.24533333333333332,
+     "U": 0.0,
+     "lo": -0.24533333333333332,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24533333333333332,
+     "ok": false
+    },
+    {
+     "cycle": 6,
+     "step": 2,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.24533333333333332,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 3.9253333333333336,
+     "d_max": 4.944,
+     "da_max": 0.24533333333333332,
+     "U": 0.0,
+     "lo": -0.24533333333333332,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.24533333333333332,
+     "ok": false
+    }
+   ]
+  },
+  "0053": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0054": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0055": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0056": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0057": {
+   "applicable_cycles": 33,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 33,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0058": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0059": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 4,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0060": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 3,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "U1-M0144-01": {
+   "applicable_cycles": 9,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 1,
+   "violation_cycles": [
+    {
+     "cycle": 9,
+     "step": 3,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 1.0,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 0.0,
+     "lo": -0.125,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.125,
+     "ok": false
+    }
+   ]
+  }
+ },
+ "M0146": {
+  "BL-004-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-004-02": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-004-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-005-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-005-02": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-005-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-007-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-007-02": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-007-03": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-010-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-010-02": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-010-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-011-01": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-011-02": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 3,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-011-03": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-013-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-013-02": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-013-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-016-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-016-02": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-016-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-023-01": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-023-02": {
+   "applicable_cycles": 32,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-023-03": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-025-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-025-02": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-025-03": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-025-04": {
+   "applicable_cycles": 32,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-027-01": {
+   "applicable_cycles": 11,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-027-02": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-027-03": {
+   "applicable_cycles": 11,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-027-04": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 30,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-031-01": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-031-02": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-031-03": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-034-01": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-034-02": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "BL-034-03": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0001": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0002": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0003": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0004": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0005": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0006": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0007": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0008": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0009": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0010": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0011": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0012": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0013": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0014": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0015": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 3,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0016": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0017": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 3,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0018": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0019": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0020": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0021": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0022": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0023": {
+   "applicable_cycles": 11,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 10,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0024": {
+   "applicable_cycles": 11,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0025": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0026": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0027": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0028": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0029": {
+   "applicable_cycles": 2,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0030": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0031": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0032": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0033": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0034": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0035": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0036": {
+   "applicable_cycles": 41,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0037": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0038": {
+   "applicable_cycles": 0,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0039": {
+   "applicable_cycles": 36,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0040": {
+   "applicable_cycles": 31,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0041": {
+   "applicable_cycles": 20,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0042": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0043": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0044": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0045": {
+   "applicable_cycles": 17,
+   "empty_interval_cycles": 1,
+   "inhibit_cycles": 17,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0046": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0047": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0048": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0049": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0050": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0051": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0052": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0053": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0054": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0055": {
+   "applicable_cycles": 1,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 0,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0056": {
+   "applicable_cycles": 5,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 5,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0057": {
+   "applicable_cycles": 33,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 33,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0058": {
+   "applicable_cycles": 6,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0059": {
+   "applicable_cycles": 4,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 4,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "0060": {
+   "applicable_cycles": 3,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 3,
+   "violations": 0,
+   "violation_cycles": []
+  },
+  "U1-M0144-01": {
+   "applicable_cycles": 9,
+   "empty_interval_cycles": 0,
+   "inhibit_cycles": 1,
+   "violations": 0,
+   "violation_cycles": []
+  }
+ }
+}

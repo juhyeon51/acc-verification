@@ -1,0 +1,38 @@
+{
+ "started": "2026-11-29T18:28:37+00:00",
+ "finished": "2026-11-29T18:28:38+00:00",
+ "git": {
+  "head": "b32e04d5fe839284983ffb9a946790466c3d62f7",
+  "dirty_paths": [
+   "docs/poster/figures/.drawio-tmp/",
+   "docs/poster/figures/f1_state_machine.pdf",
+   "docs/poster/figures/f1_state_machine.svg",
+   "docs/poster/figures/f2_pipeline.pdf",
+   "docs/poster/figures/f2_pipeline.svg",
+   "results/explore/u18/",
+   "tools/explore/u18/"
+  ]
+ },
+ "libs": {
+  "orig": "build-explore/u18/orig/libacc.so",
+  "M0135": "build-explore/u18/M0135/libacc.so",
+  "M0144": "build-explore/u18/M0144/libacc.so",
+  "M0145": "build-explore/u18/M0145/libacc.so",
+  "M0146": "build-explore/u18/M0146/libacc.so"
+ },
+ "tests_025": [
+  "BL-025-01",
+  "BL-025-02",
+  "BL-025-03",
+  "BL-025-04",
+  "0041",
+  "0042",
+  "0043",
+  "0044",
+  "0045"
+ ],
+ "orig_trace_equals_u8": true,
+ "orig_trace_equals_u8_count": "98/98",
+ "orig_u1_m0144_01": 0,
+ "orig_98_violations_this_build": 0
+}

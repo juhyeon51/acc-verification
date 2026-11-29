@@ -1,0 +1,1713 @@
+[
+ {
+  "mutant": "M0135",
+  "function": "src/acc.c::accel_step_limit",
+  "targets": "REQ-ACC-022 REQ-ACC-025 REQ-ACC-027 REQ-ACC-034",
+  "operator": "AOR",
+  "original": "*",
+  "replacement": "/",
+  "main_base_run": 11,
+  "main_base_killers": [
+   "BL-025-01",
+   "BL-025-02",
+   "BL-025-03",
+   "BL-027-01",
+   "BL-027-03",
+   "BL-027-04",
+   "BL-034-01",
+   "BL-034-02"
+  ],
+  "main_ai_run": 15,
+  "main_ai_killers": [
+   "0041",
+   "0042",
+   "0043",
+   "0044",
+   "0045",
+   "0046",
+   "0047",
+   "0048",
+   "0049",
+   "0050",
+   "0056",
+   "0057",
+   "0058",
+   "0059",
+   "0060"
+  ],
+  "a_violating_tests": [
+   "BL-025-01",
+   "BL-025-02",
+   "BL-025-03",
+   "BL-025-04",
+   "0041",
+   "0042",
+   "0043",
+   "0044",
+   "0045"
+  ],
+  "a_violation_cycles": {
+   "BL-025-01": 1,
+   "BL-025-02": 2,
+   "BL-025-03": 2,
+   "BL-025-04": 1,
+   "0041": 1,
+   "0042": 1,
+   "0043": 1,
+   "0044": 1,
+   "0045": 2
+  },
+  "a_first": {
+   "test": "BL-025-01",
+   "cycle": 1,
+   "step": 1,
+   "mode": "ACTIVE_SPEED",
+   "a_prev": 0.0,
+   "inhibit": false,
+   "a_ref": 0.0,
+   "a_max": 2.0,
+   "d_max": 3.5,
+   "da_max": 0.125,
+   "U": 2.0,
+   "lo": -0.125,
+   "hi": 0.125,
+   "empty": false,
+   "expected": "in [lo, hi]",
+   "target_accel": 2.0,
+   "ok": false
+  },
+  "b_violating_scenarios": [
+   "BL-004-01",
+   "BL-004-03",
+   "BL-005-01",
+   "BL-005-03",
+   "BL-007-01",
+   "BL-007-02",
+   "BL-010-01",
+   "BL-010-02",
+   "BL-010-03",
+   "BL-011-01",
+   "BL-011-02",
+   "BL-011-03",
+   "BL-013-01",
+   "BL-013-03",
+   "BL-016-01",
+   "BL-016-02",
+   "BL-016-03",
+   "BL-023-01",
+   "BL-023-02",
+   "BL-023-03",
+   "BL-025-01",
+   "BL-025-02",
+   "BL-025-03",
+   "BL-025-04",
+   "BL-027-01",
+   "BL-027-02",
+   "BL-027-03",
+   "BL-027-04",
+   "BL-031-01",
+   "BL-031-02",
+   "BL-031-03",
+   "BL-034-01",
+   "BL-034-02",
+   "BL-034-03",
+   "0002",
+   "0004",
+   "0005",
+   "0006",
+   "0007",
+   "0008",
+   "0009",
+   "0010",
+   "0011",
+   "0012",
+   "0014",
+   "0015",
+   "0020",
+   "0021",
+   "0022",
+   "0023",
+   "0024",
+   "0025",
+   "0027",
+   "0028",
+   "0029",
+   "0031",
+   "0032",
+   "0034",
+   "0036",
+   "0037",
+   "0039",
+   "0040",
+   "0041",
+   "0042",
+   "0043",
+   "0044",
+   "0045",
+   "0046",
+   "0047",
+   "0048",
+   "0049",
+   "0050",
+   "0056",
+   "0057",
+   "0058",
+   "0059",
+   "0060"
+  ],
+  "b_violating_count": 77,
+  "b_violating_base": 34,
+  "b_violating_ai": 43,
+  "b_violation_cycles_total": 93,
+  "b_first": {
+   "test": "BL-004-01",
+   "cycle": 1,
+   "step": 1,
+   "mode": "ACTIVE_SPEED",
+   "a_prev": 0.0,
+   "inhibit": false,
+   "a_ref": 0.0,
+   "a_max": 2.0,
+   "d_max": 3.5,
+   "da_max": 0.125,
+   "U": 2.0,
+   "lo": -0.125,
+   "hi": 0.125,
+   "empty": false,
+   "expected": "in [lo, hi]",
+   "target_accel": 2.0,
+   "ok": false
+  },
+  "u1_m0144_01": {
+   "violations": 1,
+   "applicable_cycles": 9,
+   "violation_cycles": [
+    {
+     "cycle": 1,
+     "step": 1,
+     "mode": "ACTIVE_SPEED",
+     "a_prev": 0.0,
+     "inhibit": false,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 2.0,
+     "lo": -0.125,
+     "hi": 0.125,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 2.0,
+     "ok": false
+    }
+   ],
+   "out_diff_cycles": 8,
+   "first_out_diff_cycle": 1,
+   "target_accel_diff_cycles": 8
+  },
+  "a_out_diff_tests": [
+   "BL-025-01",
+   "BL-025-02",
+   "BL-025-03",
+   "BL-025-04",
+   "0041",
+   "0042",
+   "0043",
+   "0044",
+   "0045"
+  ],
+  "b_out_diff_count": 77,
+  "b_out_diff_scenarios": [
+   "BL-004-01",
+   "BL-004-03",
+   "BL-005-01",
+   "BL-005-03",
+   "BL-007-01",
+   "BL-007-02",
+   "BL-010-01",
+   "BL-010-02",
+   "BL-010-03",
+   "BL-011-01",
+   "BL-011-02",
+   "BL-011-03",
+   "BL-013-01",
+   "BL-013-03",
+   "BL-016-01",
+   "BL-016-02",
+   "BL-016-03",
+   "BL-023-01",
+   "BL-023-02",
+   "BL-023-03",
+   "BL-025-01",
+   "BL-025-02",
+   "BL-025-03",
+   "BL-025-04",
+   "BL-027-01",
+   "BL-027-02",
+   "BL-027-03",
+   "BL-027-04",
+   "BL-031-01",
+   "BL-031-02",
+   "BL-031-03",
+   "BL-034-01",
+   "BL-034-02",
+   "BL-034-03",
+   "0002",
+   "0004",
+   "0005",
+   "0006",
+   "0007",
+   "0008",
+   "0009",
+   "0010",
+   "0011",
+   "0012",
+   "0014",
+   "0015",
+   "0020",
+   "0021",
+   "0022",
+   "0023",
+   "0024",
+   "0025",
+   "0027",
+   "0028",
+   "0029",
+   "0031",
+   "0032",
+   "0034",
+   "0036",
+   "0037",
+   "0039",
+   "0040",
+   "0041",
+   "0042",
+   "0043",
+   "0044",
+   "0045",
+   "0046",
+   "0047",
+   "0048",
+   "0049",
+   "0050",
+   "0056",
+   "0057",
+   "0058",
+   "0059",
+   "0060"
+  ],
+  "b_out_diff_but_no_violation": [],
+  "out_diff": {
+   "BL-004-01": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-004-03": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-005-01": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-005-03": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-007-01": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-007-02": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-010-01": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-010-02": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-010-03": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-011-01": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-011-02": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-011-03": {
+    "out_diff_cycles": 5,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 5
+   },
+   "BL-013-01": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-013-03": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-016-01": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-016-02": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-016-03": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-023-01": {
+    "out_diff_cycles": 15,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 15
+   },
+   "BL-023-02": {
+    "out_diff_cycles": 15,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 15
+   },
+   "BL-023-03": {
+    "out_diff_cycles": 15,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 15
+   },
+   "BL-025-01": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-025-02": {
+    "out_diff_cycles": 6,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 6
+   },
+   "BL-025-03": {
+    "out_diff_cycles": 6,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 6
+   },
+   "BL-025-04": {
+    "out_diff_cycles": 15,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 15
+   },
+   "BL-027-01": {
+    "out_diff_cycles": 14,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 14
+   },
+   "BL-027-02": {
+    "out_diff_cycles": 5,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 5
+   },
+   "BL-027-03": {
+    "out_diff_cycles": 13,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 13
+   },
+   "BL-027-04": {
+    "out_diff_cycles": 23,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 23
+   },
+   "BL-031-01": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-031-02": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-031-03": {
+    "out_diff_cycles": 2,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 2
+   },
+   "BL-034-01": {
+    "out_diff_cycles": 2,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 2
+   },
+   "BL-034-02": {
+    "out_diff_cycles": 2,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 2
+   },
+   "BL-034-03": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0002": {
+    "out_diff_cycles": 4,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 4
+   },
+   "0004": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0005": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0006": {
+    "out_diff_cycles": 4,
+    "first_out_diff_cycle": 3,
+    "target_accel_diff_cycles": 4
+   },
+   "0007": {
+    "out_diff_cycles": 3,
+    "first_out_diff_cycle": 3,
+    "target_accel_diff_cycles": 3
+   },
+   "0008": {
+    "out_diff_cycles": 3,
+    "first_out_diff_cycle": 3,
+    "target_accel_diff_cycles": 3
+   },
+   "0009": {
+    "out_diff_cycles": 3,
+    "first_out_diff_cycle": 3,
+    "target_accel_diff_cycles": 3
+   },
+   "0010": {
+    "out_diff_cycles": 3,
+    "first_out_diff_cycle": 3,
+    "target_accel_diff_cycles": 3
+   },
+   "0011": {
+    "out_diff_cycles": 4,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 4
+   },
+   "0012": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0014": {
+    "out_diff_cycles": 2,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 2
+   },
+   "0015": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0020": {
+    "out_diff_cycles": 3,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 3
+   },
+   "0021": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0022": {
+    "out_diff_cycles": 2,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 2
+   },
+   "0023": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0024": {
+    "out_diff_cycles": 6,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 6
+   },
+   "0025": {
+    "out_diff_cycles": 4,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 4
+   },
+   "0027": {
+    "out_diff_cycles": 3,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 3
+   },
+   "0028": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0029": {
+    "out_diff_cycles": 2,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 2
+   },
+   "0031": {
+    "out_diff_cycles": 3,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 3
+   },
+   "0032": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0034": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 3,
+    "target_accel_diff_cycles": 1
+   },
+   "0036": {
+    "out_diff_cycles": 15,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 15
+   },
+   "0037": {
+    "out_diff_cycles": 15,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 15
+   },
+   "0039": {
+    "out_diff_cycles": 15,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 15
+   },
+   "0040": {
+    "out_diff_cycles": 15,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 15
+   },
+   "0041": {
+    "out_diff_cycles": 15,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 15
+   },
+   "0042": {
+    "out_diff_cycles": 5,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 5
+   },
+   "0043": {
+    "out_diff_cycles": 4,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 4
+   },
+   "0044": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0045": {
+    "out_diff_cycles": 16,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 16
+   },
+   "0046": {
+    "out_diff_cycles": 7,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 7
+   },
+   "0047": {
+    "out_diff_cycles": 9,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 9
+   },
+   "0048": {
+    "out_diff_cycles": 5,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 5
+   },
+   "0049": {
+    "out_diff_cycles": 6,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 6
+   },
+   "0050": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0056": {
+    "out_diff_cycles": 5,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 5
+   },
+   "0057": {
+    "out_diff_cycles": 27,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 27
+   },
+   "0058": {
+    "out_diff_cycles": 5,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 5
+   },
+   "0059": {
+    "out_diff_cycles": 4,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 4
+   },
+   "0060": {
+    "out_diff_cycles": 3,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 3
+   },
+   "U1-M0144-01": {
+    "out_diff_cycles": 8,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 8
+   }
+  }
+ },
+ {
+  "mutant": "M0144",
+  "function": "src/acc.c::apply_rate_limit",
+  "targets": "REQ-ACC-025",
+  "operator": "CRP",
+  "original": "0.0",
+  "replacement": "1.0",
+  "main_base_run": 4,
+  "main_base_killers": [],
+  "main_ai_run": 5,
+  "main_ai_killers": [],
+  "a_violating_tests": [],
+  "a_violation_cycles": {},
+  "a_first": null,
+  "b_violating_scenarios": [
+   "BL-011-03",
+   "0024"
+  ],
+  "b_violating_count": 2,
+  "b_violating_base": 1,
+  "b_violating_ai": 1,
+  "b_violation_cycles_total": 5,
+  "b_first": {
+   "test": "BL-011-03",
+   "cycle": 6,
+   "step": 3,
+   "mode": "ACTIVE_SPEED",
+   "a_prev": 0.625,
+   "inhibit": true,
+   "a_ref": 0.0,
+   "a_max": 3.6,
+   "d_max": 4.7,
+   "da_max": 0.225,
+   "U": 0.0,
+   "lo": -0.225,
+   "hi": 0.0,
+   "empty": false,
+   "expected": "in [lo, hi]",
+   "target_accel": 0.4,
+   "ok": false
+  },
+  "u1_m0144_01": {
+   "violations": 1,
+   "applicable_cycles": 9,
+   "violation_cycles": [
+    {
+     "cycle": 9,
+     "step": 3,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 1.0,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 0.0,
+     "lo": -0.125,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.875,
+     "ok": false
+    }
+   ],
+   "out_diff_cycles": 1,
+   "first_out_diff_cycle": 9,
+   "target_accel_diff_cycles": 1
+  },
+  "a_out_diff_tests": [],
+  "b_out_diff_count": 2,
+  "b_out_diff_scenarios": [
+   "BL-011-03",
+   "0024"
+  ],
+  "b_out_diff_but_no_violation": [],
+  "out_diff": {
+   "BL-011-03": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 6,
+    "target_accel_diff_cycles": 1
+   },
+   "0024": {
+    "out_diff_cycles": 4,
+    "first_out_diff_cycle": 7,
+    "target_accel_diff_cycles": 4
+   },
+   "U1-M0144-01": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 9,
+    "target_accel_diff_cycles": 1
+   }
+  }
+ },
+ {
+  "mutant": "M0145",
+  "function": "src/acc.c::apply_rate_limit",
+  "targets": "REQ-ACC-025",
+  "operator": "AOR",
+  "original": "-",
+  "replacement": "+",
+  "main_base_run": 4,
+  "main_base_killers": [
+   "BL-025-03"
+  ],
+  "main_ai_run": 5,
+  "main_ai_killers": [
+   "0044"
+  ],
+  "a_violating_tests": [
+   "BL-025-03",
+   "0044"
+  ],
+  "a_violation_cycles": {
+   "BL-025-03": 1,
+   "0044": 5
+  },
+  "a_first": {
+   "test": "BL-025-03",
+   "cycle": 7,
+   "step": 4,
+   "mode": "ACTIVE_FOLLOW",
+   "a_prev": 0.0,
+   "inhibit": true,
+   "a_ref": 0.0,
+   "a_max": 3.6,
+   "d_max": 4.7,
+   "da_max": 0.225,
+   "U": 0.0,
+   "lo": -0.225,
+   "hi": 0.0,
+   "empty": false,
+   "expected": "in [lo, hi]",
+   "target_accel": 0.225,
+   "ok": false
+  },
+  "b_violating_scenarios": [
+   "BL-010-02",
+   "BL-011-01",
+   "BL-011-02",
+   "BL-011-03",
+   "BL-025-03",
+   "0015",
+   "0017",
+   "0021",
+   "0023",
+   "0024",
+   "0025",
+   "0044",
+   "0052"
+  ],
+  "b_violating_count": 13,
+  "b_violating_base": 5,
+  "b_violating_ai": 8,
+  "b_violation_cycles_total": 52,
+  "b_first": {
+   "test": "BL-010-02",
+   "cycle": 2,
+   "step": 2,
+   "mode": "ACTIVE_SPEED",
+   "a_prev": 0.125,
+   "inhibit": true,
+   "a_ref": 0.0,
+   "a_max": 3.9253333333333336,
+   "d_max": 4.944,
+   "da_max": 0.24533333333333332,
+   "U": 0.0,
+   "lo": -0.24533333333333332,
+   "hi": 0.0,
+   "empty": false,
+   "expected": "in [lo, hi]",
+   "target_accel": 0.24533333333333332,
+   "ok": false
+  },
+  "u1_m0144_01": {
+   "violations": 1,
+   "applicable_cycles": 9,
+   "violation_cycles": [
+    {
+     "cycle": 9,
+     "step": 3,
+     "mode": "ACTIVE_FOLLOW",
+     "a_prev": 1.0,
+     "inhibit": true,
+     "a_ref": 0.0,
+     "a_max": 2.0,
+     "d_max": 3.5,
+     "da_max": 0.125,
+     "U": 0.0,
+     "lo": -0.125,
+     "hi": 0.0,
+     "empty": false,
+     "expected": "in [lo, hi]",
+     "target_accel": 0.125,
+     "ok": false
+    }
+   ],
+   "out_diff_cycles": 1,
+   "first_out_diff_cycle": 9,
+   "target_accel_diff_cycles": 1
+  },
+  "a_out_diff_tests": [
+   "BL-025-03",
+   "0042",
+   "0044"
+  ],
+  "b_out_diff_count": 34,
+  "b_out_diff_scenarios": [
+   "BL-010-02",
+   "BL-011-01",
+   "BL-011-02",
+   "BL-011-03",
+   "BL-025-03",
+   "BL-027-01",
+   "BL-027-03",
+   "BL-034-02",
+   "0005",
+   "0009",
+   "0010",
+   "0013",
+   "0015",
+   "0016",
+   "0017",
+   "0018",
+   "0019",
+   "0021",
+   "0023",
+   "0024",
+   "0025",
+   "0029",
+   "0042",
+   "0044",
+   "0046",
+   "0047",
+   "0049",
+   "0050",
+   "0051",
+   "0052",
+   "0053",
+   "0054",
+   "0055",
+   "0058"
+  ],
+  "b_out_diff_but_no_violation": [
+   "BL-027-01",
+   "BL-027-03",
+   "BL-034-02",
+   "0005",
+   "0009",
+   "0010",
+   "0013",
+   "0016",
+   "0018",
+   "0019",
+   "0029",
+   "0042",
+   "0046",
+   "0047",
+   "0049",
+   "0050",
+   "0051",
+   "0053",
+   "0054",
+   "0055",
+   "0058"
+  ],
+  "out_diff": {
+   "BL-010-02": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 2,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-011-01": {
+    "out_diff_cycles": 5,
+    "first_out_diff_cycle": 2,
+    "target_accel_diff_cycles": 5
+   },
+   "BL-011-02": {
+    "out_diff_cycles": 3,
+    "first_out_diff_cycle": 2,
+    "target_accel_diff_cycles": 3
+   },
+   "BL-011-03": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 6,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-025-03": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 7,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-027-01": {
+    "out_diff_cycles": 13,
+    "first_out_diff_cycle": 2,
+    "target_accel_diff_cycles": 13
+   },
+   "BL-027-03": {
+    "out_diff_cycles": 12,
+    "first_out_diff_cycle": 2,
+    "target_accel_diff_cycles": 12
+   },
+   "BL-034-02": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 2,
+    "target_accel_diff_cycles": 1
+   },
+   "0005": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0009": {
+    "out_diff_cycles": 3,
+    "first_out_diff_cycle": 3,
+    "target_accel_diff_cycles": 3
+   },
+   "0010": {
+    "out_diff_cycles": 3,
+    "first_out_diff_cycle": 3,
+    "target_accel_diff_cycles": 3
+   },
+   "0013": {
+    "out_diff_cycles": 4,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 4
+   },
+   "0015": {
+    "out_diff_cycles": 3,
+    "first_out_diff_cycle": 2,
+    "target_accel_diff_cycles": 3
+   },
+   "0016": {
+    "out_diff_cycles": 3,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 3
+   },
+   "0017": {
+    "out_diff_cycles": 4,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 4
+   },
+   "0018": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0019": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0021": {
+    "out_diff_cycles": 5,
+    "first_out_diff_cycle": 2,
+    "target_accel_diff_cycles": 5
+   },
+   "0023": {
+    "out_diff_cycles": 10,
+    "first_out_diff_cycle": 2,
+    "target_accel_diff_cycles": 10
+   },
+   "0024": {
+    "out_diff_cycles": 5,
+    "first_out_diff_cycle": 7,
+    "target_accel_diff_cycles": 5
+   },
+   "0025": {
+    "out_diff_cycles": 6,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 6
+   },
+   "0029": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 2,
+    "target_accel_diff_cycles": 1
+   },
+   "0042": {
+    "out_diff_cycles": 5,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 5
+   },
+   "0044": {
+    "out_diff_cycles": 5,
+    "first_out_diff_cycle": 2,
+    "target_accel_diff_cycles": 5
+   },
+   "0046": {
+    "out_diff_cycles": 7,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 7
+   },
+   "0047": {
+    "out_diff_cycles": 9,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 9
+   },
+   "0049": {
+    "out_diff_cycles": 9,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 9
+   },
+   "0050": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0051": {
+    "out_diff_cycles": 4,
+    "first_out_diff_cycle": 3,
+    "target_accel_diff_cycles": 4
+   },
+   "0052": {
+    "out_diff_cycles": 6,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 6
+   },
+   "0053": {
+    "out_diff_cycles": 4,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 4
+   },
+   "0054": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0055": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0058": {
+    "out_diff_cycles": 2,
+    "first_out_diff_cycle": 4,
+    "target_accel_diff_cycles": 2
+   },
+   "U1-M0144-01": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 9,
+    "target_accel_diff_cycles": 1
+   }
+  }
+ },
+ {
+  "mutant": "M0146",
+  "function": "src/acc.c::apply_rate_limit",
+  "targets": "REQ-ACC-025",
+  "operator": "AOR",
+  "original": "+",
+  "replacement": "-",
+  "main_base_run": 4,
+  "main_base_killers": [
+   "BL-025-04"
+  ],
+  "main_ai_run": 5,
+  "main_ai_killers": [],
+  "a_violating_tests": [],
+  "a_violation_cycles": {},
+  "a_first": null,
+  "b_violating_scenarios": [],
+  "b_violating_count": 0,
+  "b_violating_base": 0,
+  "b_violating_ai": 0,
+  "b_violation_cycles_total": 0,
+  "b_first": null,
+  "u1_m0144_01": {
+   "violations": 0,
+   "applicable_cycles": 9,
+   "violation_cycles": [],
+   "out_diff_cycles": 9,
+   "first_out_diff_cycle": 1,
+   "target_accel_diff_cycles": 9
+  },
+  "a_out_diff_tests": [
+   "BL-025-01",
+   "BL-025-02",
+   "BL-025-03",
+   "BL-025-04",
+   "0041",
+   "0043",
+   "0044"
+  ],
+  "b_out_diff_count": 75,
+  "b_out_diff_scenarios": [
+   "BL-004-01",
+   "BL-004-03",
+   "BL-005-01",
+   "BL-005-03",
+   "BL-007-01",
+   "BL-007-02",
+   "BL-010-01",
+   "BL-010-02",
+   "BL-010-03",
+   "BL-011-01",
+   "BL-011-02",
+   "BL-011-03",
+   "BL-013-01",
+   "BL-013-03",
+   "BL-016-01",
+   "BL-016-02",
+   "BL-016-03",
+   "BL-023-01",
+   "BL-023-02",
+   "BL-023-03",
+   "BL-025-01",
+   "BL-025-02",
+   "BL-025-03",
+   "BL-025-04",
+   "BL-027-01",
+   "BL-027-02",
+   "BL-027-03",
+   "BL-027-04",
+   "BL-031-01",
+   "BL-031-02",
+   "BL-031-03",
+   "BL-034-01",
+   "BL-034-02",
+   "BL-034-03",
+   "0002",
+   "0004",
+   "0006",
+   "0007",
+   "0008",
+   "0011",
+   "0012",
+   "0013",
+   "0014",
+   "0015",
+   "0016",
+   "0017",
+   "0018",
+   "0019",
+   "0020",
+   "0021",
+   "0022",
+   "0023",
+   "0024",
+   "0025",
+   "0027",
+   "0028",
+   "0029",
+   "0031",
+   "0032",
+   "0034",
+   "0036",
+   "0037",
+   "0039",
+   "0040",
+   "0041",
+   "0043",
+   "0044",
+   "0048",
+   "0049",
+   "0051",
+   "0052",
+   "0053",
+   "0054",
+   "0055",
+   "0058"
+  ],
+  "b_out_diff_but_no_violation": [
+   "BL-004-01",
+   "BL-004-03",
+   "BL-005-01",
+   "BL-005-03",
+   "BL-007-01",
+   "BL-007-02",
+   "BL-010-01",
+   "BL-010-02",
+   "BL-010-03",
+   "BL-011-01",
+   "BL-011-02",
+   "BL-011-03",
+   "BL-013-01",
+   "BL-013-03",
+   "BL-016-01",
+   "BL-016-02",
+   "BL-016-03",
+   "BL-023-01",
+   "BL-023-02",
+   "BL-023-03",
+   "BL-025-01",
+   "BL-025-02",
+   "BL-025-03",
+   "BL-025-04",
+   "BL-027-01",
+   "BL-027-02",
+   "BL-027-03",
+   "BL-027-04",
+   "BL-031-01",
+   "BL-031-02",
+   "BL-031-03",
+   "BL-034-01",
+   "BL-034-02",
+   "BL-034-03",
+   "0002",
+   "0004",
+   "0006",
+   "0007",
+   "0008",
+   "0011",
+   "0012",
+   "0013",
+   "0014",
+   "0015",
+   "0016",
+   "0017",
+   "0018",
+   "0019",
+   "0020",
+   "0021",
+   "0022",
+   "0023",
+   "0024",
+   "0025",
+   "0027",
+   "0028",
+   "0029",
+   "0031",
+   "0032",
+   "0034",
+   "0036",
+   "0037",
+   "0039",
+   "0040",
+   "0041",
+   "0043",
+   "0044",
+   "0048",
+   "0049",
+   "0051",
+   "0052",
+   "0053",
+   "0054",
+   "0055",
+   "0058"
+  ],
+  "out_diff": {
+   "BL-004-01": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-004-03": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-005-01": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-005-03": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-007-01": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-007-02": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-010-01": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-010-02": {
+    "out_diff_cycles": 2,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 2
+   },
+   "BL-010-03": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-011-01": {
+    "out_diff_cycles": 6,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 6
+   },
+   "BL-011-02": {
+    "out_diff_cycles": 4,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 4
+   },
+   "BL-011-03": {
+    "out_diff_cycles": 6,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 6
+   },
+   "BL-013-01": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-013-03": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-016-01": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-016-02": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-016-03": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-023-01": {
+    "out_diff_cycles": 31,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 31
+   },
+   "BL-023-02": {
+    "out_diff_cycles": 32,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 32
+   },
+   "BL-023-03": {
+    "out_diff_cycles": 31,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 31
+   },
+   "BL-025-01": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-025-02": {
+    "out_diff_cycles": 6,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 6
+   },
+   "BL-025-03": {
+    "out_diff_cycles": 5,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 5
+   },
+   "BL-025-04": {
+    "out_diff_cycles": 32,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 32
+   },
+   "BL-027-01": {
+    "out_diff_cycles": 14,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 14
+   },
+   "BL-027-02": {
+    "out_diff_cycles": 6,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 6
+   },
+   "BL-027-03": {
+    "out_diff_cycles": 13,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 13
+   },
+   "BL-027-04": {
+    "out_diff_cycles": 22,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 22
+   },
+   "BL-031-01": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-031-02": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "BL-031-03": {
+    "out_diff_cycles": 2,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 2
+   },
+   "BL-034-01": {
+    "out_diff_cycles": 2,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 2
+   },
+   "BL-034-02": {
+    "out_diff_cycles": 2,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 2
+   },
+   "BL-034-03": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0002": {
+    "out_diff_cycles": 4,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 4
+   },
+   "0004": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0006": {
+    "out_diff_cycles": 4,
+    "first_out_diff_cycle": 3,
+    "target_accel_diff_cycles": 4
+   },
+   "0007": {
+    "out_diff_cycles": 3,
+    "first_out_diff_cycle": 3,
+    "target_accel_diff_cycles": 3
+   },
+   "0008": {
+    "out_diff_cycles": 3,
+    "first_out_diff_cycle": 3,
+    "target_accel_diff_cycles": 3
+   },
+   "0011": {
+    "out_diff_cycles": 4,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 4
+   },
+   "0012": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0013": {
+    "out_diff_cycles": 4,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 4
+   },
+   "0014": {
+    "out_diff_cycles": 2,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 2
+   },
+   "0015": {
+    "out_diff_cycles": 4,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 4
+   },
+   "0016": {
+    "out_diff_cycles": 4,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 4
+   },
+   "0017": {
+    "out_diff_cycles": 5,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 5
+   },
+   "0018": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0019": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0020": {
+    "out_diff_cycles": 4,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 4
+   },
+   "0021": {
+    "out_diff_cycles": 6,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 6
+   },
+   "0022": {
+    "out_diff_cycles": 2,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 2
+   },
+   "0023": {
+    "out_diff_cycles": 11,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 11
+   },
+   "0024": {
+    "out_diff_cycles": 11,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 11
+   },
+   "0025": {
+    "out_diff_cycles": 2,
+    "first_out_diff_cycle": 5,
+    "target_accel_diff_cycles": 2
+   },
+   "0027": {
+    "out_diff_cycles": 3,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 3
+   },
+   "0028": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0029": {
+    "out_diff_cycles": 3,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 3
+   },
+   "0031": {
+    "out_diff_cycles": 3,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 3
+   },
+   "0032": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0034": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 3,
+    "target_accel_diff_cycles": 1
+   },
+   "0036": {
+    "out_diff_cycles": 41,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 41
+   },
+   "0037": {
+    "out_diff_cycles": 31,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 31
+   },
+   "0039": {
+    "out_diff_cycles": 36,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 36
+   },
+   "0040": {
+    "out_diff_cycles": 36,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 36
+   },
+   "0041": {
+    "out_diff_cycles": 20,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 20
+   },
+   "0043": {
+    "out_diff_cycles": 4,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 4
+   },
+   "0044": {
+    "out_diff_cycles": 6,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 6
+   },
+   "0048": {
+    "out_diff_cycles": 9,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 9
+   },
+   "0049": {
+    "out_diff_cycles": 10,
+    "first_out_diff_cycle": 3,
+    "target_accel_diff_cycles": 10
+   },
+   "0051": {
+    "out_diff_cycles": 5,
+    "first_out_diff_cycle": 3,
+    "target_accel_diff_cycles": 5
+   },
+   "0052": {
+    "out_diff_cycles": 11,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 11
+   },
+   "0053": {
+    "out_diff_cycles": 5,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 5
+   },
+   "0054": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0055": {
+    "out_diff_cycles": 1,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 1
+   },
+   "0058": {
+    "out_diff_cycles": 6,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 6
+   },
+   "U1-M0144-01": {
+    "out_diff_cycles": 9,
+    "first_out_diff_cycle": 1,
+    "target_accel_diff_cycles": 9
+   }
+  }
+ }
+]

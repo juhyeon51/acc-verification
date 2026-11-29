@@ -1,0 +1,120 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T190930Z-92cdab-0044",
+  "title": "허용 구간 I가 비는 경우(속도 상승으로 D_max가 줄어 a_prev가 한계 밖) a_ref에 가장 가까운 한계값 출력",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-025"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 9.0,
+    "v_set": 30.0,
+    "lead_detected": true,
+    "range_valid": true,
+    "c": 10.0,
+    "dv": -5.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입. 이 시나리오에서는 선행차가 계속 imminent(TTC=10/5=2 s < 2.5 s)이다",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.0
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스로 v_ego=9(v_low 초과)에서 ACTIVE 진입. J_max=4.3333이라 da_max≈0.2166667, D_max=4.6이다. a_ref=0.0이므로 I=[-0.2166667, 0.0]이다",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW"
+        },
+        {
+          "out": "target_accel",
+          "in": [
+            -0.2166667,
+            0.0
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    },
+    {
+      "note": "충돌 임박 감속(REQ-ACC-034)으로 주기마다 da_max씩 감속이 커져 22주기 안에 −D_max=−4.6에 닿는다. 모든 주기에서 가속 금지와 절대 한계 안에 있어야 한다. 마지막 주기 값 −4.6은 REQ-ACC-034에서 얻은 준비 단계의 값이다",
+      "repeat": 25,
+      "expect": [
+        {
+          "out": "target_accel",
+          "le": 0.0
+        },
+        {
+          "out": "target_accel",
+          "ge": -4.6
+        }
+      ],
+      "expect_last": [
+        {
+          "out": "target_accel",
+          "eq": -4.6
+        }
+      ]
+    },
+    {
+      "note": "v_ego를 20으로 올리면 D_max=3.5, da_max=0.125이다. a_ref=−4.6이므로 [-4.725, -4.475]∩[-3.5, 0.0]은 비어 있다. 이때 target_accel은 clamp(−4.6, −3.5, 0.0)=−3.5여야 한다",
+      "in": {
+        "v_ego": 20.0
+      },
+      "expect": [
+        {
+          "out": "target_accel",
+          "eq": -3.5,
+          "req": "REQ-ACC-025"
+        }
+      ]
+    },
+    {
+      "note": "다음 주기에는 a_prev=−3.5가 되어 I=[-3.5, -3.375]로 비어 있지 않다. 그 구간 안에 있어야 한다",
+      "expect": [
+        {
+          "out": "target_accel",
+          "in": [
+            -3.5,
+            -3.375
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T190930Z-92cdab",
+      "req_id": "REQ-ACC-025",
+      "index": 3,
+      "ai_id": "TBD-0004"
+    }
+  }
+}

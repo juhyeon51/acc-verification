@@ -1,0 +1,118 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T190930Z-92cdab-0049",
+  "title": "깊은 제동 중 v_ego 상승으로 D_max가 줄면 점진 해제 출력이 -D_max로 클램프됨",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-027"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 8.5,
+    "v_set": 20.0,
+    "lead_detected": true,
+    "range_valid": true,
+    "c": 0.0,
+    "dv": -1.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "v_ego=8.5, 선행차 c=0, dv=-1이면 TTC=0으로 imminent. 감속이 주기당 da_max=0.2208333씩 커져 20주기 후 약 -4.41667 (D_max(8.5)=4.65 이내)",
+      "pulse": {
+        "btn_set": true
+      },
+      "repeat": 20,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW"
+        }
+      ],
+      "expect_last": [
+        {
+          "out": "target_accel",
+          "eq": -4.4166667,
+          "tol": 0.0001
+        }
+      ]
+    },
+    {
+      "note": "v_ego=20으로 바뀌고 engine_fault로 FAULT 전환. r=-4.4166667+0.125=-4.29167이지만 D_max(20)=3.5로 클램프",
+      "in": {
+        "v_ego": 20.0,
+        "engine_fault": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "FAULT"
+        },
+        {
+          "out": "target_accel",
+          "eq": -3.5,
+          "tol": 1e-06,
+          "req": "REQ-ACC-027"
+        }
+      ]
+    },
+    {
+      "note": "a_prev=-3.5이므로 r=-3.375. 클램프에 걸리지 않음",
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "FAULT"
+        },
+        {
+          "out": "target_accel",
+          "eq": -3.375,
+          "tol": 1e-06,
+          "req": "REQ-ACC-027"
+        }
+      ]
+    },
+    {
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "FAULT"
+        },
+        {
+          "out": "target_accel",
+          "eq": -3.25,
+          "tol": 1e-06,
+          "req": "REQ-ACC-027"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T190930Z-92cdab",
+      "req_id": "REQ-ACC-027",
+      "index": 3,
+      "ai_id": "REQ-ACC-027-D"
+    }
+  }
+}

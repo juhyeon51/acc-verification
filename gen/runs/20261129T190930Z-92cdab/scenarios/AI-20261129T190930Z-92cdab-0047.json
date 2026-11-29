@@ -1,0 +1,126 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T190930Z-92cdab-0047",
+  "title": "저속 자동 비활성화(v_off 바로 아래)로 STANDBY 전환 시 현재 주기 v_ego의 da_max로 점진 해제",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-027"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 10.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 50.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "v_ego=20에서 ACTIVE 진입 후 target_accel이 -0.5가 된다",
+      "pulse": {
+        "btn_set": true
+      },
+      "repeat": 4,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        }
+      ],
+      "expect_last": [
+        {
+          "out": "target_accel",
+          "eq": -0.5,
+          "tol": 1e-06
+        }
+      ]
+    },
+    {
+      "note": "v_ego=5.5 < v_off(5.56)이므로 STANDBY로 전환(system_exit). 이 주기 v_ego 기준 J_max=4.91667, da_max=0.2458333. r=min(0,-0.5+0.2458333)",
+      "in": {
+        "v_ego": 5.5
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        },
+        {
+          "out": "target_accel",
+          "eq": -0.2541667,
+          "tol": 1e-05,
+          "req": "REQ-ACC-027"
+        }
+      ]
+    },
+    {
+      "note": "prev.mode=STANDBY, a_prev<0이므로 해제 계속: -0.2541667+0.2458333=-0.0083333",
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        },
+        {
+          "out": "target_accel",
+          "eq": -0.0083333,
+          "tol": 1e-05,
+          "req": "REQ-ACC-027"
+        }
+      ]
+    },
+    {
+      "note": "a_prev+da_max>0이므로 min(0, ...)=0.0",
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.0,
+          "req": "REQ-ACC-027"
+        }
+      ]
+    },
+    {
+      "note": "해제 종료 후 0.0 유지",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "target_accel",
+          "eq": 0.0
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T190930Z-92cdab",
+      "req_id": "REQ-ACC-027",
+      "index": 1,
+      "ai_id": "REQ-ACC-027-B"
+    }
+  }
+}

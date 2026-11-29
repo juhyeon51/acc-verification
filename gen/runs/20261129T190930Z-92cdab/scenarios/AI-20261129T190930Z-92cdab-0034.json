@@ -1,0 +1,136 @@
+{
+  "id": "AI-20261129T190930Z-92cdab-0034",
+  "format": "scenario/1",
+  "title": "STANDBY에서 브레이크·CANCEL·저속 경계(v_low)가 SET보다 우선하고, 조건이 모두 풀리면 SET으로 ACTIVE",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-016",
+    "REQ-ACC-005",
+    "REQ-ACC-006"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 100.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "SET + 브레이크 → STANDBY 유지",
+      "pulse": {
+        "btn_set": true,
+        "driver_brake": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-016"
+        }
+      ]
+    },
+    {
+      "note": "SET + CANCEL → STANDBY 유지",
+      "pulse": {
+        "btn_set": true,
+        "btn_cancel": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-016"
+        }
+      ]
+    },
+    {
+      "note": "SET + v_ego = v_low(8.33) 경계(이하) → STANDBY 유지",
+      "pulse": {
+        "btn_set": true,
+        "v_ego": 8.33
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-016"
+        }
+      ]
+    },
+    {
+      "note": "SET + v_set 범위 밖(50.0) → STANDBY 유지",
+      "pulse": {
+        "btn_set": true,
+        "v_set": 50.0
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-016"
+        }
+      ]
+    },
+    {
+      "note": "브레이크·CANCEL·저속만 있고 SET이 없으면 그대로 STANDBY",
+      "pulse": {
+        "driver_brake": true,
+        "btn_cancel": true,
+        "v_ego": 3.0
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-016"
+        }
+      ]
+    },
+    {
+      "note": "v_ego = 8.34 (> v_low) 이고 다른 방해 조건 없음 + SET → ACTIVE",
+      "pulse": {
+        "btn_set": true,
+        "v_ego": 8.34
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-016"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T190930Z-92cdab",
+      "req_id": "REQ-ACC-016",
+      "index": 3,
+      "ai_id": ""
+    }
+  }
+}

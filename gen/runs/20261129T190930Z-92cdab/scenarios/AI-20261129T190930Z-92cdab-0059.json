@@ -1,0 +1,125 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T190930Z-92cdab-0059",
+  "title": "TTC가 정확히 2.5초이면 imminent가 아니어서 034가 적용되지 않고, 2.5초 미만이 되면 a_prev>0 에서도 -da_max가 된다",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-034"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 22.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 50.0,
+    "dv": -20.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "STANDBY 진입. 선행차 없음",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "SET으로 ACTIVE_SPEED 진입. a_speed=0.4*(22-20)=0.8, 변화율 제한으로 첫 주기 0.125",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-012"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.125,
+          "req": "REQ-ACC-022"
+        }
+      ]
+    },
+    {
+      "note": "가속을 이어 가 n=4 주기에 a_prev=0.5 가 된다",
+      "repeat": 3,
+      "expect_last": [
+        {
+          "out": "target_accel",
+          "eq": 0.5,
+          "req": "REQ-ACC-022"
+        }
+      ]
+    },
+    {
+      "note": "선행차 출현: c=50, dv=-20 이므로 TTC=2.5 로 ttc_th와 같다. TTC < ttc_th 가 아니므로 imminent가 아니다. 034 대신 022를 따른다. d_des=30, a_gap=0.2*20+0.6*(-20)=-8 이고 a_cmd=-8 이다. 변화율 제한으로 0.5-0.125 = 0.375 (감속 증가가 아님)",
+      "in": {
+        "lead_detected": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW",
+          "req": "REQ-ACC-012"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.375,
+          "req": "REQ-ACC-022"
+        }
+      ]
+    },
+    {
+      "note": "dv=-20.5 로 TTC=50/20.5≈2.44 < 2.5 이므로 imminent. a_prev=0.375 > 0 이므로 min(a_prev,0)=0 이고 a_k = -0.125",
+      "in": {
+        "dv": -20.5
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW",
+          "req": "REQ-ACC-012"
+        },
+        {
+          "out": "target_accel",
+          "eq": -0.125,
+          "req": "REQ-ACC-034"
+        }
+      ]
+    },
+    {
+      "note": "imminent 유지: -0.25",
+      "expect": [
+        {
+          "out": "target_accel",
+          "eq": -0.25,
+          "req": "REQ-ACC-034"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T190930Z-92cdab",
+      "req_id": "REQ-ACC-034",
+      "index": 3,
+      "ai_id": ""
+    }
+  }
+}

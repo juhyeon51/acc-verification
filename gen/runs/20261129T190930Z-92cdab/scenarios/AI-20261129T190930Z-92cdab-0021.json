@@ -1,0 +1,82 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T190930Z-92cdab-0021",
+  "title": "경계값 v_ego = v_low(8.33) 에서 ACTIVE_SPEED 자동 가속 금지",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-011"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 15.0,
+    "v_set": 20.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 100.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 대기 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "note": "v_ego 15 > v_low 에서 SET 펄스로 활성화",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-005"
+        }
+      ]
+    },
+    {
+      "note": "v_ego를 정확히 v_low(8.33)로 낮춤. v_off 5.56 이상이므로 ACTIVE 유지, 목표 가속도는 0 이하",
+      "in": {
+        "v_ego": 8.33
+      },
+      "repeat": 10,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        },
+        {
+          "out": "target_accel",
+          "le": 0.0,
+          "req": "REQ-ACC-011"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T190930Z-92cdab",
+      "req_id": "REQ-ACC-011",
+      "index": 0,
+      "ai_id": ""
+    }
+  }
+}

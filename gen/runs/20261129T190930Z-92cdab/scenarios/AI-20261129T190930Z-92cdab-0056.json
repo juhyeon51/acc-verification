@@ -1,0 +1,94 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T190930Z-92cdab-0056",
+  "title": "활성 진입 주기부터 충돌 임박이면 a_prev=0에서 -da_max로 시작해 감속이 한 주기에 da_max씩 커진다",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-034"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": true,
+    "range_valid": true,
+    "c": 20.0,
+    "dv": -10.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입. 이 주기의 출력 가속도는 0.0",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.0,
+          "req": "REQ-ACC-026"
+        }
+      ]
+    },
+    {
+      "note": "v_ego=20, c=20, dv=-10 이므로 TTC=2.0 < 2.5 로 imminent. SET으로 ACTIVE에 진입한 첫 주기에 a_prev=0.0 이므로 a_k = -da_max = -2.5*0.05 = -0.125 (v_ego>=20 이면 J_max=2.5)",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW",
+          "req": "REQ-ACC-012"
+        },
+        {
+          "out": "target_accel",
+          "eq": -0.125,
+          "req": "REQ-ACC-034"
+        }
+      ]
+    },
+    {
+      "note": "다음 주기: a_prev=-0.125 이므로 -0.25",
+      "expect": [
+        {
+          "out": "target_accel",
+          "eq": -0.25,
+          "req": "REQ-ACC-034"
+        }
+      ]
+    },
+    {
+      "note": "다음 주기: -0.375",
+      "expect": [
+        {
+          "out": "target_accel",
+          "eq": -0.375,
+          "req": "REQ-ACC-034"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T190930Z-92cdab",
+      "req_id": "REQ-ACC-034",
+      "index": 0,
+      "ai_id": ""
+    }
+  }
+}

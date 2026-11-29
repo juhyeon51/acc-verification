@@ -1,0 +1,84 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T190930Z-92cdab-0009",
+  "title": "선행차가 있는 상태에서 SET으로 ACTIVE 진입 시 세부 모드는 ACTIVE_FOLLOW",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-005"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": true,
+    "range_valid": true,
+    "c": 30.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입 (선행차 검지, c=30, dv=0은 타당한 값)",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        },
+        {
+          "out": "time_gap",
+          "eq": 1.5,
+          "req": "REQ-ACC-035"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스: time_gap 1.5 → d_des = max(5, 30) = 30, a_gap = 0.2×(30−30)+0.6×0 = 0 < a_speed = 0.4×5 = 2.0 → ACTIVE_FOLLOW. imminent 아님(dv ≥ 0)",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW",
+          "req": "REQ-ACC-005"
+        },
+        {
+          "out": "vehicle_detected",
+          "eq": true,
+          "req": "REQ-ACC-032"
+        }
+      ]
+    },
+    {
+      "note": "ACTIVE 유지 확인",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T190930Z-92cdab",
+      "req_id": "REQ-ACC-005",
+      "index": 3,
+      "ai_id": "REQ-ACC-005-D"
+    }
+  }
+}

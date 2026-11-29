@@ -1,0 +1,81 @@
+{
+ "format": "u22-round/1",
+ "K": 3,
+ "run_id": "20261129T190930Z-92cdab",
+ "head_at_generation_start": "40ddc04135664a5c174960e78e76448a69d5da4b",
+ "dirty_at_generation_start": false,
+ "run_json_git_commit": "40ddc04135664a5c174960e78e76448a69d5da4b",
+ "retries": 0,
+ "failed_run_ids": [],
+ "environment": {
+  "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "python": "Python 3.12.3",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+ },
+ "gates_jobs": 16,
+ "generation_start_utc": "2026-11-29T19:09:30Z",
+ "generation_end_utc": "2026-11-29T19:19:54Z",
+ "run_json_created_utc": "2026-11-29T19:09:32Z",
+ "tokens": {
+  "input": 294216,
+  "output": 97983
+ },
+ "gate1_sec": 8.55,
+ "gate2_sec": 1.54,
+ "executed_by": "Claude Code, 학생 지시",
+ "commands": {
+  "generation": ".venv/bin/python gen/generate_tests.py --csv results/replication/run-3/generation.csv",
+  "gates": ".venv/bin/python -m traceability.gates --target acc --base tests/baseline/acc/scenarios --ai gen/runs/20261129T190930Z-92cdab/scenarios --reqs <12 IDs of gen/protocol.json> --out results/replication/run-3/ --work build-replication/run-3/ --jobs 16"
+ },
+ "check_generation": {
+  "checks": {
+   "dirty_false": true,
+   "overrides_empty": true,
+   "twelve_requirements": true,
+   "no_api_error": true,
+   "model_all_claude-sonnet-5-5": true,
+   "valid+e3+missing=60": true,
+   "no_extra_no_unparsed": true,
+   "scenario_files=valid": true
+  },
+  "counts": {
+   "valid": 60,
+   "e3_invalid": 0,
+   "e3_unparsed_response": 0,
+   "missing": 0,
+   "extra": 0,
+   "pass": 60,
+   "fail": 0,
+   "error": 0,
+   "scenario_files": 60
+  },
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "api_error": {}
+ },
+ "check_gates": {
+  "checks": {
+   "mutants_98_equal": true,
+   "summary_base_12_equal": true,
+   "reqs_equal_pilot": true,
+   "no_tracked_changes": true
+  },
+  "mutants_rows": [
+   98,
+   98
+  ],
+  "summary_rows": [
+   12,
+   12
+  ],
+  "base_cols": [
+   "base_tests",
+   "base_tests_passing_original",
+   "base_gate1_pass_rate",
+   "base_killed",
+   "base_mutation_score"
+  ],
+  "note": "summary.csv has 5 base_ columns; the run instruction said 6, based on a miscount in Claude Code's earlier report. All 5 compared."
+ }
+}

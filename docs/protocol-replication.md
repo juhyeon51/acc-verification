@@ -104,3 +104,6 @@
 - 세 회차 모두 원본 구현에서 실패한 AI 테스트는 0개다(파일럿 R0는 1개).
 - 확인에 쓴 스크립트(생성 확인, 관문 비교, round.json 작성, 보고)는 Claude Code 임시 폴더에서 만들었고, `tools/replication/checks/`로 옮겨 보존했다.
 - push는 SSH 키 인증 문제(비대화형 셸)로 Claude Code가 하지 못해 학생이 했다.
+- 2026-11-30 (KST) 지표 계산: `tools/replication/`(rep_common.py, m7_u8.py, m8_u456.py, ref_u3.py, metrics.py)가 기존 분석 도구를 수정 없이 import해 경로만 바꿔 계산했다. R0 양성 대조 13개 항목이 기존 결과와 모두 같았다. 결과는 `results/replication/metrics/`.
+- 지표 계산 중 처리: (1) M4·M5의 R0 대조는 U2의 ai_only_causes.csv(18개)와 protocol.md 7절(M0044·M0146)로 했다. (2) U8 phase2.py가 파일럿 gates_run.json을 직접 참조해, R1~R3의 "구현 재계산 결과 ≠ 관문 원본 결과" 비교만 metrics.py에서 각 회차 gates_run.json으로 다시 했다(세 회차 모두 0건). 판정 계산은 바꾸지 않았다. (3) U3 스크립트는 AI 테스트 0개를 0.0으로 계산해 R1 027에서 summary의 n/a와 맞지 않으므로, 참고 지표인 같은 수 비교만 래퍼에서 같은 함수로 다시 계산했다(R0·R2·R3는 U3 출력과 같음). (4) M7 "정확값 규정인데 범위 기대"는 U8 방식(R0 5)과 U6 방식(R0 6, 차이는 오답인 0022)을 나란히 적었다. R1~R3는 두 방식이 같다(2, 4, 2). (5) n/a 회차를 뺀 판정에도 남은 회차에 "2회 이상" 기준을 적용했다(해당: H1 027). (6) H4는 6절 정의대로 R1~R3 전체로 판정했다.
+- 관문 ① 실패 15건(R1 6, R2 5, R3 4)은 학생이 파일럿 gate1_review.csv와 같은 기준으로 판정했다(`results/replication/run-K/gate1_review.csv`): 모두 오탐(우선순위에 밀림 13, 경계 1, 우선순위에 밀림·조건 불성립 1).

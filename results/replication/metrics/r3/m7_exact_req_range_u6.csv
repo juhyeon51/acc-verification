@@ -1,0 +1,3 @@
+group,test_id,short,primary_req,step,where,out,form,op,value,tol,req,req_in_verifies,is_range,basis_req_field,basis_primary_req,range_but_exact_req,range_req_empty_primary_exact,sample_range_flag,flag,note
+ai,AI-20261129T190930Z-92cdab-0057,0057,REQ-ACC-034,2,expect,target_accel,ge,ge,-3.5,,REQ-ACC-034,True,True,정확값 규정,정확값 규정,True,False,False,,
+ai,AI-20261129T190930Z-92cdab-0057,0057,REQ-ACC-034,2,expect,target_accel,le,le,-0.25,,REQ-ACC-034,True,True,정확값 규정,정확값 규정,True,False,False,,

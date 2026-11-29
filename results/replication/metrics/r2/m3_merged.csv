@@ -1,0 +1,12 @@
+req_id,mutants,missed_by_base_and_ai,all_killed,ai_na_base_only
+REQ-ACC-004,3,,True,False
+REQ-ACC-005,13,,True,False
+REQ-ACC-007,2,,True,False
+REQ-ACC-010,4,,True,False
+REQ-ACC-011,2,,True,False
+REQ-ACC-013,7,,True,False
+REQ-ACC-016,11,M0087 M0088,False,False
+REQ-ACC-025,4,M0144,False,False
+REQ-ACC-027,27,M0154 M0158 M0161 M0162 M0164 M0165 M0177 M0179 M0181,False,False
+REQ-ACC-031,13,M0197 M0199,False,False
+REQ-ACC-034,13,M0115 M0117,False,False

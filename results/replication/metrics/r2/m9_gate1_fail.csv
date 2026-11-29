@@ -1,0 +1,6 @@
+test_id,short,req_id,title,verifies,tagged_functions,hit_functions,remaining_lines,scenario_outcome
+AI-20261129T185837Z-6beb31-0015,0015,REQ-ACC-007,브레이크와 고장 조건이 동시에 성립하면 우선순위에 따라 FAULT,REQ-ACC-007 REQ-ACC-016,rule_brake,,1,pass
+AI-20261129T185837Z-6beb31-0018,0018,REQ-ACC-010,저속 해제 조건과 OFF 버튼 동시 성립 시 OFF가 우선,REQ-ACC-010,rule_low_speed,,1,pass
+AI-20261129T185837Z-6beb31-0019,0019,REQ-ACC-010,저속 해제 조건과 고장 조건 동시 성립 시 FAULT가 우선,REQ-ACC-010,rule_low_speed,,1,pass
+AI-20261129T185837Z-6beb31-0026,0026,REQ-ACC-013,STANDBY에서 센서 이상과 OFF 버튼이 동시에 오면 FAULT가 아니라 OFF,REQ-ACC-013,rule_fault,,1,pass
+AI-20261129T185837Z-6beb31-0055,0055,REQ-ACC-031,"CANCEL과 저속이 동시이면 CANCEL 우선이라 진입 주기가 아니며, 고장 전환에서도 고지 없음",REQ-ACC-031,update_notice,,2,pass

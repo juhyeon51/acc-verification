@@ -1,0 +1,6 @@
+test_id,step,kind,out,expect,req,basis
+AI-20261126T152900Z-856565-0024,2,expect_last,target_accel,> 0.5,REQ-ACC-022,req 필드
+AI-20261126T152900Z-856565-0049,1,expect,target_accel,"∈ [-0.21, -0.2]",,주 req 027
+AI-20261126T152900Z-856565-0050,1,expect,target_accel,"∈ [-0.21, -0.2]",,주 req 027
+AI-20261126T152900Z-856565-0056,2,expect,target_accel,< -0.125,REQ-ACC-034,req 필드
+AI-20261126T152900Z-856565-0057,2,expect,target_accel,< 0,REQ-ACC-034,req 필드

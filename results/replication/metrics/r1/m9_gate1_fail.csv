@@ -1,0 +1,7 @@
+test_id,short,req_id,title,verifies,tagged_functions,hit_functions,remaining_lines,scenario_outcome
+AI-20261129T184701Z-92bbf3-0014,0014,REQ-ACC-007,브레이크와 고장 조건이 같은 주기에 성립하면 FAULT가 우선,REQ-ACC-007 REQ-ACC-016,rule_brake,,1,pass
+AI-20261129T184701Z-92bbf3-0015,0015,REQ-ACC-007,브레이크와 OFF 버튼이 같은 주기에 성립하면 OFF가 우선,REQ-ACC-007 REQ-ACC-016,rule_brake,,1,pass
+AI-20261129T184701Z-92bbf3-0017,0017,REQ-ACC-010,ACTIVE에서 v_ego가 v_off와 같거나(5.56) 그보다 크면(5.57) 전환하지 않고 ACTIVE 유지,REQ-ACC-010,rule_low_speed,,1,pass
+AI-20261129T184701Z-92bbf3-0020,0020,REQ-ACC-010,저속 해제와 고장 조건이 동시에 성립하면 고장이 우선하여 FAULT,REQ-ACC-010 REQ-ACC-016,rule_low_speed,,1,pass
+AI-20261129T184701Z-92bbf3-0030,0030,REQ-ACC-013,ACTIVE에서 고장 조건과 OFF 버튼이 동시에 성립하면 OFF가 우선,REQ-ACC-013,rule_fault,,1,pass
+AI-20261129T184701Z-92bbf3-0033,0033,REQ-ACC-010,ACTIVE에서 브레이크·CANCEL이 저속 해제보다 우선하면 자동 비활성화 고지가 나오지 않는다,REQ-ACC-016 REQ-ACC-007 REQ-ACC-008 REQ-ACC-010,rule_low_speed,,1,pass

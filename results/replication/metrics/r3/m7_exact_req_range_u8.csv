@@ -1,0 +1,3 @@
+test_id,step,kind,out,expect,req,basis
+AI-20261129T190930Z-92cdab-0057,2,expect,target_accel,≥ -3.5,REQ-ACC-034,req 필드
+AI-20261129T190930Z-92cdab-0057,2,expect,target_accel,≤ -0.25,REQ-ACC-034,req 필드

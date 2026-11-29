@@ -1,0 +1,5 @@
+test_id,short,req_id,title,verifies,tagged_functions,hit_functions,remaining_lines,scenario_outcome
+AI-20261129T190930Z-92cdab-0015,0015,REQ-ACC-007,브레이크와 고장 조건이 동시에 성립하면 고장 조건이 우선하여 FAULT,REQ-ACC-007,rule_brake,,1,pass
+AI-20261129T190930Z-92cdab-0018,0018,REQ-ACC-010,저속 해제 조건과 OFF 버튼이 동시에 성립하면 OFF 우선,REQ-ACC-010 REQ-ACC-016 REQ-ACC-004,rule_low_speed,,1,pass
+AI-20261129T190930Z-92cdab-0019,0019,REQ-ACC-010,저속 해제 조건과 고장 조건이 동시에 성립하면 FAULT 우선,REQ-ACC-010 REQ-ACC-016 REQ-ACC-013,rule_low_speed,,1,pass
+AI-20261129T190930Z-92cdab-0030,0030,REQ-ACC-013,ACTIVE에서 brake_fault와 btn_off가 동시에 성립하면 OFF 버튼이 우선하여 OFF,REQ-ACC-013,rule_fault,,1,pass

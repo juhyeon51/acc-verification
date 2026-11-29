@@ -1,0 +1,99 @@
+group,test_id,short,req,verifies,title,flag,eligible,mutants_run,mutants_killed,killed_ids,category,gate1_review,only_range_all,real_out_items,real_out_only_range,others_same_group_killed,others_same_group_all,others_any_group_killed,others_any_group_all,pre_mode_ratio
+base,BL-004-01,BL-004-01,REQ-ACC-004,REQ-ACC-004,ACTIVE에서 OFF 버튼,,True,3,1,M0013,1,,False,0,False,1/3,False,3/3,True,0.0
+base,BL-004-02,BL-004-02,REQ-ACC-004,REQ-ACC-004,FAULT에서 OFF 버튼,,True,3,1,M0013,1,,False,0,False,1/3,False,3/3,True,0.0
+base,BL-004-03,BL-004-03,REQ-ACC-004,REQ-ACC-004,OFF 버튼 + 브레이크 + 엔진 고장 동시,,True,3,1,M0013,1,,False,0,False,1/3,False,3/3,True,0.0
+base,BL-005-01,BL-005-01,REQ-ACC-005,REQ-ACC-005,정상 SET (선행차 없음),,True,13,5,M0039 M0045 M0048 M0049 M0050,5 이상,,False,0,False,13/13,True,13/13,True,판정 불가(규칙 없음)
+base,BL-005-02,BL-005-02,REQ-ACC-005,REQ-ACC-005,v_ego = v_low 정확히 (경계),,True,13,9,M0038 M0040 M0041 M0042 M0043 M0044 M0045 M0046 M0047,5 이상,,False,0,False,5/13,False,13/13,True,판정 불가(규칙 없음)
+base,BL-005-03,BL-005-03,REQ-ACC-005,REQ-ACC-005,v_ego = v_low + 0.01 (경계 바로 위),,True,13,5,M0039 M0045 M0048 M0049 M0050,5 이상,,False,0,False,13/13,True,13/13,True,판정 불가(규칙 없음)
+base,BL-007-01,BL-007-01,REQ-ACC-007,REQ-ACC-007,ACTIVE에서 브레이크,,True,2,0,,0,,False,0,False,0/2,False,2/2,True,0.0
+base,BL-007-02,BL-007-02,REQ-ACC-007,REQ-ACC-007,브레이크 + 가속 오버라이드 동시,,True,2,0,,0,,False,0,False,0/2,False,2/2,True,0.0
+base,BL-007-03,BL-007-03,REQ-ACC-007,REQ-ACC-007,STANDBY에서 브레이크 (해당 없음),,True,2,0,,0,오탐(조건 불성립),False,0,False,0/2,False,2/2,True,0.0
+base,BL-010-01,BL-010-01,REQ-ACC-010,REQ-ACC-010,v_ego가 v_off 아래로,,True,4,1,M0036,1,,False,0,False,4/4,True,4/4,True,판정 불가(규칙 없음)
+base,BL-010-02,BL-010-02,REQ-ACC-010,REQ-ACC-010,v_ego = v_off 정확히 (경계),,True,4,4,M0033 M0034 M0035 M0036,2~4,오탐(경계),False,0,False,2/4,False,4/4,True,판정 불가(규칙 없음)
+base,BL-010-03,BL-010-03,REQ-ACC-010,REQ-ACC-010,저속 + 브레이크 동시: 어느 요구사항이 적용되는가,,True,4,1,M0033,1,오탐(우선순위),False,0,False,4/4,True,4/4,True,판정 불가(규칙 없음)
+base,BL-011-01,BL-011-01,REQ-ACC-011,REQ-ACC-011,"ACTIVE 중 v_ego 8.0으로 하락, 5주기",,True,2,1,M0142,1,,True,1,True,2/2,True,2/2,True,판정 불가(규칙 없음)
+base,BL-011-02,BL-011-02,REQ-ACC-011,REQ-ACC-011,v_ego = v_low 정확히 (경계),,True,2,2,M0141 M0142,2~4,,True,1,True,1/2,False,2/2,True,판정 불가(규칙 없음)
+base,BL-011-03,BL-011-03,REQ-ACC-011,REQ-ACC-011,가속 중(a_prev > 0) v_low 이하로 떨어짐: 같은 주기에 ≤ 0,,True,2,1,M0142,1,,True,1,True,2/2,True,2/2,True,판정 불가(규칙 없음)
+base,BL-013-01,BL-013-01,REQ-ACC-013,REQ-ACC-013,ACTIVE에서 센서 무효,,True,7,2,M0019 M0024,2~4,,False,0,False,5/7,False,7/7,True,0.0
+base,BL-013-02,BL-013-02,REQ-ACC-013,REQ-ACC-013,STANDBY에서 엔진 고장,,True,7,4,M0019 M0020 M0023 M0024,2~4,,False,0,False,3/7,False,7/7,True,0.0
+base,BL-013-03,BL-013-03,REQ-ACC-013,REQ-ACC-013,ACTIVE에서 v_ego NaN (타당성),,True,7,2,M0021 M0024,2~4,,False,0,False,4/7,False,7/7,True,0.0
+base,BL-016-01,BL-016-01,REQ-ACC-016,REQ-ACC-016,브레이크 + CANCEL + 저속 동시,,True,11,3,M0083 M0092 M0093,2~4,,False,0,False,6/11,False,9/11,False,0.0
+base,BL-016-02,BL-016-02,REQ-ACC-016,REQ-ACC-016,제동 고장 + 브레이크 동시,,True,11,5,M0083 M0085 M0086 M0092 M0093,5 이상,,False,0,False,4/11,False,9/11,False,0.0
+base,BL-016-03,BL-016-03,REQ-ACC-016,REQ-ACC-016,OFF 버튼 + 센서 무효 동시,,True,11,1,M0084,1,,False,0,False,5/11,False,9/11,False,0.0
+base,BL-023-01,BL-023-01,REQ-ACC-023,REQ-ACC-023,v_ego 10에서 30주기 가속: 매 주기 상한 이하,,True,0,0,,판정 불가(실행된 결함 주입 0),,True,1,True,,,,,판정 불가(규칙 없음)
+base,BL-023-02,BL-023-02,REQ-ACC-023,REQ-ACC-023,가속 중 v_ego 10 → 20 급변,,True,0,0,,판정 불가(실행된 결함 주입 0),,True,1,True,,,,,판정 불가(규칙 없음)
+base,BL-023-03,BL-023-03,REQ-ACC-023,REQ-ACC-023,v_ego 25 (20 초과 상수 구간)에서 30주기 가속,,True,0,0,,판정 불가(실행된 결함 주입 0),,True,1,True,,,,,판정 불가(규칙 없음)
+base,BL-025-01,BL-025-01,REQ-ACC-025,REQ-ACC-025,SET 주기: STANDBY(0.0)에서 출발한 허용 구간,,True,4,1,M0135,1,,True,1,True,3/4,False,3/4,False,판정 불가(규칙 없음)
+base,BL-025-02,BL-025-02,REQ-ACC-025,REQ-ACC-025,가속 중 오버라이드 1주기 후: a_prev = 0.0(009)에서 출발,,True,4,1,M0135,1,,True,1,True,3/4,False,3/4,False,판정 불가(규칙 없음)
+base,BL-025-03,BL-025-03,REQ-ACC-025,REQ-ACC-025,"오버라이드 다음 주기, v_low 이하 + 가까운 선행차: 아래쪽 변화율 제한",,True,4,2,M0135 M0145,2~4,,True,1,True,2/4,False,3/4,False,판정 불가(규칙 없음)
+base,BL-025-04,BL-025-04,REQ-ACC-025,REQ-ACC-025,허용 구간이 빈 경우: 가속 중 v_ego 10 → 20 급변,,True,4,1,M0146,1,,False,1,False,2/4,False,2/4,False,판정 불가(규칙 없음)
+base,BL-027-01,BL-027-01,REQ-ACC-027,REQ-ACC-027,감속 중 센서 고장: 매 주기 해제 값,,True,27,15,M0135 M0152 M0153 M0156 M0157 M0159 M0160 M0163 M0166 M0176 M0178 M0182 M0184 M0185 M0186,5 이상,,False,3,False,16/27,False,20/27,False,0.0
+base,BL-027-02,BL-027-02,REQ-ACC-027,REQ-ACC-027,가속 중(a_prev > 0) 센서 고장,,True,27,3,M0180 M0184 M0185,2~4,,False,1,False,15/27,False,20/27,False,0.0
+base,BL-027-03,BL-027-03,REQ-ACC-027,REQ-ACC-027,"해제 중 센서가 회복돼도 FAULT 유지, 해제 계속",,True,27,15,M0135 M0152 M0153 M0156 M0157 M0159 M0160 M0163 M0166 M0176 M0178 M0182 M0184 M0185 M0186,5 이상,,False,1,False,16/27,False,20/27,False,0.0
+base,BL-027-04,BL-027-04,REQ-ACC-027,REQ-ACC-027,큰 감속 중 속도 상승과 고장: 해제 값에 절대 한계,,True,27,11,M0135 M0152 M0153 M0156 M0157 M0166 M0176 M0178 M0184 M0185 M0186,5 이상,,False,1,False,16/27,False,20/27,False,0.0
+base,BL-031-01,BL-031-01,REQ-ACC-031,REQ-ACC-031,"저속 해제 후 40주기 true, 41번째 false",,True,13,8,M0190 M0191 M0192 M0193 M0196 M0198 M0200 M0201,5 이상,,False,0,False,4/13,False,11/13,False,0.0
+base,BL-031-02,BL-031-02,REQ-ACC-031,REQ-ACC-031,고지 중 OFF 버튼,,True,13,4,M0190 M0191 M0194 M0195,2~4,,False,0,False,10/13,False,11/13,False,0.0
+base,BL-031-03,BL-031-03,REQ-ACC-031,REQ-ACC-031,고지 중 재활성화 후 다시 저속 해제,,True,13,4,M0190 M0191 M0194 M0195,2~4,,False,0,False,10/13,False,11/13,False,0.0
+base,BL-034-01,BL-034-01,REQ-ACC-034,REQ-ACC-034,"TTC 1 s (c 10, dv -10)",,True,13,8,M0112 M0116 M0118 M0120 M0135 M0138 M0139 M0140,5 이상,,False,1,False,5/13,False,9/13,False,0.0
+base,BL-034-02,BL-034-02,REQ-ACC-034,REQ-ACC-034,TTC = 2.5 s 정확히: 충돌 임박 아님 (022 식과 구분),,True,13,5,M0112 M0119 M0120 M0135 M0138,5 이상,,False,1,False,8/13,False,9/13,False,0.0
+base,BL-034-03,BL-034-03,REQ-ACC-034,REQ-ACC-034,충돌 임박 + 가속 오버라이드,,True,13,0,,0,,False,1,False,9/13,False,9/13,False,0.0
+ai,AI-20261129T190930Z-92cdab-0001,0001,REQ-ACC-004,REQ-ACC-004,STANDBY에서 OFF 버튼을 누르면 같은 주기에 OFF,,True,3,3,M0012 M0013 M0014,2~4,,False,0,False,3/3,True,3/3,True,1.0
+ai,AI-20261129T190930Z-92cdab-0002,0002,REQ-ACC-004,REQ-ACC-004,ACTIVE_SPEED에서 OFF 버튼을 누르면 같은 주기에 OFF,,True,3,3,M0012 M0013 M0014,2~4,,False,0,False,3/3,True,3/3,True,1.0
+ai,AI-20261129T190930Z-92cdab-0003,0003,REQ-ACC-004,REQ-ACC-004,ACTIVE_FOLLOW에서 OFF 버튼과 다른 전환 조건이 동시에 있어도 OFF,,True,3,3,M0012 M0013 M0014,2~4,,False,0,False,3/3,True,3/3,True,1.0
+ai,AI-20261129T190930Z-92cdab-0004,0004,REQ-ACC-004,REQ-ACC-004,FAULT에서 OFF 버튼을 누르면 같은 주기에 OFF,,True,3,3,M0012 M0013 M0014,2~4,,False,0,False,3/3,True,3/3,True,1.0
+ai,AI-20261129T190930Z-92cdab-0005,0005,REQ-ACC-004,REQ-ACC-004,STANDBY에서 OFF가 ON·SET과 동시에 눌리고 v_ego·v_set이 NaN이어도 OFF,,True,3,3,M0012 M0013 M0014,2~4,,False,0,False,3/3,True,3/3,True,1.0
+ai,AI-20261129T190930Z-92cdab-0006,0006,REQ-ACC-005,REQ-ACC-005,STANDBY에서 모든 조건이 충족된 상태로 SET을 누르면 같은 주기에 ACTIVE 진입,,True,13,12,M0038 M0039 M0040 M0041 M0042 M0043 M0045 M0046 M0047 M0048 M0049 M0050,5 이상,,False,0,False,13/13,True,13/13,True,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0007,0007,REQ-ACC-005,REQ-ACC-005,v_ego가 v_low(8.33)를 막 넘는 경계에서 SET으로 ACTIVE 진입,,True,13,11,M0038 M0039 M0041 M0042 M0043 M0045 M0046 M0047 M0048 M0049 M0050,5 이상,,False,0,False,13/13,True,13/13,True,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0008,0008,REQ-ACC-005,REQ-ACC-005,v_set 허용 범위의 하한(8.33)과 상한(41.67)에서 SET으로 ACTIVE 진입,,True,13,11,M0038 M0039 M0041 M0042 M0043 M0045 M0046 M0047 M0048 M0049 M0050,5 이상,,False,0,False,13/13,True,13/13,True,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0009,0009,REQ-ACC-005,REQ-ACC-005,선행차가 있는 상태에서 SET으로 ACTIVE 진입 시 세부 모드는 ACTIVE_FOLLOW,,True,13,11,M0038 M0039 M0041 M0042 M0043 M0045 M0046 M0047 M0048 M0049 M0050,5 이상,,False,1,False,13/13,True,13/13,True,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0010,0010,REQ-ACC-005,REQ-ACC-005,CANCEL로 STANDBY가 된 뒤 다시 SET을 누르면 재활성화,,True,13,12,M0038 M0039 M0040 M0041 M0042 M0043 M0045 M0046 M0047 M0048 M0049 M0050,5 이상,,False,2,False,13/13,True,13/13,True,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0011,0011,REQ-ACC-007,REQ-ACC-007,ACTIVE_SPEED에서 브레이크 입력 시 같은 주기에 STANDBY 전환,,True,2,2,M0029 M0030,2~4,,False,0,False,2/2,True,2/2,True,1.0
+ai,AI-20261129T190930Z-92cdab-0012,0012,REQ-ACC-007,REQ-ACC-007,브레이크와 가속 페달 오버라이드가 동시에 true여도 STANDBY,,True,2,2,M0029 M0030,2~4,,False,0,False,2/2,True,2/2,True,1.0
+ai,AI-20261129T190930Z-92cdab-0013,0013,REQ-ACC-007,REQ-ACC-007,ACTIVE_FOLLOW(추종 제어) 상태에서 브레이크 입력 시 STANDBY,,True,2,2,M0029 M0030,2~4,,False,0,False,2/2,True,2/2,True,1.0
+ai,AI-20261129T190930Z-92cdab-0014,0014,REQ-ACC-007,REQ-ACC-007,"브레이크, CANCEL, 저속 해제 조건이 동시에 성립해도 STANDBY",,True,2,2,M0029 M0030,2~4,,False,0,False,2/2,True,2/2,True,1.0
+ai,AI-20261129T190930Z-92cdab-0015,0015,REQ-ACC-007,REQ-ACC-007,브레이크와 고장 조건이 동시에 성립하면 고장 조건이 우선하여 FAULT,,True,2,2,M0029 M0030,2~4,,False,0,False,2/2,True,2/2,True,1.0
+ai,AI-20261129T190930Z-92cdab-0016,0016,REQ-ACC-010,REQ-ACC-010 REQ-ACC-016,"ACTIVE에서 v_ego가 v_off 미만으로 떨어지면 같은 주기에 STANDBY로 전환하고, 속도가 회복돼도 STANDBY를 유지",,True,15,9,M0033 M0034 M0036 M0083 M0089 M0090 M0091 M0092 M0093,5 이상,,False,0,False,12/15,False,12/15,False,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0017,0017,REQ-ACC-010,REQ-ACC-010,"경계값: v_ego = v_off(5.56)에서는 ACTIVE 유지, 5.55에서는 STANDBY 전환",,True,4,4,M0033 M0034 M0035 M0036,2~4,,False,0,False,3/4,False,4/4,True,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0018,0018,REQ-ACC-010,REQ-ACC-010 REQ-ACC-016 REQ-ACC-004,저속 해제 조건과 OFF 버튼이 동시에 성립하면 OFF 우선,,True,18,10,M0012 M0013 M0014 M0033 M0083 M0084 M0090 M0091 M0092 M0093,5 이상,,False,1,False,16/18,False,16/18,False,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0019,0019,REQ-ACC-010,REQ-ACC-010 REQ-ACC-016 REQ-ACC-013,저속 해제 조건과 고장 조건이 동시에 성립하면 FAULT 우선,,True,22,12,M0019 M0022 M0024 M0025 M0033 M0083 M0085 M0086 M0090 M0091 M0092 M0093,5 이상,,False,0,False,20/22,False,20/22,False,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0020,0020,REQ-ACC-010,REQ-ACC-010,ACTIVE_FOLLOW + 가속 오버라이드 상태에서도 v_ego < v_off이면 STANDBY,,True,4,3,M0033 M0034 M0036,2~4,,False,1,False,4/4,True,4/4,True,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0021,0021,REQ-ACC-011,REQ-ACC-011,경계값 v_ego = v_low(8.33) 에서 ACTIVE_SPEED 자동 가속 금지,,True,2,2,M0141 M0142,2~4,,False,1,True,2/2,True,2/2,True,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0022,0022,REQ-ACC-011,REQ-ACC-011,양의 가속도가 쌓인 뒤 v_ego가 v_low 이하(6.0)로 떨어지면 즉시 가속 금지,,True,2,1,M0142,1,,False,1,True,2/2,True,2/2,True,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0023,0023,REQ-ACC-011,REQ-ACC-011,선행차가 멀리 있어 간격 제어가 큰 양의 값을 요구해도 v_ego ≤ v_low 이면 가속 금지,,True,2,1,M0142,1,,False,1,True,2/2,True,2/2,True,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0024,0024,REQ-ACC-011,REQ-ACC-011,ACTIVE_FOLLOW 경로에서도 v_ego ≤ v_low 이면 양의 간격 제어 명령을 내지 않음,,True,2,1,M0142,1,,False,1,True,2/2,True,2/2,True,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0025,0025,REQ-ACC-011,REQ-ACC-011,v_ego가 단계적으로 v_low 경계를 통과해 v_off 바로 위까지 내려가는 동안 가속 금지,,True,2,2,M0141 M0142,2~4,,False,3,True,2/2,True,2/2,True,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0026,0026,REQ-ACC-013,REQ-ACC-013,STANDBY에서 sensor_valid가 false가 되면 같은 주기에 FAULT,,True,7,5,M0019 M0022 M0023 M0024 M0025,5 이상,,False,0,False,7/7,True,7/7,True,1.0
+ai,AI-20261129T190930Z-92cdab-0027,0027,REQ-ACC-013,REQ-ACC-013,ACTIVE에서 engine_fault와 driver_brake가 동시에 성립하면 고장 우선으로 FAULT,,True,7,5,M0019 M0020 M0022 M0024 M0025,5 이상,,False,0,False,6/7,False,7/7,True,1.0
+ai,AI-20261129T190930Z-92cdab-0028,0028,REQ-ACC-013,REQ-ACC-013,ACTIVE에서 v_ego 범위 경계(70 m/s)와 비사용 입력 NaN은 고장이 아니고 70 초과는 FAULT,,True,7,4,M0021 M0022 M0024 M0025,2~4,,False,0,False,7/7,True,7/7,True,1.0
+ai,AI-20261129T190930Z-92cdab-0029,0029,REQ-ACC-013,REQ-ACC-013,"STANDBY의 SET 주기에 v_set이 범위 밖 수치이면 고장 아님, NaN이면 FAULT",,True,7,5,M0021 M0022 M0023 M0024 M0025,5 이상,,False,0,False,7/7,True,7/7,True,1.0
+ai,AI-20261129T190930Z-92cdab-0030,0030,REQ-ACC-013,REQ-ACC-013,ACTIVE에서 brake_fault와 btn_off가 동시에 성립하면 OFF 버튼이 우선하여 OFF,,True,7,2,M0022 M0025,2~4,,False,0,False,7/7,True,7/7,True,1.0
+ai,AI-20261129T190930Z-92cdab-0031,0031,REQ-ACC-016,REQ-ACC-016 REQ-ACC-004,OFF 버튼은 고장·브레이크·CANCEL·SET과 동시에 눌려도 ACTIVE와 STANDBY 양쪽에서 최우선,,True,14,9,M0012 M0013 M0014 M0083 M0084 M0090 M0091 M0092 M0093,5 이상,,False,0,False,12/14,False,12/14,False,1.0
+ai,AI-20261129T190930Z-92cdab-0032,0032,REQ-ACC-016,REQ-ACC-016 REQ-ACC-013,ACTIVE에서 고장 조건은 브레이크·CANCEL·저속 해제·SET·ON보다 우선하여 FAULT,,True,18,11,M0019 M0022 M0024 M0025 M0083 M0085 M0086 M0090 M0091 M0092 M0093,5 이상,,False,0,False,16/18,False,16/18,False,1.0
+ai,AI-20261129T190930Z-92cdab-0033,0033,REQ-ACC-016,REQ-ACC-016,ACTIVE에서 SET·ON·GAP·가속 오버라이드만 있으면 전환 조건이 없어 ACTIVE 유지,,True,11,5,M0083 M0090 M0091 M0092 M0093,5 이상,,False,0,False,9/11,False,9/11,False,1.0
+ai,AI-20261129T190930Z-92cdab-0034,0034,REQ-ACC-016,REQ-ACC-016 REQ-ACC-005 REQ-ACC-006,"STANDBY에서 브레이크·CANCEL·저속 경계(v_low)가 SET보다 우선하고, 조건이 모두 풀리면 SET으로 ACTIVE",,True,24,18,M0038 M0039 M0040 M0041 M0042 M0043 M0044 M0045 M0046 M0047 M0048 M0049 M0050 M0083 M0090 M0091 M0092 M0093,5 이상,,False,0,False,21/24,False,22/24,False,1.0
+ai,AI-20261129T190930Z-92cdab-0035,0035,REQ-ACC-016,REQ-ACC-016 REQ-ACC-003 REQ-ACC-002,"OFF에서 ON과 OFF 동시 입력은 OFF 유지, 다른 입력은 무시, ON과 고장 조건이 함께면 FAULT",,True,11,2,M0083 M0093,2~4,,False,0,False,9/11,False,9/11,False,1.0
+ai,AI-20261129T190930Z-92cdab-0036,0036,REQ-ACC-023,REQ-ACC-023,v_ego 20 m/s 이상 구간: 추종 대상이 없고 설정 속도가 높을 때 가속도가 A_max=2.0에서 포화하고 넘지 않음,,True,0,0,,판정 불가(실행된 결함 주입 0),,False,3,False,,,,,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0037,0037,REQ-ACC-023,REQ-ACC-023,v_ego 10 m/s 보간 구간: A_max=3.3333 이하 유지,,True,0,0,,판정 불가(실행된 결함 주입 0),,False,3,False,,,,,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0038,0038,REQ-ACC-023,REQ-ACC-023,v_ego가 NaN으로 무효가 되면 A_max를 보수값 2.0으로 적용,,True,0,0,,판정 불가(실행된 결함 주입 0),,False,5,False,,,,,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0039,0039,REQ-ACC-023,REQ-ACC-023,속도가 10에서 20 m/s로 바뀌어 A_max가 3.33에서 2.0으로 내려가면 같은 주기에 2.0 이하,,True,0,0,,판정 불가(실행된 결함 주입 0),,False,6,False,,,,,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0040,0040,REQ-ACC-023,REQ-ACC-023,v_ego가 허용 범위 밖(80 m/s)인 경우 A_max를 보수값 2.0으로 적용,,True,0,0,,판정 불가(실행된 결함 주입 0),,False,4,False,,,,,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0041,0041,REQ-ACC-025,REQ-ACC-025,고속 활성 진입 주기에 큰 가속 요구가 주기당 변화 한계 안으로 제한된다,,True,4,1,M0135,1,,False,4,False,2/4,False,3/4,False,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0042,0042,REQ-ACC-025,REQ-ACC-025,중간 속도에서 큰 감속 요구도 주기당 변화 한계(속도 보간된 da_max)로 제한된다,,True,4,1,M0135,1,,False,4,False,2/4,False,3/4,False,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0043,0043,REQ-ACC-025,REQ-ACC-025,거리 미상 선행차(가속 금지) 진입 시 허용 구간의 상한이 0.0으로 내려간다,,True,4,1,M0145,1,,False,4,False,1/4,False,3/4,False,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0044,0044,REQ-ACC-025,REQ-ACC-025,허용 구간 I가 비는 경우(속도 상승으로 D_max가 줄어 a_prev가 한계 밖) a_ref에 가장 가까운 한계값 출력,,True,4,1,M0135,1,,False,7,False,2/4,False,3/4,False,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0045,0045,REQ-ACC-025,REQ-ACC-025,가속 오버라이드가 끝난 뒤에는 직전 출력(0.0)을 기준으로 변화율이 제한된다,,True,4,1,M0135,1,,False,6,False,2/4,False,3/4,False,판정 불가(규칙 없음)
+ai,AI-20261129T190930Z-92cdab-0046,0046,REQ-ACC-027,REQ-ACC-027,센서 고장으로 ACTIVE에서 FAULT 전환 시 제동을 주기당 da_max씩 점진 해제,,True,27,15,M0135 M0152 M0153 M0156 M0157 M0159 M0160 M0163 M0166 M0176 M0178 M0182 M0184 M0185 M0186,5 이상,,False,6,False,20/27,False,20/27,False,1.0
+ai,AI-20261129T190930Z-92cdab-0047,0047,REQ-ACC-027,REQ-ACC-027,저속 자동 비활성화(v_off 바로 아래)로 STANDBY 전환 시 현재 주기 v_ego의 da_max로 점진 해제,,True,27,16,M0135 M0151 M0152 M0155 M0156 M0158 M0159 M0163 M0166 M0176 M0178 M0181 M0182 M0184 M0185 M0186,5 이상,,False,5,False,16/27,False,16/27,False,1.0
+ai,AI-20261129T190930Z-92cdab-0048,0048,REQ-ACC-027,REQ-ACC-027,가속 중(a_prev>0) 엔진 고장 전환 시 가속도를 즉시 0.0으로,,True,27,5,M0135 M0180 M0184 M0185 M0186,5 이상,,False,3,False,19/27,False,20/27,False,1.0
+ai,AI-20261129T190930Z-92cdab-0049,0049,REQ-ACC-027,REQ-ACC-027,깊은 제동 중 v_ego 상승으로 D_max가 줄면 점진 해제 출력이 -D_max로 클램프됨,,True,27,15,M0135 M0152 M0153 M0156 M0157 M0159 M0160 M0163 M0166 M0176 M0178 M0182 M0184 M0185 M0186,5 이상,,False,4,False,20/27,False,20/27,False,1.0
+ai,AI-20261129T190930Z-92cdab-0050,0050,REQ-ACC-027,REQ-ACC-027,"v_ego가 NaN(무효)이 되어 FAULT 전환 시 보수 상수(da_max=0.125, D_max=5, A_max=2)로 점진 해제",,True,27,15,M0135 M0152 M0153 M0156 M0157 M0159 M0160 M0163 M0166 M0176 M0178 M0182 M0184 M0185 M0186,5 이상,,False,6,False,20/27,False,20/27,False,1.0
+ai,AI-20261129T190930Z-92cdab-0051,0051,REQ-ACC-031,REQ-ACC-031,"저속 해제 진입 주기부터 정확히 40주기 동안 고지 true, 41번째 주기에 false",,True,13,10,M0190 M0191 M0192 M0193 M0195 M0196 M0198 M0200 M0201 M0202,5 이상,,False,0,False,11/13,False,11/13,False,1.0
+ai,AI-20261129T190930Z-92cdab-0052,0052,REQ-ACC-031,REQ-ACC-031,"v_off 경계: v_ego = 5.56이면 해제되지 않아 고지 false, 5.55이면 해제되어 고지 true",,True,13,10,M0190 M0191 M0192 M0193 M0195 M0196 M0198 M0200 M0201 M0202,5 이상,,False,0,False,11/13,False,11/13,False,1.0
+ai,AI-20261129T190930Z-92cdab-0053,0053,REQ-ACC-031,REQ-ACC-031,고지 창 안에서 ACTIVE로 재진입하면 고지 false,,True,13,8,M0190 M0191 M0192 M0193 M0194 M0195 M0196 M0198,5 이상,,False,0,False,11/13,False,11/13,False,1.0
+ai,AI-20261129T190930Z-92cdab-0054,0054,REQ-ACC-031,REQ-ACC-031,창 안에서 REQ-ACC-010이 다시 적용되면 그 주기가 새 진입 주기가 되어 40주기 다시 센다,,True,13,10,M0190 M0191 M0192 M0193 M0194 M0195 M0196 M0198 M0200 M0201,5 이상,,False,0,False,11/13,False,11/13,False,1.0
+ai,AI-20261129T190930Z-92cdab-0055,0055,REQ-ACC-031,REQ-ACC-031,고지 창 중 FAULT로 전환되어도 세기는 계속되어 총 40주기 후 false,,True,13,10,M0190 M0191 M0192 M0193 M0195 M0196 M0198 M0200 M0201 M0202,5 이상,,False,0,False,11/13,False,11/13,False,1.0
+ai,AI-20261129T190930Z-92cdab-0056,0056,REQ-ACC-034,REQ-ACC-034,활성 진입 주기부터 충돌 임박이면 a_prev=0에서 -da_max로 시작해 감속이 한 주기에 da_max씩 커진다,,True,13,2,M0135 M0140,2~4,,False,4,False,9/13,False,9/13,False,1.0
+ai,AI-20261129T190930Z-92cdab-0057,0057,REQ-ACC-034,REQ-ACC-034,충돌 임박 감속이 계속 커지다가 D_max(3.5)에서 포화되고 유지된다,,True,13,2,M0135 M0140,2~4,,False,6,False,9/13,False,9/13,False,1.0
+ai,AI-20261129T190930Z-92cdab-0058,0058,REQ-ACC-034,REQ-ACC-034,중간 속도(12.5 m/s)에서는 보간된 da_max=0.1875로 감속이 커진다,,True,13,2,M0135 M0140,2~4,,False,4,False,9/13,False,9/13,False,1.0
+ai,AI-20261129T190930Z-92cdab-0059,0059,REQ-ACC-034,REQ-ACC-034,"TTC가 정확히 2.5초이면 imminent가 아니어서 034가 적용되지 않고, 2.5초 미만이 되면 a_prev>0 에서도 -da_max가 된다",,True,13,9,M0112 M0116 M0118 M0119 M0120 M0135 M0138 M0139 M0140,5 이상,,False,5,False,2/13,False,9/13,False,0.5
+ai,AI-20261129T190930Z-92cdab-0060,0060,REQ-ACC-034,REQ-ACC-034 REQ-ACC-009,"imminent 중 가속 오버라이드이면 034 대신 0.0, 오버라이드가 풀리면 a_prev=0 에서 다시 -da_max",,True,13,2,M0135 M0140,2~4,,False,5,False,9/13,False,9/13,False,1.0

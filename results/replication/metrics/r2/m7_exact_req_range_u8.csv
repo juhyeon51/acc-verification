@@ -1,0 +1,5 @@
+test_id,step,kind,out,expect,req,basis
+AI-20261129T185837Z-6beb31-0057,2,expect_last,target_accel,> 0,,주 req 034
+AI-20261129T185837Z-6beb31-0058,2,expect,target_accel,≥ -3.5,REQ-ACC-034,req 필드
+AI-20261129T185837Z-6beb31-0058,2,expect,target_accel,< -0.125,REQ-ACC-034,req 필드
+AI-20261129T185837Z-6beb31-0058,4,expect,target_accel,≥ -3.5,REQ-ACC-034,req 필드

@@ -1,0 +1,5097 @@
+{
+ "started": "2026-11-29T21:55:54+00:00",
+ "git": {
+  "head": "21ea48512e9c911aabf426b7104cc53c86cdb762",
+  "dirty_paths": [
+   "results/replication/metrics/",
+   "tools/replication/m7_u8.py",
+   "tools/replication/m8_u456.py",
+   "tools/replication/metrics.py",
+   "tools/replication/ref_u3.py",
+   "tools/replication/rep_common.py"
+  ]
+ },
+ "protocol": "docs/protocol-replication.md",
+ "runs": {
+  "R0": {
+   "run_id": "20261126T152900Z-856565",
+   "gates_dir": "results",
+   "gen_dir": "gen/runs/20261126T152900Z-856565"
+  },
+  "R1": {
+   "run_id": "20261129T184701Z-92bbf3",
+   "gates_dir": "results/replication/run-1",
+   "gen_dir": "gen/runs/20261129T184701Z-92bbf3"
+  },
+  "R2": {
+   "run_id": "20261129T185837Z-6beb31",
+   "gates_dir": "results/replication/run-2",
+   "gen_dir": "gen/runs/20261129T185837Z-6beb31"
+  },
+  "R3": {
+   "run_id": "20261129T190930Z-92cdab",
+   "gates_dir": "results/replication/run-3",
+   "gen_dir": "gen/runs/20261129T190930Z-92cdab"
+  }
+ },
+ "positive_control": [
+  {
+   "item": "M1: AI 점수 재계산 = results/summary.csv (12)",
+   "equal": true,
+   "value": "004 1.0, 005 0.9231, 007 1.0, 010 1.0, 011 1.0, 013 1.0, 016 0.8182, 023 n/a, 025 0.5, 027 0.7407, 031 0.8462, 034 1.0"
+  },
+  {
+   "item": "M3 = 7/11",
+   "equal": true,
+   "value": "7/11"
+  },
+  {
+   "item": "M4: U2 AI만 잡은 18개 모두 AI 검출",
+   "equal": true,
+   "value": "18/18"
+  },
+  {
+   "item": "M5: M0044·M0146 AI 미검출(protocol.md 7절)",
+   "equal": true,
+   "value": "M0044 False, M0146 False"
+  },
+  {
+   "item": "M6: E3 0, 원본 실패 1(0022)",
+   "equal": true,
+   "value": "E3 0, 원본 실패 ['AI-20261126T152900Z-856565-0022']"
+  },
+  {
+   "item": "M7: U8 재실행 verdicts.csv·model_vs_impl.csv = results/explore/u8",
+   "equal": true,
+   "value": ""
+  },
+  {
+   "item": "M7: U8 AI 오답 테스트 1·기준 0, 통과했지만 틀림 0, 모델≠구현 0, 표본 재현 245·8/8",
+   "equal": true,
+   "value": "오답 ['AI-20261126T152900Z-856565-0022'], 기준 오답 [], pbw 0, 불일치 0"
+  },
+  {
+   "item": "M8: U4 AI 94/120, 판정 불가 25; u4_density.csv = results/explore/u456",
+   "equal": true,
+   "value": "94/120, 판정 불가 25"
+  },
+  {
+   "item": "M9: 관문 ① AI fail 4·기준 3(protocol.md 7절), 판정 불가 5개 요구사항",
+   "equal": true,
+   "value": "AI 36/40, fail 4, 기준 fail 3"
+  },
+  {
+   "item": "M10: U5 AI 0개 1; u5_zero_kill.csv = results/explore/u456",
+   "equal": true,
+   "value": "1 ['AI-20261126T152900Z-856565-0025']"
+  },
+  {
+   "item": "참고 U3: 재계산 = results/explore/u3/equal_count.csv, U3 재실행 = 원본",
+   "equal": true,
+   "value": ""
+  },
+  {
+   "item": "참고 U3 R2: 재계산 = U3 실행 결과",
+   "equal": true,
+   "value": ""
+  },
+  {
+   "item": "참고 U3 R3: 재계산 = U3 실행 결과",
+   "equal": true,
+   "value": ""
+  }
+ ],
+ "metrics": {
+  "R0": {
+   "label": "R0",
+   "run_id": "20261126T152900Z-856565",
+   "ai_tests": 60,
+   "M1": [
+    {
+     "req_id": "REQ-ACC-004",
+     "mutants": 3,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "3",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "1",
+     "base_mutation_score_pilot": "0.3333",
+     "M2": ">",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-005",
+     "mutants": 13,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "12",
+     "ai_mutation_score": "0.9231",
+     "base_killed_pilot": "13",
+     "base_mutation_score_pilot": "1.0",
+     "M2": "<",
+     "recompute_from_mutants_csv": 0.9231,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-007",
+     "mutants": 2,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "2",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "0",
+     "base_mutation_score_pilot": "0.0",
+     "M2": ">",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-010",
+     "mutants": 4,
+     "ai_tests_passing_original": 7,
+     "ai_killed": "4",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "4",
+     "base_mutation_score_pilot": "1.0",
+     "M2": "=",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-011",
+     "mutants": 2,
+     "ai_tests_passing_original": 4,
+     "ai_killed": "2",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "2",
+     "base_mutation_score_pilot": "1.0",
+     "M2": "=",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-013",
+     "mutants": 7,
+     "ai_tests_passing_original": 8,
+     "ai_killed": "7",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "5",
+     "base_mutation_score_pilot": "0.7143",
+     "M2": ">",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-016",
+     "mutants": 11,
+     "ai_tests_passing_original": 7,
+     "ai_killed": "9",
+     "ai_mutation_score": "0.8182",
+     "base_killed_pilot": "6",
+     "base_mutation_score_pilot": "0.5455",
+     "M2": ">",
+     "recompute_from_mutants_csv": 0.8182,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-023",
+     "mutants": 0,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "0",
+     "ai_mutation_score": "",
+     "base_killed_pilot": "0",
+     "base_mutation_score_pilot": "",
+     "M2": "n/a",
+     "recompute_from_mutants_csv": null,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-025",
+     "mutants": 4,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "2",
+     "ai_mutation_score": "0.5",
+     "base_killed_pilot": "3",
+     "base_mutation_score_pilot": "0.75",
+     "M2": "<",
+     "recompute_from_mutants_csv": 0.5,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-027",
+     "mutants": 27,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "20",
+     "ai_mutation_score": "0.7407",
+     "base_killed_pilot": "16",
+     "base_mutation_score_pilot": "0.5926",
+     "M2": ">",
+     "recompute_from_mutants_csv": 0.7407,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-031",
+     "mutants": 13,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "11",
+     "ai_mutation_score": "0.8462",
+     "base_killed_pilot": "10",
+     "base_mutation_score_pilot": "0.7692",
+     "M2": ">",
+     "recompute_from_mutants_csv": 0.8462,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-034",
+     "mutants": 13,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "13",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "9",
+     "base_mutation_score_pilot": "0.6923",
+     "M2": ">",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    }
+   ],
+   "M2_counts": {
+    ">": 7,
+    "<": 2,
+    "=": 2,
+    "n/a": 1
+   },
+   "M3": [
+    {
+     "req_id": "REQ-ACC-004",
+     "mutants": 3,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-005",
+     "mutants": 13,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-007",
+     "mutants": 2,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-010",
+     "mutants": 4,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-011",
+     "mutants": 2,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-013",
+     "mutants": 7,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-016",
+     "mutants": 11,
+     "missed_by_base_and_ai": "M0087 M0088",
+     "all_killed": false,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-025",
+     "mutants": 4,
+     "missed_by_base_and_ai": "M0144",
+     "all_killed": false,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-027",
+     "mutants": 27,
+     "missed_by_base_and_ai": "M0154 M0161 M0162 M0164 M0165 M0177 M0179",
+     "all_killed": false,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-031",
+     "mutants": 13,
+     "missed_by_base_and_ai": "M0197 M0199",
+     "all_killed": false,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-034",
+     "mutants": 13,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    }
+   ],
+   "M3_value": "7/11",
+   "M4": [
+    {
+     "id": "M0012",
+     "targets": "REQ-ACC-004",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0001 0002 0003 0004 0005"
+    },
+    {
+     "id": "M0014",
+     "targets": "REQ-ACC-004",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0001 0002 0003 0004 0005"
+    },
+    {
+     "id": "M0022",
+     "targets": "REQ-ACC-013",
+     "status": "ran",
+     "tests_run_ai": "8",
+     "detected_by_ai": true,
+     "ai_killers": "0019 0026 0027 0028 0029 0030 0047 0048"
+    },
+    {
+     "id": "M0025",
+     "targets": "REQ-ACC-013",
+     "status": "ran",
+     "tests_run_ai": "8",
+     "detected_by_ai": true,
+     "ai_killers": "0019 0026 0027 0028 0029 0047 0048"
+    },
+    {
+     "id": "M0029",
+     "targets": "REQ-ACC-007",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0011 0012 0013 0014 0015"
+    },
+    {
+     "id": "M0030",
+     "targets": "REQ-ACC-007",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0011 0012 0013 0015"
+    },
+    {
+     "id": "M0089",
+     "targets": "REQ-ACC-016",
+     "status": "ran",
+     "tests_run_ai": "7",
+     "detected_by_ai": true,
+     "ai_killers": "0034"
+    },
+    {
+     "id": "M0090",
+     "targets": "REQ-ACC-016",
+     "status": "ran",
+     "tests_run_ai": "7",
+     "detected_by_ai": true,
+     "ai_killers": "0018 0019 0031 0032 0034"
+    },
+    {
+     "id": "M0091",
+     "targets": "REQ-ACC-016",
+     "status": "ran",
+     "tests_run_ai": "7",
+     "detected_by_ai": true,
+     "ai_killers": "0018 0019 0031 0032 0034"
+    },
+    {
+     "id": "M0113",
+     "targets": "REQ-ACC-012 REQ-ACC-022 REQ-ACC-033 REQ-ACC-034",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0058"
+    },
+    {
+     "id": "M0114",
+     "targets": "REQ-ACC-012 REQ-ACC-022 REQ-ACC-033 REQ-ACC-034",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0058"
+    },
+    {
+     "id": "M0115",
+     "targets": "REQ-ACC-012 REQ-ACC-022 REQ-ACC-033 REQ-ACC-034",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0058"
+    },
+    {
+     "id": "M0117",
+     "targets": "REQ-ACC-012 REQ-ACC-022 REQ-ACC-033 REQ-ACC-034",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0058"
+    },
+    {
+     "id": "M0151",
+     "targets": "REQ-ACC-026 REQ-ACC-027 REQ-ACC-028",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0046"
+    },
+    {
+     "id": "M0155",
+     "targets": "REQ-ACC-026 REQ-ACC-027 REQ-ACC-028",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0046"
+    },
+    {
+     "id": "M0158",
+     "targets": "REQ-ACC-026 REQ-ACC-027 REQ-ACC-028",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0046"
+    },
+    {
+     "id": "M0181",
+     "targets": "REQ-ACC-027",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0046 0049 0050"
+    },
+    {
+     "id": "M0202",
+     "targets": "REQ-ACC-031",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0051 0052 0054 0055"
+    }
+   ],
+   "M4_value": "18/18",
+   "M5": [
+    {
+     "id": "M0044",
+     "targets": "REQ-ACC-005",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": false,
+     "ai_killers": ""
+    },
+    {
+     "id": "M0146",
+     "targets": "REQ-ACC-025",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": false,
+     "ai_killers": ""
+    }
+   ],
+   "M6": {
+    "e3_invalid": 0,
+    "e3_unparsed_response": 0,
+    "missing": 0,
+    "e3_by_req": {},
+    "original_fail": [
+     "AI-20261126T152900Z-856565-0022"
+    ],
+    "original_fail_n": 1,
+    "generation_results_nonpass": [
+     "AI-20261126T152900Z-856565-0022"
+    ]
+   },
+   "M7": {
+    "ai_tests": 60,
+    "wrong_tests": [
+     "AI-20261126T152900Z-856565-0022"
+    ],
+    "wrong_tests_n": 1,
+    "wrong_entries": 1,
+    "wrong_cycles": 1,
+    "undecidable_tests": [],
+    "passed_but_wrong_cycles": 0,
+    "passed_but_wrong_entries": 0,
+    "exact_req_range_expect_entries_u8": 5,
+    "exact_req_range_expect_items_u6": 6,
+    "model_vs_impl_rows": 0,
+    "model_vs_impl_cycles": 0,
+    "cycles_compared": 1104,
+    "baseline_wrong_tests": [],
+    "impl_outcome_vs_this_run_gates_original_diff": [],
+    "phase1_opened_outputs": [],
+    "phase1_audit_hook_blocks_outputs": "R0: phase1.main as is",
+    "counts_entry_ai": {
+     "n": 362,
+     "정답": 361,
+     "느슨함": 51,
+     "통과했지만 틀림": 0,
+     "오답": 1
+    },
+    "counts_tests_ai": {
+     "n": 60,
+     "정답": 59,
+     "느슨함 포함": 22,
+     "오답": 1
+    }
+   },
+   "_m7_loose_exact": [
+    {
+     "test_id": "AI-20261126T152900Z-856565-0024",
+     "step": "2",
+     "kind": "expect_last",
+     "out": "target_accel",
+     "expect": "> 0.5",
+     "req": "REQ-ACC-022",
+     "basis": "req 필드"
+    },
+    {
+     "test_id": "AI-20261126T152900Z-856565-0049",
+     "step": "1",
+     "kind": "expect",
+     "out": "target_accel",
+     "expect": "∈ [-0.21, -0.2]",
+     "req": "",
+     "basis": "주 req 027"
+    },
+    {
+     "test_id": "AI-20261126T152900Z-856565-0050",
+     "step": "1",
+     "kind": "expect",
+     "out": "target_accel",
+     "expect": "∈ [-0.21, -0.2]",
+     "req": "",
+     "basis": "주 req 027"
+    },
+    {
+     "test_id": "AI-20261126T152900Z-856565-0056",
+     "step": "2",
+     "kind": "expect",
+     "out": "target_accel",
+     "expect": "< -0.125",
+     "req": "REQ-ACC-034",
+     "basis": "req 필드"
+    },
+    {
+     "test_id": "AI-20261126T152900Z-856565-0057",
+     "step": "2",
+     "kind": "expect",
+     "out": "target_accel",
+     "expect": "< 0",
+     "req": "REQ-ACC-034",
+     "basis": "req 필드"
+    }
+   ],
+   "_m7_u6_exact_range": [
+    {
+     "group": "ai",
+     "test_id": "AI-20261126T152900Z-856565-0022",
+     "short": "0022",
+     "primary_req": "REQ-ACC-011",
+     "step": "2",
+     "where": "expect",
+     "out": "target_accel",
+     "form": "in",
+     "op": "in",
+     "value": "[0.2, 0.25]",
+     "tol": "",
+     "req": "REQ-ACC-022",
+     "req_in_verifies": "True",
+     "is_range": "True",
+     "basis_req_field": "정확값 규정",
+     "basis_primary_req": "범위 규정",
+     "range_but_exact_req": "True",
+     "range_req_empty_primary_exact": "False",
+     "sample_range_flag": "False",
+     "flag": "AI-0022(원본 fail)",
+     "note": "a_cmd=0.4*(25-8.34), da_max=J_max*T, J_max=5-2.5*3.34/15"
+    },
+    {
+     "group": "ai",
+     "test_id": "AI-20261126T152900Z-856565-0024",
+     "short": "0024",
+     "primary_req": "REQ-ACC-011",
+     "step": "2",
+     "where": "expect_last",
+     "out": "target_accel",
+     "form": "gt",
+     "op": "gt",
+     "value": "0.5",
+     "tol": "",
+     "req": "REQ-ACC-022",
+     "req_in_verifies": "False",
+     "is_range": "True",
+     "basis_req_field": "정확값 규정",
+     "basis_primary_req": "범위 규정",
+     "range_but_exact_req": "True",
+     "range_req_empty_primary_exact": "False",
+     "sample_range_flag": "False",
+     "flag": "",
+     "note": ""
+    },
+    {
+     "group": "ai",
+     "test_id": "AI-20261126T152900Z-856565-0049",
+     "short": "0049",
+     "primary_req": "REQ-ACC-027",
+     "step": "1",
+     "where": "expect",
+     "out": "target_accel",
+     "form": "in",
+     "op": "in",
+     "value": "[-0.21, -0.2]",
+     "tol": "",
+     "req": "",
+     "req_in_verifies": "",
+     "is_range": "True",
+     "basis_req_field": "req 없음",
+     "basis_primary_req": "정확값 규정",
+     "range_but_exact_req": "False",
+     "range_req_empty_primary_exact": "True",
+     "sample_range_flag": "False",
+     "flag": "",
+     "note": ""
+    },
+    {
+     "group": "ai",
+     "test_id": "AI-20261126T152900Z-856565-0050",
+     "short": "0050",
+     "primary_req": "REQ-ACC-027",
+     "step": "1",
+     "where": "expect",
+     "out": "target_accel",
+     "form": "in",
+     "op": "in",
+     "value": "[-0.21, -0.2]",
+     "tol": "",
+     "req": "",
+     "req_in_verifies": "",
+     "is_range": "True",
+     "basis_req_field": "req 없음",
+     "basis_primary_req": "정확값 규정",
+     "range_but_exact_req": "False",
+     "range_req_empty_primary_exact": "True",
+     "sample_range_flag": "False",
+     "flag": "",
+     "note": ""
+    },
+    {
+     "group": "ai",
+     "test_id": "AI-20261126T152900Z-856565-0056",
+     "short": "0056",
+     "primary_req": "REQ-ACC-034",
+     "step": "2",
+     "where": "expect",
+     "out": "target_accel",
+     "form": "lt",
+     "op": "lt",
+     "value": "-0.125",
+     "tol": "",
+     "req": "REQ-ACC-034",
+     "req_in_verifies": "True",
+     "is_range": "True",
+     "basis_req_field": "정확값 규정",
+     "basis_primary_req": "정확값 규정",
+     "range_but_exact_req": "True",
+     "range_req_empty_primary_exact": "False",
+     "sample_range_flag": "True",
+     "flag": "",
+     "note": ""
+    },
+    {
+     "group": "ai",
+     "test_id": "AI-20261126T152900Z-856565-0057",
+     "short": "0057",
+     "primary_req": "REQ-ACC-034",
+     "step": "2",
+     "where": "expect",
+     "out": "target_accel",
+     "form": "lt",
+     "op": "lt",
+     "value": "0.0",
+     "tol": "",
+     "req": "REQ-ACC-034",
+     "req_in_verifies": "True",
+     "is_range": "True",
+     "basis_req_field": "정확값 규정",
+     "basis_primary_req": "정확값 규정",
+     "range_but_exact_req": "True",
+     "range_req_empty_primary_exact": "False",
+     "sample_range_flag": "False",
+     "flag": "",
+     "note": ""
+    }
+   ],
+   "M8": {
+    "num": 94,
+    "den": 120,
+    "ratio": 0.7833,
+    "scenarios_decidable": 35,
+    "scenarios_undecidable": 25,
+    "undecidable_by_status": {
+     "판정 불가(규칙 없음)": 25
+    },
+    "undecidable_by_req": {
+     "REQ-ACC-005": 5,
+     "REQ-ACC-010": 5,
+     "REQ-ACC-011": 5,
+     "REQ-ACC-023": 5,
+     "REQ-ACC-025": 5
+    },
+    "base_num_den": [
+     0,
+     96
+    ]
+   },
+   "M9": {
+    "pass": 36,
+    "fail": 4,
+    "decidable_rows": 40,
+    "rate": 0.9,
+    "undecidable_rows": 27,
+    "undecidable_reqs": [
+     "REQ-ACC-005",
+     "REQ-ACC-011",
+     "REQ-ACC-016",
+     "REQ-ACC-023",
+     "REQ-ACC-025"
+    ],
+    "undecidable_reqs_match_5": true,
+    "error_outcome_rows": 0,
+    "base_fail": 3
+   },
+   "_m9_fails": [
+    {
+     "test_id": "AI-20261126T152900Z-856565-0014",
+     "short": "0014",
+     "req_id": "REQ-ACC-007",
+     "title": "브레이크와 더 높은 우선순위 조건(OFF 버튼, 고장) 동시 성립 시 우선순위 적용",
+     "verifies": "REQ-ACC-007",
+     "tagged_functions": "rule_brake",
+     "hit_functions": "",
+     "remaining_lines": "1",
+     "scenario_outcome": "pass"
+    },
+    {
+     "test_id": "AI-20261126T152900Z-856565-0018",
+     "short": "0018",
+     "req_id": "REQ-ACC-010",
+     "title": "저속 해제 조건과 OFF 버튼이 동시에 성립하면 OFF가 우선",
+     "verifies": "REQ-ACC-010 REQ-ACC-016",
+     "tagged_functions": "rule_low_speed",
+     "hit_functions": "",
+     "remaining_lines": "1",
+     "scenario_outcome": "pass"
+    },
+    {
+     "test_id": "AI-20261126T152900Z-856565-0019",
+     "short": "0019",
+     "req_id": "REQ-ACC-010",
+     "title": "저속 해제 조건과 센서 고장이 동시에 성립하면 FAULT가 우선",
+     "verifies": "REQ-ACC-010 REQ-ACC-013 REQ-ACC-016",
+     "tagged_functions": "rule_low_speed",
+     "hit_functions": "",
+     "remaining_lines": "1",
+     "scenario_outcome": "pass"
+    },
+    {
+     "test_id": "AI-20261126T152900Z-856565-0030",
+     "short": "0030",
+     "req_id": "REQ-ACC-013",
+     "title": "STANDBY에서 고장 조건과 OFF 버튼이 동시에 있으면 OFF가 우선",
+     "verifies": "REQ-ACC-013",
+     "tagged_functions": "rule_fault",
+     "hit_functions": "",
+     "remaining_lines": "1",
+     "scenario_outcome": "pass"
+    }
+   ],
+   "M10": {
+    "zero_n": 1,
+    "categories": {
+     "2~4": 21,
+     "5 이상": 24,
+     "1": 8,
+     "제외(원본 통과 아님)": 1,
+     "0": 1,
+     "판정 불가(실행된 결함 주입 0)": 5
+    },
+    "zero": [
+     {
+      "test_id": "AI-20261126T152900Z-856565-0025",
+      "verifies": "REQ-ACC-011",
+      "title": "ACTIVE_FOLLOW 상태에서 v_ego ≤ v_low일 때도 target_accel ≤ 0",
+      "mutants_run": "2"
+     }
+    ]
+   },
+   "u456_checks": {
+    "trajectory_vs_gate2_original_outcome_mismatch": [],
+    "tests_run_mismatch": []
+   },
+   "ref_equiv": [
+    {
+     "req_id": "REQ-ACC-004",
+     "mutants_wo_equiv": 3,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 0.3333
+    },
+    {
+     "req_id": "REQ-ACC-005",
+     "mutants_wo_equiv": 13,
+     "ai_score_wo_equiv": 0.9231,
+     "base_score_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-007",
+     "mutants_wo_equiv": 2,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 0.0
+    },
+    {
+     "req_id": "REQ-ACC-010",
+     "mutants_wo_equiv": 4,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-011",
+     "mutants_wo_equiv": 2,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-013",
+     "mutants_wo_equiv": 7,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 0.7143
+    },
+    {
+     "req_id": "REQ-ACC-016",
+     "mutants_wo_equiv": 11,
+     "ai_score_wo_equiv": 0.8182,
+     "base_score_wo_equiv": 0.5455
+    },
+    {
+     "req_id": "REQ-ACC-023",
+     "mutants_wo_equiv": 0,
+     "ai_score_wo_equiv": null,
+     "base_score_wo_equiv": null
+    },
+    {
+     "req_id": "REQ-ACC-025",
+     "mutants_wo_equiv": 4,
+     "ai_score_wo_equiv": 0.5,
+     "base_score_wo_equiv": 0.75
+    },
+    {
+     "req_id": "REQ-ACC-027",
+     "mutants_wo_equiv": 21,
+     "ai_score_wo_equiv": 0.9524,
+     "base_score_wo_equiv": 0.7619
+    },
+    {
+     "req_id": "REQ-ACC-031",
+     "mutants_wo_equiv": 11,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 0.9091
+    },
+    {
+     "req_id": "REQ-ACC-034",
+     "mutants_wo_equiv": 13,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 0.6923
+    }
+   ],
+   "ref_u3": [
+    {
+     "req_id": "REQ-ACC-004",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 3,
+     "base_score": 0.3333,
+     "ai_min": 1.0,
+     "ai_mean": 1.0,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 1.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 3,
+     "base_score_wo_equiv": 0.3333,
+     "ai_mean_wo_equiv": 1.0,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-004",
+     "set": "B",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 3,
+     "base_score": 0.3333,
+     "ai_min": 1.0,
+     "ai_mean": 1.0,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 1.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 3,
+     "base_score_wo_equiv": 0.3333,
+     "ai_mean_wo_equiv": 1.0,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-005",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 13,
+     "base_score": 1.0,
+     "ai_min": 0.9231,
+     "ai_mean": 0.9231,
+     "ai_max": 0.9231,
+     "ai_ge_base": 0.0,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 13,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.9231,
+     "ai_ge_base_wo_equiv": 0.0
+    },
+    {
+     "req_id": "REQ-ACC-005",
+     "set": "B",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 13,
+     "base_score": 1.0,
+     "ai_min": 0.9231,
+     "ai_mean": 0.9231,
+     "ai_max": 0.9231,
+     "ai_ge_base": 0.0,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 13,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.9231,
+     "ai_ge_base_wo_equiv": 0.0
+    },
+    {
+     "req_id": "REQ-ACC-007",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 2,
+     "base_score": 0.0,
+     "ai_min": 1.0,
+     "ai_mean": 1.0,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 1.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 2,
+     "base_score_wo_equiv": 0.0,
+     "ai_mean_wo_equiv": 1.0,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-007",
+     "set": "B",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 2,
+     "base_score": 0.0,
+     "ai_min": 1.0,
+     "ai_mean": 1.0,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 1.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 2,
+     "base_score_wo_equiv": 0.0,
+     "ai_mean_wo_equiv": 1.0,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-010",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 4,
+     "base_score": 1.0,
+     "ai_min": 0.75,
+     "ai_mean": 0.9,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.6,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 4,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.9,
+     "ai_ge_base_wo_equiv": 0.6
+    },
+    {
+     "req_id": "REQ-ACC-010",
+     "set": "B",
+     "k": 3,
+     "pool": 7,
+     "combinations": 35,
+     "mutants": 4,
+     "base_score": 1.0,
+     "ai_min": 0.5,
+     "ai_mean": 0.85,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.4286,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 4,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.85,
+     "ai_ge_base_wo_equiv": 0.4286
+    },
+    {
+     "req_id": "REQ-ACC-011",
+     "set": "A",
+     "k": 3,
+     "pool": 4,
+     "combinations": 4,
+     "mutants": 2,
+     "base_score": 1.0,
+     "ai_min": 0.5,
+     "ai_mean": 0.875,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.75,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 2,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.875,
+     "ai_ge_base_wo_equiv": 0.75
+    },
+    {
+     "req_id": "REQ-ACC-011",
+     "set": "B",
+     "k": 3,
+     "pool": 4,
+     "combinations": 4,
+     "mutants": 2,
+     "base_score": 1.0,
+     "ai_min": 0.5,
+     "ai_mean": 0.875,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.75,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 2,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.875,
+     "ai_ge_base_wo_equiv": 0.75
+    },
+    {
+     "req_id": "REQ-ACC-013",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 7,
+     "base_score": 0.7143,
+     "ai_min": 0.5714,
+     "ai_mean": 0.8286,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.9,
+     "ai_gt_base": 0.6,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 7,
+     "base_score_wo_equiv": 0.7143,
+     "ai_mean_wo_equiv": 0.8286,
+     "ai_ge_base_wo_equiv": 0.9
+    },
+    {
+     "req_id": "REQ-ACC-013",
+     "set": "B",
+     "k": 3,
+     "pool": 8,
+     "combinations": 56,
+     "mutants": 7,
+     "base_score": 0.7143,
+     "ai_min": 0.5714,
+     "ai_mean": 0.824,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.9643,
+     "ai_gt_base": 0.6607,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 7,
+     "base_score_wo_equiv": 0.7143,
+     "ai_mean_wo_equiv": 0.824,
+     "ai_ge_base_wo_equiv": 0.9643
+    },
+    {
+     "req_id": "REQ-ACC-016",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 11,
+     "base_score": 0.5455,
+     "ai_min": 0.6364,
+     "ai_mean": 0.7273,
+     "ai_max": 0.8182,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 1.0,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 11,
+     "base_score_wo_equiv": 0.5455,
+     "ai_mean_wo_equiv": 0.7273,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-016",
+     "set": "B",
+     "k": 3,
+     "pool": 7,
+     "combinations": 35,
+     "mutants": 11,
+     "base_score": 0.5455,
+     "ai_min": 0.5455,
+     "ai_mean": 0.7195,
+     "ai_max": 0.8182,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.9714,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 11,
+     "base_score_wo_equiv": 0.5455,
+     "ai_mean_wo_equiv": 0.7195,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-023",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 0,
+     "base_score": null,
+     "ai_min": null,
+     "ai_mean": null,
+     "ai_max": null,
+     "ai_ge_base": null,
+     "ai_gt_base": null,
+     "merged_all_ratio": null,
+     "mutants_wo_equiv": 0,
+     "base_score_wo_equiv": null,
+     "ai_mean_wo_equiv": null,
+     "ai_ge_base_wo_equiv": null
+    },
+    {
+     "req_id": "REQ-ACC-023",
+     "set": "B",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 0,
+     "base_score": null,
+     "ai_min": null,
+     "ai_mean": null,
+     "ai_max": null,
+     "ai_ge_base": null,
+     "ai_gt_base": null,
+     "merged_all_ratio": null,
+     "mutants_wo_equiv": 0,
+     "base_score_wo_equiv": null,
+     "ai_mean_wo_equiv": null,
+     "ai_ge_base_wo_equiv": null
+    },
+    {
+     "req_id": "REQ-ACC-025",
+     "set": "A",
+     "k": 4,
+     "pool": 5,
+     "combinations": 5,
+     "mutants": 4,
+     "base_score": 0.75,
+     "ai_min": 0.25,
+     "ai_mean": 0.45,
+     "ai_max": 0.5,
+     "ai_ge_base": 0.0,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 4,
+     "base_score_wo_equiv": 0.75,
+     "ai_mean_wo_equiv": 0.45,
+     "ai_ge_base_wo_equiv": 0.0
+    },
+    {
+     "req_id": "REQ-ACC-025",
+     "set": "B",
+     "k": 4,
+     "pool": 5,
+     "combinations": 5,
+     "mutants": 4,
+     "base_score": 0.75,
+     "ai_min": 0.25,
+     "ai_mean": 0.45,
+     "ai_max": 0.5,
+     "ai_ge_base": 0.0,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 4,
+     "base_score_wo_equiv": 0.75,
+     "ai_mean_wo_equiv": 0.45,
+     "ai_ge_base_wo_equiv": 0.0
+    },
+    {
+     "req_id": "REQ-ACC-027",
+     "set": "A",
+     "k": 4,
+     "pool": 5,
+     "combinations": 5,
+     "mutants": 27,
+     "base_score": 0.5926,
+     "ai_min": 0.6296,
+     "ai_mean": 0.7111,
+     "ai_max": 0.7407,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 1.0,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 21,
+     "base_score_wo_equiv": 0.7619,
+     "ai_mean_wo_equiv": 0.9143,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-027",
+     "set": "B",
+     "k": 4,
+     "pool": 5,
+     "combinations": 5,
+     "mutants": 27,
+     "base_score": 0.5926,
+     "ai_min": 0.6296,
+     "ai_mean": 0.7111,
+     "ai_max": 0.7407,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 1.0,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 21,
+     "base_score_wo_equiv": 0.7619,
+     "ai_mean_wo_equiv": 0.9143,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-031",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 13,
+     "base_score": 0.7692,
+     "ai_min": 0.7692,
+     "ai_mean": 0.8385,
+     "ai_max": 0.8462,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.9,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 11,
+     "base_score_wo_equiv": 0.9091,
+     "ai_mean_wo_equiv": 0.9909,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-031",
+     "set": "B",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 13,
+     "base_score": 0.7692,
+     "ai_min": 0.7692,
+     "ai_mean": 0.8385,
+     "ai_max": 0.8462,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.9,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 11,
+     "base_score_wo_equiv": 0.9091,
+     "ai_mean_wo_equiv": 0.9909,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-034",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 13,
+     "base_score": 0.6923,
+     "ai_min": 0.1538,
+     "ai_mean": 0.6615,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.6,
+     "ai_gt_base": 0.6,
+     "merged_all_ratio": 0.6,
+     "mutants_wo_equiv": 13,
+     "base_score_wo_equiv": 0.6923,
+     "ai_mean_wo_equiv": 0.6615,
+     "ai_ge_base_wo_equiv": 0.6
+    },
+    {
+     "req_id": "REQ-ACC-034",
+     "set": "B",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 13,
+     "base_score": 0.6923,
+     "ai_min": 0.1538,
+     "ai_mean": 0.6615,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.6,
+     "ai_gt_base": 0.6,
+     "merged_all_ratio": 0.6,
+     "mutants_wo_equiv": 13,
+     "base_score_wo_equiv": 0.6923,
+     "ai_mean_wo_equiv": 0.6615,
+     "ai_ge_base_wo_equiv": 0.6
+    }
+   ],
+   "H5_errors": [
+    "AI-20261126T152900Z-856565-0022"
+   ],
+   "H5_errors_n": 1
+  },
+  "R1": {
+   "label": "R1",
+   "run_id": "20261129T184701Z-92bbf3",
+   "ai_tests": 55,
+   "M1": [
+    {
+     "req_id": "REQ-ACC-004",
+     "mutants": 3,
+     "ai_tests_passing_original": 6,
+     "ai_killed": "3",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "1",
+     "base_mutation_score_pilot": "0.3333",
+     "M2": ">",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-005",
+     "mutants": 13,
+     "ai_tests_passing_original": 6,
+     "ai_killed": "12",
+     "ai_mutation_score": "0.9231",
+     "base_killed_pilot": "13",
+     "base_mutation_score_pilot": "1.0",
+     "M2": "<",
+     "recompute_from_mutants_csv": 0.9231,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-007",
+     "mutants": 2,
+     "ai_tests_passing_original": 6,
+     "ai_killed": "2",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "0",
+     "base_mutation_score_pilot": "0.0",
+     "M2": ">",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-010",
+     "mutants": 4,
+     "ai_tests_passing_original": 7,
+     "ai_killed": "4",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "4",
+     "base_mutation_score_pilot": "1.0",
+     "M2": "=",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-011",
+     "mutants": 2,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "2",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "2",
+     "base_mutation_score_pilot": "1.0",
+     "M2": "=",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-013",
+     "mutants": 7,
+     "ai_tests_passing_original": 6,
+     "ai_killed": "7",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "5",
+     "base_mutation_score_pilot": "0.7143",
+     "M2": ">",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-016",
+     "mutants": 11,
+     "ai_tests_passing_original": 8,
+     "ai_killed": "9",
+     "ai_mutation_score": "0.8182",
+     "base_killed_pilot": "6",
+     "base_mutation_score_pilot": "0.5455",
+     "M2": ">",
+     "recompute_from_mutants_csv": 0.8182,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-023",
+     "mutants": 0,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "0",
+     "ai_mutation_score": "",
+     "base_killed_pilot": "0",
+     "base_mutation_score_pilot": "",
+     "M2": "n/a",
+     "recompute_from_mutants_csv": null,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-025",
+     "mutants": 4,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "2",
+     "ai_mutation_score": "0.5",
+     "base_killed_pilot": "3",
+     "base_mutation_score_pilot": "0.75",
+     "M2": "<",
+     "recompute_from_mutants_csv": 0.5,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-027",
+     "mutants": 27,
+     "ai_tests_passing_original": 0,
+     "ai_killed": "",
+     "ai_mutation_score": "",
+     "base_killed_pilot": "16",
+     "base_mutation_score_pilot": "0.5926",
+     "M2": "n/a",
+     "recompute_from_mutants_csv": null,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-031",
+     "mutants": 13,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "11",
+     "ai_mutation_score": "0.8462",
+     "base_killed_pilot": "10",
+     "base_mutation_score_pilot": "0.7692",
+     "M2": ">",
+     "recompute_from_mutants_csv": 0.8462,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-034",
+     "mutants": 13,
+     "ai_tests_passing_original": 6,
+     "ai_killed": "12",
+     "ai_mutation_score": "0.9231",
+     "base_killed_pilot": "9",
+     "base_mutation_score_pilot": "0.6923",
+     "M2": ">",
+     "recompute_from_mutants_csv": 0.9231,
+     "recompute_equal": true
+    }
+   ],
+   "M2_counts": {
+    ">": 6,
+    "<": 2,
+    "=": 2,
+    "n/a": 2
+   },
+   "M3": [
+    {
+     "req_id": "REQ-ACC-004",
+     "mutants": 3,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-005",
+     "mutants": 13,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-007",
+     "mutants": 2,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-010",
+     "mutants": 4,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-011",
+     "mutants": 2,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-013",
+     "mutants": 7,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-016",
+     "mutants": 11,
+     "missed_by_base_and_ai": "M0087 M0088",
+     "all_killed": false,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-025",
+     "mutants": 4,
+     "missed_by_base_and_ai": "M0144",
+     "all_killed": false,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-027",
+     "mutants": 27,
+     "missed_by_base_and_ai": "M0151 M0154 M0155 M0158 M0161 M0162 M0164 M0165 M0177 M0179 M0181",
+     "all_killed": false,
+     "ai_na_base_only": true
+    },
+    {
+     "req_id": "REQ-ACC-031",
+     "mutants": 13,
+     "missed_by_base_and_ai": "M0197 M0199",
+     "all_killed": false,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-034",
+     "mutants": 13,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    }
+   ],
+   "M3_value": "7/11",
+   "M4": [
+    {
+     "id": "M0012",
+     "targets": "REQ-ACC-004",
+     "status": "ran",
+     "tests_run_ai": "6",
+     "detected_by_ai": true,
+     "ai_killers": "0001 0002 0003 0004 0005 0031"
+    },
+    {
+     "id": "M0014",
+     "targets": "REQ-ACC-004",
+     "status": "ran",
+     "tests_run_ai": "6",
+     "detected_by_ai": true,
+     "ai_killers": "0001 0002 0003 0004 0005 0031"
+    },
+    {
+     "id": "M0022",
+     "targets": "REQ-ACC-013",
+     "status": "ran",
+     "tests_run_ai": "6",
+     "detected_by_ai": true,
+     "ai_killers": "0026 0027 0028 0029 0030 0032"
+    },
+    {
+     "id": "M0025",
+     "targets": "REQ-ACC-013",
+     "status": "ran",
+     "tests_run_ai": "6",
+     "detected_by_ai": true,
+     "ai_killers": "0026 0027 0028 0029 0030 0032"
+    },
+    {
+     "id": "M0029",
+     "targets": "REQ-ACC-007",
+     "status": "ran",
+     "tests_run_ai": "6",
+     "detected_by_ai": true,
+     "ai_killers": "0011 0012 0013 0014 0015 0033"
+    },
+    {
+     "id": "M0030",
+     "targets": "REQ-ACC-007",
+     "status": "ran",
+     "tests_run_ai": "6",
+     "detected_by_ai": true,
+     "ai_killers": "0011 0012 0013 0014 0015"
+    },
+    {
+     "id": "M0089",
+     "targets": "REQ-ACC-016",
+     "status": "ran",
+     "tests_run_ai": "8",
+     "detected_by_ai": true,
+     "ai_killers": "0034"
+    },
+    {
+     "id": "M0090",
+     "targets": "REQ-ACC-016",
+     "status": "ran",
+     "tests_run_ai": "8",
+     "detected_by_ai": true,
+     "ai_killers": "0014 0015 0020 0031 0032 0033 0034 0035"
+    },
+    {
+     "id": "M0091",
+     "targets": "REQ-ACC-016",
+     "status": "ran",
+     "tests_run_ai": "8",
+     "detected_by_ai": true,
+     "ai_killers": "0014 0015 0020 0031 0032 0033 0034 0035"
+    },
+    {
+     "id": "M0113",
+     "targets": "REQ-ACC-012 REQ-ACC-022 REQ-ACC-033 REQ-ACC-034",
+     "status": "ran",
+     "tests_run_ai": "6",
+     "detected_by_ai": true,
+     "ai_killers": "0044"
+    },
+    {
+     "id": "M0114",
+     "targets": "REQ-ACC-012 REQ-ACC-022 REQ-ACC-033 REQ-ACC-034",
+     "status": "ran",
+     "tests_run_ai": "6",
+     "detected_by_ai": true,
+     "ai_killers": "0044"
+    },
+    {
+     "id": "M0115",
+     "targets": "REQ-ACC-012 REQ-ACC-022 REQ-ACC-033 REQ-ACC-034",
+     "status": "ran",
+     "tests_run_ai": "6",
+     "detected_by_ai": true,
+     "ai_killers": "0044"
+    },
+    {
+     "id": "M0117",
+     "targets": "REQ-ACC-012 REQ-ACC-022 REQ-ACC-033 REQ-ACC-034",
+     "status": "ran",
+     "tests_run_ai": "6",
+     "detected_by_ai": true,
+     "ai_killers": "0044"
+    },
+    {
+     "id": "M0151",
+     "targets": "REQ-ACC-026 REQ-ACC-027 REQ-ACC-028",
+     "status": "ran",
+     "tests_run_ai": "0",
+     "detected_by_ai": false,
+     "ai_killers": ""
+    },
+    {
+     "id": "M0155",
+     "targets": "REQ-ACC-026 REQ-ACC-027 REQ-ACC-028",
+     "status": "ran",
+     "tests_run_ai": "0",
+     "detected_by_ai": false,
+     "ai_killers": ""
+    },
+    {
+     "id": "M0158",
+     "targets": "REQ-ACC-026 REQ-ACC-027 REQ-ACC-028",
+     "status": "ran",
+     "tests_run_ai": "0",
+     "detected_by_ai": false,
+     "ai_killers": ""
+    },
+    {
+     "id": "M0181",
+     "targets": "REQ-ACC-027",
+     "status": "ran",
+     "tests_run_ai": "0",
+     "detected_by_ai": false,
+     "ai_killers": ""
+    },
+    {
+     "id": "M0202",
+     "targets": "REQ-ACC-031",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0046 0047 0048 0049 0050"
+    }
+   ],
+   "M4_value": "14/18",
+   "M5": [
+    {
+     "id": "M0044",
+     "targets": "REQ-ACC-005",
+     "status": "ran",
+     "tests_run_ai": "6",
+     "detected_by_ai": false,
+     "ai_killers": ""
+    },
+    {
+     "id": "M0146",
+     "targets": "REQ-ACC-025",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": false,
+     "ai_killers": ""
+    }
+   ],
+   "M6": {
+    "e3_invalid": 5,
+    "e3_unparsed_response": 0,
+    "missing": 0,
+    "e3_by_req": {
+     "REQ-ACC-027": 5
+    },
+    "original_fail": [],
+    "original_fail_n": 0,
+    "generation_results_nonpass": []
+   },
+   "M7": {
+    "ai_tests": 55,
+    "wrong_tests": [],
+    "wrong_tests_n": 0,
+    "wrong_entries": 0,
+    "wrong_cycles": 0,
+    "undecidable_tests": [],
+    "passed_but_wrong_cycles": 0,
+    "passed_but_wrong_entries": 0,
+    "exact_req_range_expect_entries_u8": 2,
+    "exact_req_range_expect_items_u6": 2,
+    "model_vs_impl_rows": 0,
+    "model_vs_impl_cycles": 0,
+    "cycles_compared": 1142,
+    "baseline_wrong_tests": [],
+    "impl_outcome_vs_this_run_gates_original_diff": [],
+    "phase1_opened_outputs": [],
+    "phase1_audit_hook_blocks_outputs": true,
+    "counts_entry_ai": {
+     "n": 325,
+     "정답": 325,
+     "느슨함": 66,
+     "통과했지만 틀림": 0
+    },
+    "counts_tests_ai": {
+     "n": 55,
+     "정답": 55,
+     "느슨함 포함": 22
+    }
+   },
+   "_m7_loose_exact": [
+    {
+     "test_id": "AI-20261129T184701Z-92bbf3-0022",
+     "step": "1",
+     "kind": "expect",
+     "out": "target_accel",
+     "expect": "> 0",
+     "req": "REQ-ACC-022",
+     "basis": "req 필드"
+    },
+    {
+     "test_id": "AI-20261129T184701Z-92bbf3-0053",
+     "step": "2",
+     "kind": "expect_last",
+     "out": "target_accel",
+     "expect": "> 0",
+     "req": "",
+     "basis": "주 req 034"
+    }
+   ],
+   "_m7_u6_exact_range": [
+    {
+     "group": "ai",
+     "test_id": "AI-20261129T184701Z-92bbf3-0022",
+     "short": "0022",
+     "primary_req": "REQ-ACC-011",
+     "step": "1",
+     "where": "expect",
+     "out": "target_accel",
+     "form": "gt",
+     "op": "gt",
+     "value": "0.0",
+     "tol": "",
+     "req": "REQ-ACC-022",
+     "req_in_verifies": "False",
+     "is_range": "True",
+     "basis_req_field": "정확값 규정",
+     "basis_primary_req": "범위 규정",
+     "range_but_exact_req": "True",
+     "range_req_empty_primary_exact": "False",
+     "sample_range_flag": "False",
+     "flag": "",
+     "note": ""
+    },
+    {
+     "group": "ai",
+     "test_id": "AI-20261129T184701Z-92bbf3-0053",
+     "short": "0053",
+     "primary_req": "REQ-ACC-034",
+     "step": "2",
+     "where": "expect_last",
+     "out": "target_accel",
+     "form": "gt",
+     "op": "gt",
+     "value": "0.0",
+     "tol": "",
+     "req": "",
+     "req_in_verifies": "",
+     "is_range": "True",
+     "basis_req_field": "req 없음",
+     "basis_primary_req": "정확값 규정",
+     "range_but_exact_req": "False",
+     "range_req_empty_primary_exact": "True",
+     "sample_range_flag": "False",
+     "flag": "",
+     "note": ""
+    }
+   ],
+   "M8": {
+    "num": 99,
+    "den": 99,
+    "ratio": 1.0,
+    "scenarios_decidable": 29,
+    "scenarios_undecidable": 26,
+    "undecidable_by_status": {
+     "판정 불가(규칙 없음)": 25,
+     "판정 불가(사건 전 주기 0)": 1
+    },
+    "undecidable_by_req": {
+     "REQ-ACC-005": 5,
+     "REQ-ACC-010": 5,
+     "REQ-ACC-011": 5,
+     "REQ-ACC-016": 1,
+     "REQ-ACC-023": 5,
+     "REQ-ACC-025": 5
+    },
+    "base_num_den": [
+     0,
+     96
+    ]
+   },
+   "M9": {
+    "pass": 30,
+    "fail": 6,
+    "decidable_rows": 36,
+    "rate": 0.8333,
+    "undecidable_rows": 29,
+    "undecidable_reqs": [
+     "REQ-ACC-005",
+     "REQ-ACC-011",
+     "REQ-ACC-016",
+     "REQ-ACC-023",
+     "REQ-ACC-025"
+    ],
+    "undecidable_reqs_match_5": true,
+    "error_outcome_rows": 0,
+    "base_fail": 3
+   },
+   "_m9_fails": [
+    {
+     "test_id": "AI-20261129T184701Z-92bbf3-0014",
+     "short": "0014",
+     "req_id": "REQ-ACC-007",
+     "title": "브레이크와 고장 조건이 같은 주기에 성립하면 FAULT가 우선",
+     "verifies": "REQ-ACC-007 REQ-ACC-016",
+     "tagged_functions": "rule_brake",
+     "hit_functions": "",
+     "remaining_lines": "1",
+     "scenario_outcome": "pass"
+    },
+    {
+     "test_id": "AI-20261129T184701Z-92bbf3-0015",
+     "short": "0015",
+     "req_id": "REQ-ACC-007",
+     "title": "브레이크와 OFF 버튼이 같은 주기에 성립하면 OFF가 우선",
+     "verifies": "REQ-ACC-007 REQ-ACC-016",
+     "tagged_functions": "rule_brake",
+     "hit_functions": "",
+     "remaining_lines": "1",
+     "scenario_outcome": "pass"
+    },
+    {
+     "test_id": "AI-20261129T184701Z-92bbf3-0017",
+     "short": "0017",
+     "req_id": "REQ-ACC-010",
+     "title": "ACTIVE에서 v_ego가 v_off와 같거나(5.56) 그보다 크면(5.57) 전환하지 않고 ACTIVE 유지",
+     "verifies": "REQ-ACC-010",
+     "tagged_functions": "rule_low_speed",
+     "hit_functions": "",
+     "remaining_lines": "1",
+     "scenario_outcome": "pass"
+    },
+    {
+     "test_id": "AI-20261129T184701Z-92bbf3-0020",
+     "short": "0020",
+     "req_id": "REQ-ACC-010",
+     "title": "저속 해제와 고장 조건이 동시에 성립하면 고장이 우선하여 FAULT",
+     "verifies": "REQ-ACC-010 REQ-ACC-016",
+     "tagged_functions": "rule_low_speed",
+     "hit_functions": "",
+     "remaining_lines": "1",
+     "scenario_outcome": "pass"
+    },
+    {
+     "test_id": "AI-20261129T184701Z-92bbf3-0030",
+     "short": "0030",
+     "req_id": "REQ-ACC-013",
+     "title": "ACTIVE에서 고장 조건과 OFF 버튼이 동시에 성립하면 OFF가 우선",
+     "verifies": "REQ-ACC-013",
+     "tagged_functions": "rule_fault",
+     "hit_functions": "",
+     "remaining_lines": "1",
+     "scenario_outcome": "pass"
+    },
+    {
+     "test_id": "AI-20261129T184701Z-92bbf3-0033",
+     "short": "0033",
+     "req_id": "REQ-ACC-010",
+     "title": "ACTIVE에서 브레이크·CANCEL이 저속 해제보다 우선하면 자동 비활성화 고지가 나오지 않는다",
+     "verifies": "REQ-ACC-016 REQ-ACC-007 REQ-ACC-008 REQ-ACC-010",
+     "tagged_functions": "rule_low_speed",
+     "hit_functions": "",
+     "remaining_lines": "1",
+     "scenario_outcome": "pass"
+    }
+   ],
+   "M10": {
+    "zero_n": 0,
+    "categories": {
+     "2~4": 20,
+     "5 이상": 23,
+     "1": 7,
+     "판정 불가(실행된 결함 주입 0)": 5
+    },
+    "zero": []
+   },
+   "u456_checks": {
+    "trajectory_vs_gate2_original_outcome_mismatch": [],
+    "tests_run_mismatch": []
+   },
+   "ref_equiv": [
+    {
+     "req_id": "REQ-ACC-004",
+     "mutants_wo_equiv": 3,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 0.3333
+    },
+    {
+     "req_id": "REQ-ACC-005",
+     "mutants_wo_equiv": 13,
+     "ai_score_wo_equiv": 0.9231,
+     "base_score_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-007",
+     "mutants_wo_equiv": 2,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 0.0
+    },
+    {
+     "req_id": "REQ-ACC-010",
+     "mutants_wo_equiv": 4,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-011",
+     "mutants_wo_equiv": 2,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-013",
+     "mutants_wo_equiv": 7,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 0.7143
+    },
+    {
+     "req_id": "REQ-ACC-016",
+     "mutants_wo_equiv": 11,
+     "ai_score_wo_equiv": 0.8182,
+     "base_score_wo_equiv": 0.5455
+    },
+    {
+     "req_id": "REQ-ACC-023",
+     "mutants_wo_equiv": 0,
+     "ai_score_wo_equiv": null,
+     "base_score_wo_equiv": null
+    },
+    {
+     "req_id": "REQ-ACC-025",
+     "mutants_wo_equiv": 4,
+     "ai_score_wo_equiv": 0.5,
+     "base_score_wo_equiv": 0.75
+    },
+    {
+     "req_id": "REQ-ACC-027",
+     "mutants_wo_equiv": 21,
+     "ai_score_wo_equiv": null,
+     "base_score_wo_equiv": 0.7619
+    },
+    {
+     "req_id": "REQ-ACC-031",
+     "mutants_wo_equiv": 11,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 0.9091
+    },
+    {
+     "req_id": "REQ-ACC-034",
+     "mutants_wo_equiv": 13,
+     "ai_score_wo_equiv": 0.9231,
+     "base_score_wo_equiv": 0.6923
+    }
+   ],
+   "ref_u3": [
+    {
+     "req_id": "REQ-ACC-004",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 3,
+     "base_score": 0.3333,
+     "ai_min": 1.0,
+     "ai_mean": 1.0,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 1.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 3,
+     "base_score_wo_equiv": 0.3333,
+     "ai_mean_wo_equiv": 1.0,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-004",
+     "set": "B",
+     "k": 3,
+     "pool": 6,
+     "combinations": 20,
+     "mutants": 3,
+     "base_score": 0.3333,
+     "ai_min": 1.0,
+     "ai_mean": 1.0,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 1.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 3,
+     "base_score_wo_equiv": 0.3333,
+     "ai_mean_wo_equiv": 1.0,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-005",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 13,
+     "base_score": 1.0,
+     "ai_min": 0.9231,
+     "ai_mean": 0.9231,
+     "ai_max": 0.9231,
+     "ai_ge_base": 0.0,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 13,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.9231,
+     "ai_ge_base_wo_equiv": 0.0
+    },
+    {
+     "req_id": "REQ-ACC-005",
+     "set": "B",
+     "k": 3,
+     "pool": 6,
+     "combinations": 20,
+     "mutants": 13,
+     "base_score": 1.0,
+     "ai_min": 0.9231,
+     "ai_mean": 0.9231,
+     "ai_max": 0.9231,
+     "ai_ge_base": 0.0,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 13,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.9231,
+     "ai_ge_base_wo_equiv": 0.0
+    },
+    {
+     "req_id": "REQ-ACC-007",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 2,
+     "base_score": 0.0,
+     "ai_min": 1.0,
+     "ai_mean": 1.0,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 1.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 2,
+     "base_score_wo_equiv": 0.0,
+     "ai_mean_wo_equiv": 1.0,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-007",
+     "set": "B",
+     "k": 3,
+     "pool": 6,
+     "combinations": 20,
+     "mutants": 2,
+     "base_score": 0.0,
+     "ai_min": 1.0,
+     "ai_mean": 1.0,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 1.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 2,
+     "base_score_wo_equiv": 0.0,
+     "ai_mean_wo_equiv": 1.0,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-010",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 4,
+     "base_score": 1.0,
+     "ai_min": 0.75,
+     "ai_mean": 0.9,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.6,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 4,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.9,
+     "ai_ge_base_wo_equiv": 0.6
+    },
+    {
+     "req_id": "REQ-ACC-010",
+     "set": "B",
+     "k": 3,
+     "pool": 7,
+     "combinations": 35,
+     "mutants": 4,
+     "base_score": 1.0,
+     "ai_min": 0.5,
+     "ai_mean": 0.9214,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.7143,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 4,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.9214,
+     "ai_ge_base_wo_equiv": 0.7143
+    },
+    {
+     "req_id": "REQ-ACC-011",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 2,
+     "base_score": 1.0,
+     "ai_min": 0.5,
+     "ai_mean": 0.95,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.9,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 2,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.95,
+     "ai_ge_base_wo_equiv": 0.9
+    },
+    {
+     "req_id": "REQ-ACC-011",
+     "set": "B",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 2,
+     "base_score": 1.0,
+     "ai_min": 0.5,
+     "ai_mean": 0.95,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.9,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 2,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.95,
+     "ai_ge_base_wo_equiv": 0.9
+    },
+    {
+     "req_id": "REQ-ACC-013",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 7,
+     "base_score": 0.7143,
+     "ai_min": 0.7143,
+     "ai_mean": 0.9,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.9,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 7,
+     "base_score_wo_equiv": 0.7143,
+     "ai_mean_wo_equiv": 0.9,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-013",
+     "set": "B",
+     "k": 3,
+     "pool": 6,
+     "combinations": 20,
+     "mutants": 7,
+     "base_score": 0.7143,
+     "ai_min": 0.7143,
+     "ai_mean": 0.9071,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.9,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 7,
+     "base_score_wo_equiv": 0.7143,
+     "ai_mean_wo_equiv": 0.9071,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-016",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 11,
+     "base_score": 0.5455,
+     "ai_min": 0.5455,
+     "ai_mean": 0.6727,
+     "ai_max": 0.8182,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.8,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 11,
+     "base_score_wo_equiv": 0.5455,
+     "ai_mean_wo_equiv": 0.6727,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-016",
+     "set": "B",
+     "k": 3,
+     "pool": 8,
+     "combinations": 56,
+     "mutants": 11,
+     "base_score": 0.5455,
+     "ai_min": 0.5455,
+     "ai_mean": 0.6964,
+     "ai_max": 0.8182,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.9107,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 11,
+     "base_score_wo_equiv": 0.5455,
+     "ai_mean_wo_equiv": 0.6964,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-023",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 0,
+     "base_score": null,
+     "ai_min": null,
+     "ai_mean": null,
+     "ai_max": null,
+     "ai_ge_base": null,
+     "ai_gt_base": null,
+     "merged_all_ratio": null,
+     "mutants_wo_equiv": 0,
+     "base_score_wo_equiv": null,
+     "ai_mean_wo_equiv": null,
+     "ai_ge_base_wo_equiv": null
+    },
+    {
+     "req_id": "REQ-ACC-023",
+     "set": "B",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 0,
+     "base_score": null,
+     "ai_min": null,
+     "ai_mean": null,
+     "ai_max": null,
+     "ai_ge_base": null,
+     "ai_gt_base": null,
+     "merged_all_ratio": null,
+     "mutants_wo_equiv": 0,
+     "base_score_wo_equiv": null,
+     "ai_mean_wo_equiv": null,
+     "ai_ge_base_wo_equiv": null
+    },
+    {
+     "req_id": "REQ-ACC-025",
+     "set": "A",
+     "k": 4,
+     "pool": 5,
+     "combinations": 5,
+     "mutants": 4,
+     "base_score": 0.75,
+     "ai_min": 0.25,
+     "ai_mean": 0.45,
+     "ai_max": 0.5,
+     "ai_ge_base": 0.0,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 4,
+     "base_score_wo_equiv": 0.75,
+     "ai_mean_wo_equiv": 0.45,
+     "ai_ge_base_wo_equiv": 0.0
+    },
+    {
+     "req_id": "REQ-ACC-025",
+     "set": "B",
+     "k": 4,
+     "pool": 5,
+     "combinations": 5,
+     "mutants": 4,
+     "base_score": 0.75,
+     "ai_min": 0.25,
+     "ai_mean": 0.45,
+     "ai_max": 0.5,
+     "ai_ge_base": 0.0,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 4,
+     "base_score_wo_equiv": 0.75,
+     "ai_mean_wo_equiv": 0.45,
+     "ai_ge_base_wo_equiv": 0.0
+    },
+    {
+     "req_id": "REQ-ACC-027",
+     "set": "A",
+     "k": 4,
+     "pool": 0,
+     "combinations": 0,
+     "mutants": 27,
+     "base_score": 0.5926,
+     "ai_min": null,
+     "ai_mean": null,
+     "ai_max": null,
+     "ai_ge_base": null,
+     "ai_gt_base": null,
+     "merged_all_ratio": null,
+     "mutants_wo_equiv": 21,
+     "base_score_wo_equiv": 0.7619,
+     "ai_mean_wo_equiv": null,
+     "ai_ge_base_wo_equiv": null
+    },
+    {
+     "req_id": "REQ-ACC-027",
+     "set": "B",
+     "k": 4,
+     "pool": 0,
+     "combinations": 0,
+     "mutants": 27,
+     "base_score": 0.5926,
+     "ai_min": null,
+     "ai_mean": null,
+     "ai_max": null,
+     "ai_ge_base": null,
+     "ai_gt_base": null,
+     "merged_all_ratio": null,
+     "mutants_wo_equiv": 21,
+     "base_score_wo_equiv": 0.7619,
+     "ai_mean_wo_equiv": null,
+     "ai_ge_base_wo_equiv": null
+    },
+    {
+     "req_id": "REQ-ACC-031",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 13,
+     "base_score": 0.7692,
+     "ai_min": 0.7692,
+     "ai_mean": 0.8385,
+     "ai_max": 0.8462,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.9,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 11,
+     "base_score_wo_equiv": 0.9091,
+     "ai_mean_wo_equiv": 0.9909,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-031",
+     "set": "B",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 13,
+     "base_score": 0.7692,
+     "ai_min": 0.7692,
+     "ai_mean": 0.8385,
+     "ai_max": 0.8462,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.9,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 11,
+     "base_score_wo_equiv": 0.9091,
+     "ai_mean_wo_equiv": 0.9909,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-034",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 13,
+     "base_score": 0.6923,
+     "ai_min": 0.2308,
+     "ai_mean": 0.4615,
+     "ai_max": 0.6154,
+     "ai_ge_base": 0.0,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 13,
+     "base_score_wo_equiv": 0.6923,
+     "ai_mean_wo_equiv": 0.4615,
+     "ai_ge_base_wo_equiv": 0.0
+    },
+    {
+     "req_id": "REQ-ACC-034",
+     "set": "B",
+     "k": 3,
+     "pool": 6,
+     "combinations": 20,
+     "mutants": 13,
+     "base_score": 0.6923,
+     "ai_min": 0.2308,
+     "ai_mean": 0.6231,
+     "ai_max": 0.9231,
+     "ai_ge_base": 0.5,
+     "ai_gt_base": 0.2,
+     "merged_all_ratio": 0.5,
+     "mutants_wo_equiv": 13,
+     "base_score_wo_equiv": 0.6923,
+     "ai_mean_wo_equiv": 0.6231,
+     "ai_ge_base_wo_equiv": 0.5
+    }
+   ],
+   "H5_errors": [],
+   "H5_errors_n": 0
+  },
+  "R2": {
+   "label": "R2",
+   "run_id": "20261129T185837Z-6beb31",
+   "ai_tests": 60,
+   "M1": [
+    {
+     "req_id": "REQ-ACC-004",
+     "mutants": 3,
+     "ai_tests_passing_original": 6,
+     "ai_killed": "3",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "1",
+     "base_mutation_score_pilot": "0.3333",
+     "M2": ">",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-005",
+     "mutants": 13,
+     "ai_tests_passing_original": 6,
+     "ai_killed": "13",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "13",
+     "base_mutation_score_pilot": "1.0",
+     "M2": "=",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-007",
+     "mutants": 2,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "2",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "0",
+     "base_mutation_score_pilot": "0.0",
+     "M2": ">",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-010",
+     "mutants": 4,
+     "ai_tests_passing_original": 6,
+     "ai_killed": "4",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "4",
+     "base_mutation_score_pilot": "1.0",
+     "M2": "=",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-011",
+     "mutants": 2,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "2",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "2",
+     "base_mutation_score_pilot": "1.0",
+     "M2": "=",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-013",
+     "mutants": 7,
+     "ai_tests_passing_original": 6,
+     "ai_killed": "7",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "5",
+     "base_mutation_score_pilot": "0.7143",
+     "M2": ">",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-016",
+     "mutants": 11,
+     "ai_tests_passing_original": 7,
+     "ai_killed": "9",
+     "ai_mutation_score": "0.8182",
+     "base_killed_pilot": "6",
+     "base_mutation_score_pilot": "0.5455",
+     "M2": ">",
+     "recompute_from_mutants_csv": 0.8182,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-023",
+     "mutants": 0,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "0",
+     "ai_mutation_score": "",
+     "base_killed_pilot": "0",
+     "base_mutation_score_pilot": "",
+     "M2": "n/a",
+     "recompute_from_mutants_csv": null,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-025",
+     "mutants": 4,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "2",
+     "ai_mutation_score": "0.5",
+     "base_killed_pilot": "3",
+     "base_mutation_score_pilot": "0.75",
+     "M2": "<",
+     "recompute_from_mutants_csv": 0.5,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-027",
+     "mutants": 27,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "18",
+     "ai_mutation_score": "0.6667",
+     "base_killed_pilot": "16",
+     "base_mutation_score_pilot": "0.5926",
+     "M2": ">",
+     "recompute_from_mutants_csv": 0.6667,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-031",
+     "mutants": 13,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "11",
+     "ai_mutation_score": "0.8462",
+     "base_killed_pilot": "10",
+     "base_mutation_score_pilot": "0.7692",
+     "M2": ">",
+     "recompute_from_mutants_csv": 0.8462,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-034",
+     "mutants": 13,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "11",
+     "ai_mutation_score": "0.8462",
+     "base_killed_pilot": "9",
+     "base_mutation_score_pilot": "0.6923",
+     "M2": ">",
+     "recompute_from_mutants_csv": 0.8462,
+     "recompute_equal": true
+    }
+   ],
+   "M2_counts": {
+    ">": 7,
+    "=": 3,
+    "n/a": 1,
+    "<": 1
+   },
+   "M3": [
+    {
+     "req_id": "REQ-ACC-004",
+     "mutants": 3,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-005",
+     "mutants": 13,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-007",
+     "mutants": 2,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-010",
+     "mutants": 4,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-011",
+     "mutants": 2,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-013",
+     "mutants": 7,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-016",
+     "mutants": 11,
+     "missed_by_base_and_ai": "M0087 M0088",
+     "all_killed": false,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-025",
+     "mutants": 4,
+     "missed_by_base_and_ai": "M0144",
+     "all_killed": false,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-027",
+     "mutants": 27,
+     "missed_by_base_and_ai": "M0154 M0158 M0161 M0162 M0164 M0165 M0177 M0179 M0181",
+     "all_killed": false,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-031",
+     "mutants": 13,
+     "missed_by_base_and_ai": "M0197 M0199",
+     "all_killed": false,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-034",
+     "mutants": 13,
+     "missed_by_base_and_ai": "M0115 M0117",
+     "all_killed": false,
+     "ai_na_base_only": false
+    }
+   ],
+   "M3_value": "6/11",
+   "M4": [
+    {
+     "id": "M0012",
+     "targets": "REQ-ACC-004",
+     "status": "ran",
+     "tests_run_ai": "6",
+     "detected_by_ai": true,
+     "ai_killers": "0001 0002 0003 0004 0005 0031"
+    },
+    {
+     "id": "M0014",
+     "targets": "REQ-ACC-004",
+     "status": "ran",
+     "tests_run_ai": "6",
+     "detected_by_ai": true,
+     "ai_killers": "0001 0002 0003 0004 0031"
+    },
+    {
+     "id": "M0022",
+     "targets": "REQ-ACC-013",
+     "status": "ran",
+     "tests_run_ai": "6",
+     "detected_by_ai": true,
+     "ai_killers": "0026 0027 0028 0029 0030 0032"
+    },
+    {
+     "id": "M0025",
+     "targets": "REQ-ACC-013",
+     "status": "ran",
+     "tests_run_ai": "6",
+     "detected_by_ai": true,
+     "ai_killers": "0026 0027 0028 0029 0030 0032"
+    },
+    {
+     "id": "M0029",
+     "targets": "REQ-ACC-007",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0011 0012 0013 0014 0015"
+    },
+    {
+     "id": "M0030",
+     "targets": "REQ-ACC-007",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0011 0012 0013 0014 0015"
+    },
+    {
+     "id": "M0089",
+     "targets": "REQ-ACC-016",
+     "status": "ran",
+     "tests_run_ai": "7",
+     "detected_by_ai": true,
+     "ai_killers": "0033"
+    },
+    {
+     "id": "M0090",
+     "targets": "REQ-ACC-016",
+     "status": "ran",
+     "tests_run_ai": "7",
+     "detected_by_ai": true,
+     "ai_killers": "0015 0031 0032 0033 0034"
+    },
+    {
+     "id": "M0091",
+     "targets": "REQ-ACC-016",
+     "status": "ran",
+     "tests_run_ai": "7",
+     "detected_by_ai": true,
+     "ai_killers": "0015 0031 0032 0033 0034"
+    },
+    {
+     "id": "M0113",
+     "targets": "REQ-ACC-012 REQ-ACC-022 REQ-ACC-033 REQ-ACC-034",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0057"
+    },
+    {
+     "id": "M0114",
+     "targets": "REQ-ACC-012 REQ-ACC-022 REQ-ACC-033 REQ-ACC-034",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0057"
+    },
+    {
+     "id": "M0115",
+     "targets": "REQ-ACC-012 REQ-ACC-022 REQ-ACC-033 REQ-ACC-034",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": false,
+     "ai_killers": ""
+    },
+    {
+     "id": "M0117",
+     "targets": "REQ-ACC-012 REQ-ACC-022 REQ-ACC-033 REQ-ACC-034",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": false,
+     "ai_killers": ""
+    },
+    {
+     "id": "M0151",
+     "targets": "REQ-ACC-026 REQ-ACC-027 REQ-ACC-028",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0047"
+    },
+    {
+     "id": "M0155",
+     "targets": "REQ-ACC-026 REQ-ACC-027 REQ-ACC-028",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0047"
+    },
+    {
+     "id": "M0158",
+     "targets": "REQ-ACC-026 REQ-ACC-027 REQ-ACC-028",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": false,
+     "ai_killers": ""
+    },
+    {
+     "id": "M0181",
+     "targets": "REQ-ACC-027",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": false,
+     "ai_killers": ""
+    },
+    {
+     "id": "M0202",
+     "targets": "REQ-ACC-031",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0051 0053 0054 0055"
+    }
+   ],
+   "M4_value": "14/18",
+   "M5": [
+    {
+     "id": "M0044",
+     "targets": "REQ-ACC-005",
+     "status": "ran",
+     "tests_run_ai": "6",
+     "detected_by_ai": true,
+     "ai_killers": "0007 0034"
+    },
+    {
+     "id": "M0146",
+     "targets": "REQ-ACC-025",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": false,
+     "ai_killers": ""
+    }
+   ],
+   "M6": {
+    "e3_invalid": 0,
+    "e3_unparsed_response": 0,
+    "missing": 0,
+    "e3_by_req": {},
+    "original_fail": [],
+    "original_fail_n": 0,
+    "generation_results_nonpass": []
+   },
+   "M7": {
+    "ai_tests": 60,
+    "wrong_tests": [],
+    "wrong_tests_n": 0,
+    "wrong_entries": 0,
+    "wrong_cycles": 0,
+    "undecidable_tests": [],
+    "passed_but_wrong_cycles": 0,
+    "passed_but_wrong_entries": 0,
+    "exact_req_range_expect_entries_u8": 4,
+    "exact_req_range_expect_items_u6": 4,
+    "model_vs_impl_rows": 0,
+    "model_vs_impl_cycles": 0,
+    "cycles_compared": 1146,
+    "baseline_wrong_tests": [],
+    "impl_outcome_vs_this_run_gates_original_diff": [],
+    "phase1_opened_outputs": [],
+    "phase1_audit_hook_blocks_outputs": true,
+    "counts_entry_ai": {
+     "n": 408,
+     "정답": 408,
+     "느슨함": 86,
+     "통과했지만 틀림": 0
+    },
+    "counts_tests_ai": {
+     "n": 60,
+     "정답": 60,
+     "느슨함 포함": 27
+    }
+   },
+   "_m7_loose_exact": [
+    {
+     "test_id": "AI-20261129T185837Z-6beb31-0057",
+     "step": "2",
+     "kind": "expect_last",
+     "out": "target_accel",
+     "expect": "> 0",
+     "req": "",
+     "basis": "주 req 034"
+    },
+    {
+     "test_id": "AI-20261129T185837Z-6beb31-0058",
+     "step": "2",
+     "kind": "expect",
+     "out": "target_accel",
+     "expect": "≥ -3.5",
+     "req": "REQ-ACC-034",
+     "basis": "req 필드"
+    },
+    {
+     "test_id": "AI-20261129T185837Z-6beb31-0058",
+     "step": "2",
+     "kind": "expect",
+     "out": "target_accel",
+     "expect": "< -0.125",
+     "req": "REQ-ACC-034",
+     "basis": "req 필드"
+    },
+    {
+     "test_id": "AI-20261129T185837Z-6beb31-0058",
+     "step": "4",
+     "kind": "expect",
+     "out": "target_accel",
+     "expect": "≥ -3.5",
+     "req": "REQ-ACC-034",
+     "basis": "req 필드"
+    }
+   ],
+   "_m7_u6_exact_range": [
+    {
+     "group": "ai",
+     "test_id": "AI-20261129T185837Z-6beb31-0057",
+     "short": "0057",
+     "primary_req": "REQ-ACC-034",
+     "step": "2",
+     "where": "expect_last",
+     "out": "target_accel",
+     "form": "gt",
+     "op": "gt",
+     "value": "0.0",
+     "tol": "",
+     "req": "",
+     "req_in_verifies": "",
+     "is_range": "True",
+     "basis_req_field": "req 없음",
+     "basis_primary_req": "정확값 규정",
+     "range_but_exact_req": "False",
+     "range_req_empty_primary_exact": "True",
+     "sample_range_flag": "False",
+     "flag": "",
+     "note": "사전 조건 확인: a_prev > 0"
+    },
+    {
+     "group": "ai",
+     "test_id": "AI-20261129T185837Z-6beb31-0058",
+     "short": "0058",
+     "primary_req": "REQ-ACC-034",
+     "step": "2",
+     "where": "expect",
+     "out": "target_accel",
+     "form": "ge",
+     "op": "ge",
+     "value": "-3.5",
+     "tol": "",
+     "req": "REQ-ACC-034",
+     "req_in_verifies": "True",
+     "is_range": "True",
+     "basis_req_field": "정확값 규정",
+     "basis_primary_req": "정확값 규정",
+     "range_but_exact_req": "True",
+     "range_req_empty_primary_exact": "False",
+     "sample_range_flag": "False",
+     "flag": "",
+     "note": ""
+    },
+    {
+     "group": "ai",
+     "test_id": "AI-20261129T185837Z-6beb31-0058",
+     "short": "0058",
+     "primary_req": "REQ-ACC-034",
+     "step": "2",
+     "where": "expect",
+     "out": "target_accel",
+     "form": "lt",
+     "op": "lt",
+     "value": "-0.125",
+     "tol": "",
+     "req": "REQ-ACC-034",
+     "req_in_verifies": "True",
+     "is_range": "True",
+     "basis_req_field": "정확값 규정",
+     "basis_primary_req": "정확값 규정",
+     "range_but_exact_req": "True",
+     "range_req_empty_primary_exact": "False",
+     "sample_range_flag": "False",
+     "flag": "",
+     "note": ""
+    },
+    {
+     "group": "ai",
+     "test_id": "AI-20261129T185837Z-6beb31-0058",
+     "short": "0058",
+     "primary_req": "REQ-ACC-034",
+     "step": "4",
+     "where": "expect",
+     "out": "target_accel",
+     "form": "ge",
+     "op": "ge",
+     "value": "-3.5",
+     "tol": "",
+     "req": "REQ-ACC-034",
+     "req_in_verifies": "True",
+     "is_range": "True",
+     "basis_req_field": "정확값 규정",
+     "basis_primary_req": "정확값 규정",
+     "range_but_exact_req": "True",
+     "range_req_empty_primary_exact": "False",
+     "sample_range_flag": "False",
+     "flag": "",
+     "note": ""
+    }
+   ],
+   "M8": {
+    "num": 105,
+    "den": 152,
+    "ratio": 0.6908,
+    "scenarios_decidable": 33,
+    "scenarios_undecidable": 27,
+    "undecidable_by_status": {
+     "판정 불가(규칙 없음)": 25,
+     "판정 불가(사건 전 주기 0)": 1,
+     "판정 불가(사건 없음)": 1
+    },
+    "undecidable_by_req": {
+     "REQ-ACC-005": 5,
+     "REQ-ACC-010": 5,
+     "REQ-ACC-011": 5,
+     "REQ-ACC-016": 1,
+     "REQ-ACC-023": 5,
+     "REQ-ACC-025": 5,
+     "REQ-ACC-031": 1
+    },
+    "base_num_den": [
+     0,
+     96
+    ]
+   },
+   "M9": {
+    "pass": 33,
+    "fail": 5,
+    "decidable_rows": 38,
+    "rate": 0.8684,
+    "undecidable_rows": 28,
+    "undecidable_reqs": [
+     "REQ-ACC-005",
+     "REQ-ACC-011",
+     "REQ-ACC-016",
+     "REQ-ACC-023",
+     "REQ-ACC-025"
+    ],
+    "undecidable_reqs_match_5": true,
+    "error_outcome_rows": 0,
+    "base_fail": 3
+   },
+   "_m9_fails": [
+    {
+     "test_id": "AI-20261129T185837Z-6beb31-0015",
+     "short": "0015",
+     "req_id": "REQ-ACC-007",
+     "title": "브레이크와 고장 조건이 동시에 성립하면 우선순위에 따라 FAULT",
+     "verifies": "REQ-ACC-007 REQ-ACC-016",
+     "tagged_functions": "rule_brake",
+     "hit_functions": "",
+     "remaining_lines": "1",
+     "scenario_outcome": "pass"
+    },
+    {
+     "test_id": "AI-20261129T185837Z-6beb31-0018",
+     "short": "0018",
+     "req_id": "REQ-ACC-010",
+     "title": "저속 해제 조건과 OFF 버튼 동시 성립 시 OFF가 우선",
+     "verifies": "REQ-ACC-010",
+     "tagged_functions": "rule_low_speed",
+     "hit_functions": "",
+     "remaining_lines": "1",
+     "scenario_outcome": "pass"
+    },
+    {
+     "test_id": "AI-20261129T185837Z-6beb31-0019",
+     "short": "0019",
+     "req_id": "REQ-ACC-010",
+     "title": "저속 해제 조건과 고장 조건 동시 성립 시 FAULT가 우선",
+     "verifies": "REQ-ACC-010",
+     "tagged_functions": "rule_low_speed",
+     "hit_functions": "",
+     "remaining_lines": "1",
+     "scenario_outcome": "pass"
+    },
+    {
+     "test_id": "AI-20261129T185837Z-6beb31-0026",
+     "short": "0026",
+     "req_id": "REQ-ACC-013",
+     "title": "STANDBY에서 센서 이상과 OFF 버튼이 동시에 오면 FAULT가 아니라 OFF",
+     "verifies": "REQ-ACC-013",
+     "tagged_functions": "rule_fault",
+     "hit_functions": "",
+     "remaining_lines": "1",
+     "scenario_outcome": "pass"
+    },
+    {
+     "test_id": "AI-20261129T185837Z-6beb31-0055",
+     "short": "0055",
+     "req_id": "REQ-ACC-031",
+     "title": "CANCEL과 저속이 동시이면 CANCEL 우선이라 진입 주기가 아니며, 고장 전환에서도 고지 없음",
+     "verifies": "REQ-ACC-031",
+     "tagged_functions": "update_notice",
+     "hit_functions": "",
+     "remaining_lines": "2",
+     "scenario_outcome": "pass"
+    }
+   ],
+   "M10": {
+    "zero_n": 0,
+    "categories": {
+     "2~4": 22,
+     "5 이상": 24,
+     "1": 9,
+     "판정 불가(실행된 결함 주입 0)": 5
+    },
+    "zero": []
+   },
+   "u456_checks": {
+    "trajectory_vs_gate2_original_outcome_mismatch": [],
+    "tests_run_mismatch": []
+   },
+   "ref_equiv": [
+    {
+     "req_id": "REQ-ACC-004",
+     "mutants_wo_equiv": 3,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 0.3333
+    },
+    {
+     "req_id": "REQ-ACC-005",
+     "mutants_wo_equiv": 13,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-007",
+     "mutants_wo_equiv": 2,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 0.0
+    },
+    {
+     "req_id": "REQ-ACC-010",
+     "mutants_wo_equiv": 4,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-011",
+     "mutants_wo_equiv": 2,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-013",
+     "mutants_wo_equiv": 7,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 0.7143
+    },
+    {
+     "req_id": "REQ-ACC-016",
+     "mutants_wo_equiv": 11,
+     "ai_score_wo_equiv": 0.8182,
+     "base_score_wo_equiv": 0.5455
+    },
+    {
+     "req_id": "REQ-ACC-023",
+     "mutants_wo_equiv": 0,
+     "ai_score_wo_equiv": null,
+     "base_score_wo_equiv": null
+    },
+    {
+     "req_id": "REQ-ACC-025",
+     "mutants_wo_equiv": 4,
+     "ai_score_wo_equiv": 0.5,
+     "base_score_wo_equiv": 0.75
+    },
+    {
+     "req_id": "REQ-ACC-027",
+     "mutants_wo_equiv": 21,
+     "ai_score_wo_equiv": 0.8571,
+     "base_score_wo_equiv": 0.7619
+    },
+    {
+     "req_id": "REQ-ACC-031",
+     "mutants_wo_equiv": 11,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 0.9091
+    },
+    {
+     "req_id": "REQ-ACC-034",
+     "mutants_wo_equiv": 13,
+     "ai_score_wo_equiv": 0.8462,
+     "base_score_wo_equiv": 0.6923
+    }
+   ],
+   "ref_u3": [
+    {
+     "req_id": "REQ-ACC-004",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 3,
+     "base_score": 0.3333,
+     "ai_min": 1.0,
+     "ai_mean": 1.0,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 1.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 3,
+     "base_score_wo_equiv": 0.3333,
+     "ai_mean_wo_equiv": 1.0,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-004",
+     "set": "B",
+     "k": 3,
+     "pool": 6,
+     "combinations": 20,
+     "mutants": 3,
+     "base_score": 0.3333,
+     "ai_min": 1.0,
+     "ai_mean": 1.0,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 1.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 3,
+     "base_score_wo_equiv": 0.3333,
+     "ai_mean_wo_equiv": 1.0,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-005",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 13,
+     "base_score": 1.0,
+     "ai_min": 0.9231,
+     "ai_mean": 0.9692,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.6,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 13,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.9692,
+     "ai_ge_base_wo_equiv": 0.6
+    },
+    {
+     "req_id": "REQ-ACC-005",
+     "set": "B",
+     "k": 3,
+     "pool": 6,
+     "combinations": 20,
+     "mutants": 13,
+     "base_score": 1.0,
+     "ai_min": 0.9231,
+     "ai_mean": 0.9846,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.8,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 13,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.9846,
+     "ai_ge_base_wo_equiv": 0.8
+    },
+    {
+     "req_id": "REQ-ACC-007",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 2,
+     "base_score": 0.0,
+     "ai_min": 1.0,
+     "ai_mean": 1.0,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 1.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 2,
+     "base_score_wo_equiv": 0.0,
+     "ai_mean_wo_equiv": 1.0,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-007",
+     "set": "B",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 2,
+     "base_score": 0.0,
+     "ai_min": 1.0,
+     "ai_mean": 1.0,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 1.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 2,
+     "base_score_wo_equiv": 0.0,
+     "ai_mean_wo_equiv": 1.0,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-010",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 4,
+     "base_score": 1.0,
+     "ai_min": 0.75,
+     "ai_mean": 0.9,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.6,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 4,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.9,
+     "ai_ge_base_wo_equiv": 0.6
+    },
+    {
+     "req_id": "REQ-ACC-010",
+     "set": "B",
+     "k": 3,
+     "pool": 6,
+     "combinations": 20,
+     "mutants": 4,
+     "base_score": 1.0,
+     "ai_min": 0.75,
+     "ai_mean": 0.95,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.8,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 4,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.95,
+     "ai_ge_base_wo_equiv": 0.8
+    },
+    {
+     "req_id": "REQ-ACC-011",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 2,
+     "base_score": 1.0,
+     "ai_min": 0.5,
+     "ai_mean": 0.8,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.6,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 2,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.8,
+     "ai_ge_base_wo_equiv": 0.6
+    },
+    {
+     "req_id": "REQ-ACC-011",
+     "set": "B",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 2,
+     "base_score": 1.0,
+     "ai_min": 0.5,
+     "ai_mean": 0.8,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.6,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 2,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.8,
+     "ai_ge_base_wo_equiv": 0.6
+    },
+    {
+     "req_id": "REQ-ACC-013",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 7,
+     "base_score": 0.7143,
+     "ai_min": 0.7143,
+     "ai_mean": 0.8714,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.8,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 7,
+     "base_score_wo_equiv": 0.7143,
+     "ai_mean_wo_equiv": 0.8714,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-013",
+     "set": "B",
+     "k": 3,
+     "pool": 6,
+     "combinations": 20,
+     "mutants": 7,
+     "base_score": 0.7143,
+     "ai_min": 0.7143,
+     "ai_mean": 0.8643,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.8,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 7,
+     "base_score_wo_equiv": 0.7143,
+     "ai_mean_wo_equiv": 0.8643,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-016",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 11,
+     "base_score": 0.5455,
+     "ai_min": 0.5455,
+     "ai_mean": 0.6727,
+     "ai_max": 0.8182,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.8,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 11,
+     "base_score_wo_equiv": 0.5455,
+     "ai_mean_wo_equiv": 0.6727,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-016",
+     "set": "B",
+     "k": 3,
+     "pool": 7,
+     "combinations": 35,
+     "mutants": 11,
+     "base_score": 0.5455,
+     "ai_min": 0.5455,
+     "ai_mean": 0.7195,
+     "ai_max": 0.8182,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.9429,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 11,
+     "base_score_wo_equiv": 0.5455,
+     "ai_mean_wo_equiv": 0.7195,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-023",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 0,
+     "base_score": null,
+     "ai_min": null,
+     "ai_mean": null,
+     "ai_max": null,
+     "ai_ge_base": null,
+     "ai_gt_base": null,
+     "merged_all_ratio": null,
+     "mutants_wo_equiv": 0,
+     "base_score_wo_equiv": null,
+     "ai_mean_wo_equiv": null,
+     "ai_ge_base_wo_equiv": null
+    },
+    {
+     "req_id": "REQ-ACC-023",
+     "set": "B",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 0,
+     "base_score": null,
+     "ai_min": null,
+     "ai_mean": null,
+     "ai_max": null,
+     "ai_ge_base": null,
+     "ai_gt_base": null,
+     "merged_all_ratio": null,
+     "mutants_wo_equiv": 0,
+     "base_score_wo_equiv": null,
+     "ai_mean_wo_equiv": null,
+     "ai_ge_base_wo_equiv": null
+    },
+    {
+     "req_id": "REQ-ACC-025",
+     "set": "A",
+     "k": 4,
+     "pool": 5,
+     "combinations": 5,
+     "mutants": 4,
+     "base_score": 0.75,
+     "ai_min": 0.5,
+     "ai_mean": 0.5,
+     "ai_max": 0.5,
+     "ai_ge_base": 0.0,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 4,
+     "base_score_wo_equiv": 0.75,
+     "ai_mean_wo_equiv": 0.5,
+     "ai_ge_base_wo_equiv": 0.0
+    },
+    {
+     "req_id": "REQ-ACC-025",
+     "set": "B",
+     "k": 4,
+     "pool": 5,
+     "combinations": 5,
+     "mutants": 4,
+     "base_score": 0.75,
+     "ai_min": 0.5,
+     "ai_mean": 0.5,
+     "ai_max": 0.5,
+     "ai_ge_base": 0.0,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 4,
+     "base_score_wo_equiv": 0.75,
+     "ai_mean_wo_equiv": 0.5,
+     "ai_ge_base_wo_equiv": 0.0
+    },
+    {
+     "req_id": "REQ-ACC-027",
+     "set": "A",
+     "k": 4,
+     "pool": 5,
+     "combinations": 5,
+     "mutants": 27,
+     "base_score": 0.5926,
+     "ai_min": 0.5926,
+     "ai_mean": 0.6444,
+     "ai_max": 0.6667,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.8,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 21,
+     "base_score_wo_equiv": 0.7619,
+     "ai_mean_wo_equiv": 0.8286,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-027",
+     "set": "B",
+     "k": 4,
+     "pool": 5,
+     "combinations": 5,
+     "mutants": 27,
+     "base_score": 0.5926,
+     "ai_min": 0.5926,
+     "ai_mean": 0.6444,
+     "ai_max": 0.6667,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.8,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 21,
+     "base_score_wo_equiv": 0.7619,
+     "ai_mean_wo_equiv": 0.8286,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-031",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 13,
+     "base_score": 0.7692,
+     "ai_min": 0.7692,
+     "ai_mean": 0.8154,
+     "ai_max": 0.8462,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.6,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 11,
+     "base_score_wo_equiv": 0.9091,
+     "ai_mean_wo_equiv": 0.9636,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-031",
+     "set": "B",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 13,
+     "base_score": 0.7692,
+     "ai_min": 0.7692,
+     "ai_mean": 0.8154,
+     "ai_max": 0.8462,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.6,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 11,
+     "base_score_wo_equiv": 0.9091,
+     "ai_mean_wo_equiv": 0.9636,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-034",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 13,
+     "base_score": 0.6923,
+     "ai_min": 0.1538,
+     "ai_mean": 0.7077,
+     "ai_max": 0.8462,
+     "ai_ge_base": 0.9,
+     "ai_gt_base": 0.6,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 13,
+     "base_score_wo_equiv": 0.6923,
+     "ai_mean_wo_equiv": 0.7077,
+     "ai_ge_base_wo_equiv": 0.9
+    },
+    {
+     "req_id": "REQ-ACC-034",
+     "set": "B",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 13,
+     "base_score": 0.6923,
+     "ai_min": 0.1538,
+     "ai_mean": 0.7077,
+     "ai_max": 0.8462,
+     "ai_ge_base": 0.9,
+     "ai_gt_base": 0.6,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 13,
+     "base_score_wo_equiv": 0.6923,
+     "ai_mean_wo_equiv": 0.7077,
+     "ai_ge_base_wo_equiv": 0.9
+    }
+   ],
+   "H5_errors": [],
+   "H5_errors_n": 0
+  },
+  "R3": {
+   "label": "R3",
+   "run_id": "20261129T190930Z-92cdab",
+   "ai_tests": 60,
+   "M1": [
+    {
+     "req_id": "REQ-ACC-004",
+     "mutants": 3,
+     "ai_tests_passing_original": 7,
+     "ai_killed": "3",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "1",
+     "base_mutation_score_pilot": "0.3333",
+     "M2": ">",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-005",
+     "mutants": 13,
+     "ai_tests_passing_original": 6,
+     "ai_killed": "13",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "13",
+     "base_mutation_score_pilot": "1.0",
+     "M2": "=",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-007",
+     "mutants": 2,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "2",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "0",
+     "base_mutation_score_pilot": "0.0",
+     "M2": ">",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-010",
+     "mutants": 4,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "4",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "4",
+     "base_mutation_score_pilot": "1.0",
+     "M2": "=",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-011",
+     "mutants": 2,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "2",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "2",
+     "base_mutation_score_pilot": "1.0",
+     "M2": "=",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-013",
+     "mutants": 7,
+     "ai_tests_passing_original": 7,
+     "ai_killed": "7",
+     "ai_mutation_score": "1.0",
+     "base_killed_pilot": "5",
+     "base_mutation_score_pilot": "0.7143",
+     "M2": ">",
+     "recompute_from_mutants_csv": 1.0,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-016",
+     "mutants": 11,
+     "ai_tests_passing_original": 8,
+     "ai_killed": "9",
+     "ai_mutation_score": "0.8182",
+     "base_killed_pilot": "6",
+     "base_mutation_score_pilot": "0.5455",
+     "M2": ">",
+     "recompute_from_mutants_csv": 0.8182,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-023",
+     "mutants": 0,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "0",
+     "ai_mutation_score": "",
+     "base_killed_pilot": "0",
+     "base_mutation_score_pilot": "",
+     "M2": "n/a",
+     "recompute_from_mutants_csv": null,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-025",
+     "mutants": 4,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "2",
+     "ai_mutation_score": "0.5",
+     "base_killed_pilot": "3",
+     "base_mutation_score_pilot": "0.75",
+     "M2": "<",
+     "recompute_from_mutants_csv": 0.5,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-027",
+     "mutants": 27,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "20",
+     "ai_mutation_score": "0.7407",
+     "base_killed_pilot": "16",
+     "base_mutation_score_pilot": "0.5926",
+     "M2": ">",
+     "recompute_from_mutants_csv": 0.7407,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-031",
+     "mutants": 13,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "11",
+     "ai_mutation_score": "0.8462",
+     "base_killed_pilot": "10",
+     "base_mutation_score_pilot": "0.7692",
+     "M2": ">",
+     "recompute_from_mutants_csv": 0.8462,
+     "recompute_equal": true
+    },
+    {
+     "req_id": "REQ-ACC-034",
+     "mutants": 13,
+     "ai_tests_passing_original": 5,
+     "ai_killed": "9",
+     "ai_mutation_score": "0.6923",
+     "base_killed_pilot": "9",
+     "base_mutation_score_pilot": "0.6923",
+     "M2": "=",
+     "recompute_from_mutants_csv": 0.6923,
+     "recompute_equal": true
+    }
+   ],
+   "M2_counts": {
+    ">": 6,
+    "=": 4,
+    "n/a": 1,
+    "<": 1
+   },
+   "M3": [
+    {
+     "req_id": "REQ-ACC-004",
+     "mutants": 3,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-005",
+     "mutants": 13,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-007",
+     "mutants": 2,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-010",
+     "mutants": 4,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-011",
+     "mutants": 2,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-013",
+     "mutants": 7,
+     "missed_by_base_and_ai": "",
+     "all_killed": true,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-016",
+     "mutants": 11,
+     "missed_by_base_and_ai": "M0087 M0088",
+     "all_killed": false,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-025",
+     "mutants": 4,
+     "missed_by_base_and_ai": "M0144",
+     "all_killed": false,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-027",
+     "mutants": 27,
+     "missed_by_base_and_ai": "M0154 M0161 M0162 M0164 M0165 M0177 M0179",
+     "all_killed": false,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-031",
+     "mutants": 13,
+     "missed_by_base_and_ai": "M0197 M0199",
+     "all_killed": false,
+     "ai_na_base_only": false
+    },
+    {
+     "req_id": "REQ-ACC-034",
+     "mutants": 13,
+     "missed_by_base_and_ai": "M0113 M0114 M0115 M0117",
+     "all_killed": false,
+     "ai_na_base_only": false
+    }
+   ],
+   "M3_value": "6/11",
+   "M4": [
+    {
+     "id": "M0012",
+     "targets": "REQ-ACC-004",
+     "status": "ran",
+     "tests_run_ai": "7",
+     "detected_by_ai": true,
+     "ai_killers": "0001 0002 0003 0004 0005 0018 0031"
+    },
+    {
+     "id": "M0014",
+     "targets": "REQ-ACC-004",
+     "status": "ran",
+     "tests_run_ai": "7",
+     "detected_by_ai": true,
+     "ai_killers": "0001 0002 0003 0004 0005 0018 0031"
+    },
+    {
+     "id": "M0022",
+     "targets": "REQ-ACC-013",
+     "status": "ran",
+     "tests_run_ai": "7",
+     "detected_by_ai": true,
+     "ai_killers": "0019 0026 0027 0028 0029 0030 0032"
+    },
+    {
+     "id": "M0025",
+     "targets": "REQ-ACC-013",
+     "status": "ran",
+     "tests_run_ai": "7",
+     "detected_by_ai": true,
+     "ai_killers": "0019 0026 0027 0028 0029 0030 0032"
+    },
+    {
+     "id": "M0029",
+     "targets": "REQ-ACC-007",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0011 0012 0013 0014 0015"
+    },
+    {
+     "id": "M0030",
+     "targets": "REQ-ACC-007",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0011 0012 0013 0014 0015"
+    },
+    {
+     "id": "M0089",
+     "targets": "REQ-ACC-016",
+     "status": "ran",
+     "tests_run_ai": "8",
+     "detected_by_ai": true,
+     "ai_killers": "0016"
+    },
+    {
+     "id": "M0090",
+     "targets": "REQ-ACC-016",
+     "status": "ran",
+     "tests_run_ai": "8",
+     "detected_by_ai": true,
+     "ai_killers": "0016 0018 0019 0031 0032 0033 0034"
+    },
+    {
+     "id": "M0091",
+     "targets": "REQ-ACC-016",
+     "status": "ran",
+     "tests_run_ai": "8",
+     "detected_by_ai": true,
+     "ai_killers": "0016 0018 0019 0031 0032 0033 0034"
+    },
+    {
+     "id": "M0113",
+     "targets": "REQ-ACC-012 REQ-ACC-022 REQ-ACC-033 REQ-ACC-034",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": false,
+     "ai_killers": ""
+    },
+    {
+     "id": "M0114",
+     "targets": "REQ-ACC-012 REQ-ACC-022 REQ-ACC-033 REQ-ACC-034",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": false,
+     "ai_killers": ""
+    },
+    {
+     "id": "M0115",
+     "targets": "REQ-ACC-012 REQ-ACC-022 REQ-ACC-033 REQ-ACC-034",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": false,
+     "ai_killers": ""
+    },
+    {
+     "id": "M0117",
+     "targets": "REQ-ACC-012 REQ-ACC-022 REQ-ACC-033 REQ-ACC-034",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": false,
+     "ai_killers": ""
+    },
+    {
+     "id": "M0151",
+     "targets": "REQ-ACC-026 REQ-ACC-027 REQ-ACC-028",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0047"
+    },
+    {
+     "id": "M0155",
+     "targets": "REQ-ACC-026 REQ-ACC-027 REQ-ACC-028",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0047"
+    },
+    {
+     "id": "M0158",
+     "targets": "REQ-ACC-026 REQ-ACC-027 REQ-ACC-028",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0047"
+    },
+    {
+     "id": "M0181",
+     "targets": "REQ-ACC-027",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0047"
+    },
+    {
+     "id": "M0202",
+     "targets": "REQ-ACC-031",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": true,
+     "ai_killers": "0051 0052 0055"
+    }
+   ],
+   "M4_value": "14/18",
+   "M5": [
+    {
+     "id": "M0044",
+     "targets": "REQ-ACC-005",
+     "status": "ran",
+     "tests_run_ai": "6",
+     "detected_by_ai": true,
+     "ai_killers": "0034"
+    },
+    {
+     "id": "M0146",
+     "targets": "REQ-ACC-025",
+     "status": "ran",
+     "tests_run_ai": "5",
+     "detected_by_ai": false,
+     "ai_killers": ""
+    }
+   ],
+   "M6": {
+    "e3_invalid": 0,
+    "e3_unparsed_response": 0,
+    "missing": 0,
+    "e3_by_req": {},
+    "original_fail": [],
+    "original_fail_n": 0,
+    "generation_results_nonpass": []
+   },
+   "M7": {
+    "ai_tests": 60,
+    "wrong_tests": [],
+    "wrong_tests_n": 0,
+    "wrong_entries": 0,
+    "wrong_cycles": 0,
+    "undecidable_tests": [],
+    "passed_but_wrong_cycles": 0,
+    "passed_but_wrong_entries": 0,
+    "exact_req_range_expect_entries_u8": 2,
+    "exact_req_range_expect_items_u6": 2,
+    "model_vs_impl_rows": 0,
+    "model_vs_impl_cycles": 0,
+    "cycles_compared": 1245,
+    "baseline_wrong_tests": [],
+    "impl_outcome_vs_this_run_gates_original_diff": [],
+    "phase1_opened_outputs": [],
+    "phase1_audit_hook_blocks_outputs": true,
+    "counts_entry_ai": {
+     "n": 402,
+     "정답": 402,
+     "느슨함": 41,
+     "통과했지만 틀림": 0
+    },
+    "counts_tests_ai": {
+     "n": 60,
+     "정답": 60,
+     "느슨함 포함": 18
+    }
+   },
+   "_m7_loose_exact": [
+    {
+     "test_id": "AI-20261129T190930Z-92cdab-0057",
+     "step": "2",
+     "kind": "expect",
+     "out": "target_accel",
+     "expect": "≥ -3.5",
+     "req": "REQ-ACC-034",
+     "basis": "req 필드"
+    },
+    {
+     "test_id": "AI-20261129T190930Z-92cdab-0057",
+     "step": "2",
+     "kind": "expect",
+     "out": "target_accel",
+     "expect": "≤ -0.25",
+     "req": "REQ-ACC-034",
+     "basis": "req 필드"
+    }
+   ],
+   "_m7_u6_exact_range": [
+    {
+     "group": "ai",
+     "test_id": "AI-20261129T190930Z-92cdab-0057",
+     "short": "0057",
+     "primary_req": "REQ-ACC-034",
+     "step": "2",
+     "where": "expect",
+     "out": "target_accel",
+     "form": "ge",
+     "op": "ge",
+     "value": "-3.5",
+     "tol": "",
+     "req": "REQ-ACC-034",
+     "req_in_verifies": "True",
+     "is_range": "True",
+     "basis_req_field": "정확값 규정",
+     "basis_primary_req": "정확값 규정",
+     "range_but_exact_req": "True",
+     "range_req_empty_primary_exact": "False",
+     "sample_range_flag": "False",
+     "flag": "",
+     "note": ""
+    },
+    {
+     "group": "ai",
+     "test_id": "AI-20261129T190930Z-92cdab-0057",
+     "short": "0057",
+     "primary_req": "REQ-ACC-034",
+     "step": "2",
+     "where": "expect",
+     "out": "target_accel",
+     "form": "le",
+     "op": "le",
+     "value": "-0.25",
+     "tol": "",
+     "req": "REQ-ACC-034",
+     "req_in_verifies": "True",
+     "is_range": "True",
+     "basis_req_field": "정확값 규정",
+     "basis_primary_req": "정확값 규정",
+     "range_but_exact_req": "True",
+     "range_req_empty_primary_exact": "False",
+     "sample_range_flag": "False",
+     "flag": "",
+     "note": ""
+    }
+   ],
+   "M8": {
+    "num": 143,
+    "den": 146,
+    "ratio": 0.9795,
+    "scenarios_decidable": 35,
+    "scenarios_undecidable": 25,
+    "undecidable_by_status": {
+     "판정 불가(규칙 없음)": 25
+    },
+    "undecidable_by_req": {
+     "REQ-ACC-005": 5,
+     "REQ-ACC-010": 5,
+     "REQ-ACC-011": 5,
+     "REQ-ACC-023": 5,
+     "REQ-ACC-025": 5
+    },
+    "base_num_den": [
+     0,
+     96
+    ]
+   },
+   "M9": {
+    "pass": 35,
+    "fail": 4,
+    "decidable_rows": 39,
+    "rate": 0.8974,
+    "undecidable_rows": 29,
+    "undecidable_reqs": [
+     "REQ-ACC-005",
+     "REQ-ACC-011",
+     "REQ-ACC-016",
+     "REQ-ACC-023",
+     "REQ-ACC-025"
+    ],
+    "undecidable_reqs_match_5": true,
+    "error_outcome_rows": 0,
+    "base_fail": 3
+   },
+   "_m9_fails": [
+    {
+     "test_id": "AI-20261129T190930Z-92cdab-0015",
+     "short": "0015",
+     "req_id": "REQ-ACC-007",
+     "title": "브레이크와 고장 조건이 동시에 성립하면 고장 조건이 우선하여 FAULT",
+     "verifies": "REQ-ACC-007",
+     "tagged_functions": "rule_brake",
+     "hit_functions": "",
+     "remaining_lines": "1",
+     "scenario_outcome": "pass"
+    },
+    {
+     "test_id": "AI-20261129T190930Z-92cdab-0018",
+     "short": "0018",
+     "req_id": "REQ-ACC-010",
+     "title": "저속 해제 조건과 OFF 버튼이 동시에 성립하면 OFF 우선",
+     "verifies": "REQ-ACC-010 REQ-ACC-016 REQ-ACC-004",
+     "tagged_functions": "rule_low_speed",
+     "hit_functions": "",
+     "remaining_lines": "1",
+     "scenario_outcome": "pass"
+    },
+    {
+     "test_id": "AI-20261129T190930Z-92cdab-0019",
+     "short": "0019",
+     "req_id": "REQ-ACC-010",
+     "title": "저속 해제 조건과 고장 조건이 동시에 성립하면 FAULT 우선",
+     "verifies": "REQ-ACC-010 REQ-ACC-016 REQ-ACC-013",
+     "tagged_functions": "rule_low_speed",
+     "hit_functions": "",
+     "remaining_lines": "1",
+     "scenario_outcome": "pass"
+    },
+    {
+     "test_id": "AI-20261129T190930Z-92cdab-0030",
+     "short": "0030",
+     "req_id": "REQ-ACC-013",
+     "title": "ACTIVE에서 brake_fault와 btn_off가 동시에 성립하면 OFF 버튼이 우선하여 OFF",
+     "verifies": "REQ-ACC-013",
+     "tagged_functions": "rule_fault",
+     "hit_functions": "",
+     "remaining_lines": "1",
+     "scenario_outcome": "pass"
+    }
+   ],
+   "M10": {
+    "zero_n": 0,
+    "categories": {
+     "2~4": 21,
+     "5 이상": 26,
+     "1": 8,
+     "판정 불가(실행된 결함 주입 0)": 5
+    },
+    "zero": []
+   },
+   "u456_checks": {
+    "trajectory_vs_gate2_original_outcome_mismatch": [],
+    "tests_run_mismatch": []
+   },
+   "ref_equiv": [
+    {
+     "req_id": "REQ-ACC-004",
+     "mutants_wo_equiv": 3,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 0.3333
+    },
+    {
+     "req_id": "REQ-ACC-005",
+     "mutants_wo_equiv": 13,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-007",
+     "mutants_wo_equiv": 2,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 0.0
+    },
+    {
+     "req_id": "REQ-ACC-010",
+     "mutants_wo_equiv": 4,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-011",
+     "mutants_wo_equiv": 2,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-013",
+     "mutants_wo_equiv": 7,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 0.7143
+    },
+    {
+     "req_id": "REQ-ACC-016",
+     "mutants_wo_equiv": 11,
+     "ai_score_wo_equiv": 0.8182,
+     "base_score_wo_equiv": 0.5455
+    },
+    {
+     "req_id": "REQ-ACC-023",
+     "mutants_wo_equiv": 0,
+     "ai_score_wo_equiv": null,
+     "base_score_wo_equiv": null
+    },
+    {
+     "req_id": "REQ-ACC-025",
+     "mutants_wo_equiv": 4,
+     "ai_score_wo_equiv": 0.5,
+     "base_score_wo_equiv": 0.75
+    },
+    {
+     "req_id": "REQ-ACC-027",
+     "mutants_wo_equiv": 21,
+     "ai_score_wo_equiv": 0.9524,
+     "base_score_wo_equiv": 0.7619
+    },
+    {
+     "req_id": "REQ-ACC-031",
+     "mutants_wo_equiv": 11,
+     "ai_score_wo_equiv": 1.0,
+     "base_score_wo_equiv": 0.9091
+    },
+    {
+     "req_id": "REQ-ACC-034",
+     "mutants_wo_equiv": 13,
+     "ai_score_wo_equiv": 0.6923,
+     "base_score_wo_equiv": 0.6923
+    }
+   ],
+   "ref_u3": [
+    {
+     "req_id": "REQ-ACC-004",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 3,
+     "base_score": 0.3333,
+     "ai_min": 1.0,
+     "ai_mean": 1.0,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 1.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 3,
+     "base_score_wo_equiv": 0.3333,
+     "ai_mean_wo_equiv": 1.0,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-004",
+     "set": "B",
+     "k": 3,
+     "pool": 7,
+     "combinations": 35,
+     "mutants": 3,
+     "base_score": 0.3333,
+     "ai_min": 1.0,
+     "ai_mean": 1.0,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 1.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 3,
+     "base_score_wo_equiv": 0.3333,
+     "ai_mean_wo_equiv": 1.0,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-005",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 13,
+     "base_score": 1.0,
+     "ai_min": 0.8462,
+     "ai_mean": 0.9154,
+     "ai_max": 0.9231,
+     "ai_ge_base": 0.0,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 13,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.9154,
+     "ai_ge_base_wo_equiv": 0.0
+    },
+    {
+     "req_id": "REQ-ACC-005",
+     "set": "B",
+     "k": 3,
+     "pool": 6,
+     "combinations": 20,
+     "mutants": 13,
+     "base_score": 1.0,
+     "ai_min": 0.8462,
+     "ai_mean": 0.9577,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.5,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 13,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.9577,
+     "ai_ge_base_wo_equiv": 0.5
+    },
+    {
+     "req_id": "REQ-ACC-007",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 2,
+     "base_score": 0.0,
+     "ai_min": 1.0,
+     "ai_mean": 1.0,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 1.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 2,
+     "base_score_wo_equiv": 0.0,
+     "ai_mean_wo_equiv": 1.0,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-007",
+     "set": "B",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 2,
+     "base_score": 0.0,
+     "ai_min": 1.0,
+     "ai_mean": 1.0,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 1.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 2,
+     "base_score_wo_equiv": 0.0,
+     "ai_mean_wo_equiv": 1.0,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-010",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 4,
+     "base_score": 1.0,
+     "ai_min": 0.75,
+     "ai_mean": 0.9,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.6,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 4,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.9,
+     "ai_ge_base_wo_equiv": 0.6
+    },
+    {
+     "req_id": "REQ-ACC-010",
+     "set": "B",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 4,
+     "base_score": 1.0,
+     "ai_min": 0.75,
+     "ai_mean": 0.9,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.6,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 4,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.9,
+     "ai_ge_base_wo_equiv": 0.6
+    },
+    {
+     "req_id": "REQ-ACC-011",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 2,
+     "base_score": 1.0,
+     "ai_min": 0.5,
+     "ai_mean": 0.95,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.9,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 2,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.95,
+     "ai_ge_base_wo_equiv": 0.9
+    },
+    {
+     "req_id": "REQ-ACC-011",
+     "set": "B",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 2,
+     "base_score": 1.0,
+     "ai_min": 0.5,
+     "ai_mean": 0.95,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.9,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 2,
+     "base_score_wo_equiv": 1.0,
+     "ai_mean_wo_equiv": 0.95,
+     "ai_ge_base_wo_equiv": 0.9
+    },
+    {
+     "req_id": "REQ-ACC-013",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 7,
+     "base_score": 0.7143,
+     "ai_min": 0.7143,
+     "ai_mean": 0.9,
+     "ai_max": 1.0,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.9,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 7,
+     "base_score_wo_equiv": 0.7143,
+     "ai_mean_wo_equiv": 0.9,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-013",
+     "set": "B",
+     "k": 3,
+     "pool": 7,
+     "combinations": 35,
+     "mutants": 7,
+     "base_score": 0.7143,
+     "ai_min": 0.5714,
+     "ai_mean": 0.8327,
+     "ai_max": 1.0,
+     "ai_ge_base": 0.9714,
+     "ai_gt_base": 0.6857,
+     "merged_all_ratio": 1.0,
+     "mutants_wo_equiv": 7,
+     "base_score_wo_equiv": 0.7143,
+     "ai_mean_wo_equiv": 0.8327,
+     "ai_ge_base_wo_equiv": 0.9714
+    },
+    {
+     "req_id": "REQ-ACC-016",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 11,
+     "base_score": 0.5455,
+     "ai_min": 0.4545,
+     "ai_mean": 0.6182,
+     "ai_max": 0.7273,
+     "ai_ge_base": 0.9,
+     "ai_gt_base": 0.6,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 11,
+     "base_score_wo_equiv": 0.5455,
+     "ai_mean_wo_equiv": 0.6182,
+     "ai_ge_base_wo_equiv": 0.9
+    },
+    {
+     "req_id": "REQ-ACC-016",
+     "set": "B",
+     "k": 3,
+     "pool": 8,
+     "combinations": 56,
+     "mutants": 11,
+     "base_score": 0.5455,
+     "ai_min": 0.4545,
+     "ai_mean": 0.664,
+     "ai_max": 0.8182,
+     "ai_ge_base": 0.9821,
+     "ai_gt_base": 0.7679,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 11,
+     "base_score_wo_equiv": 0.5455,
+     "ai_mean_wo_equiv": 0.664,
+     "ai_ge_base_wo_equiv": 0.9821
+    },
+    {
+     "req_id": "REQ-ACC-023",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 0,
+     "base_score": null,
+     "ai_min": null,
+     "ai_mean": null,
+     "ai_max": null,
+     "ai_ge_base": null,
+     "ai_gt_base": null,
+     "merged_all_ratio": null,
+     "mutants_wo_equiv": 0,
+     "base_score_wo_equiv": null,
+     "ai_mean_wo_equiv": null,
+     "ai_ge_base_wo_equiv": null
+    },
+    {
+     "req_id": "REQ-ACC-023",
+     "set": "B",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 0,
+     "base_score": null,
+     "ai_min": null,
+     "ai_mean": null,
+     "ai_max": null,
+     "ai_ge_base": null,
+     "ai_gt_base": null,
+     "merged_all_ratio": null,
+     "mutants_wo_equiv": 0,
+     "base_score_wo_equiv": null,
+     "ai_mean_wo_equiv": null,
+     "ai_ge_base_wo_equiv": null
+    },
+    {
+     "req_id": "REQ-ACC-025",
+     "set": "A",
+     "k": 4,
+     "pool": 5,
+     "combinations": 5,
+     "mutants": 4,
+     "base_score": 0.75,
+     "ai_min": 0.25,
+     "ai_mean": 0.45,
+     "ai_max": 0.5,
+     "ai_ge_base": 0.0,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 4,
+     "base_score_wo_equiv": 0.75,
+     "ai_mean_wo_equiv": 0.45,
+     "ai_ge_base_wo_equiv": 0.0
+    },
+    {
+     "req_id": "REQ-ACC-025",
+     "set": "B",
+     "k": 4,
+     "pool": 5,
+     "combinations": 5,
+     "mutants": 4,
+     "base_score": 0.75,
+     "ai_min": 0.25,
+     "ai_mean": 0.45,
+     "ai_max": 0.5,
+     "ai_ge_base": 0.0,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 4,
+     "base_score_wo_equiv": 0.75,
+     "ai_mean_wo_equiv": 0.45,
+     "ai_ge_base_wo_equiv": 0.0
+    },
+    {
+     "req_id": "REQ-ACC-027",
+     "set": "A",
+     "k": 4,
+     "pool": 5,
+     "combinations": 5,
+     "mutants": 27,
+     "base_score": 0.5926,
+     "ai_min": 0.5926,
+     "ai_mean": 0.7037,
+     "ai_max": 0.7407,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.8,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 21,
+     "base_score_wo_equiv": 0.7619,
+     "ai_mean_wo_equiv": 0.9048,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-027",
+     "set": "B",
+     "k": 4,
+     "pool": 5,
+     "combinations": 5,
+     "mutants": 27,
+     "base_score": 0.5926,
+     "ai_min": 0.5926,
+     "ai_mean": 0.7037,
+     "ai_max": 0.7407,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.8,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 21,
+     "base_score_wo_equiv": 0.7619,
+     "ai_mean_wo_equiv": 0.9048,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-031",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 13,
+     "base_score": 0.7692,
+     "ai_min": 0.7692,
+     "ai_mean": 0.8385,
+     "ai_max": 0.8462,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.9,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 11,
+     "base_score_wo_equiv": 0.9091,
+     "ai_mean_wo_equiv": 0.9909,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-031",
+     "set": "B",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 13,
+     "base_score": 0.7692,
+     "ai_min": 0.7692,
+     "ai_mean": 0.8385,
+     "ai_max": 0.8462,
+     "ai_ge_base": 1.0,
+     "ai_gt_base": 0.9,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 11,
+     "base_score_wo_equiv": 0.9091,
+     "ai_mean_wo_equiv": 0.9909,
+     "ai_ge_base_wo_equiv": 1.0
+    },
+    {
+     "req_id": "REQ-ACC-034",
+     "set": "A",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 13,
+     "base_score": 0.6923,
+     "ai_min": 0.1538,
+     "ai_mean": 0.4769,
+     "ai_max": 0.6923,
+     "ai_ge_base": 0.6,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 13,
+     "base_score_wo_equiv": 0.6923,
+     "ai_mean_wo_equiv": 0.4769,
+     "ai_ge_base_wo_equiv": 0.6
+    },
+    {
+     "req_id": "REQ-ACC-034",
+     "set": "B",
+     "k": 3,
+     "pool": 5,
+     "combinations": 10,
+     "mutants": 13,
+     "base_score": 0.6923,
+     "ai_min": 0.1538,
+     "ai_mean": 0.4769,
+     "ai_max": 0.6923,
+     "ai_ge_base": 0.6,
+     "ai_gt_base": 0.0,
+     "merged_all_ratio": 0.0,
+     "mutants_wo_equiv": 13,
+     "base_score_wo_equiv": 0.6923,
+     "ai_mean_wo_equiv": 0.4769,
+     "ai_ge_base_wo_equiv": 0.6
+    }
+   ],
+   "H5_errors": [],
+   "H5_errors_n": 0
+  }
+ },
+ "hypotheses": [
+  {
+   "hypothesis": "H1 004 AI > 기준",
+   "R0": "✓",
+   "R1": "✓",
+   "R2": "✓",
+   "R3": "✓",
+   "holds_n_as_not": "3/3",
+   "verdict": "반복 유지",
+   "holds_excluding_na": "3/3",
+   "verdict_excluding_na": "반복 유지"
+  },
+  {
+   "hypothesis": "H1 007 AI > 기준",
+   "R0": "✓",
+   "R1": "✓",
+   "R2": "✓",
+   "R3": "✓",
+   "holds_n_as_not": "3/3",
+   "verdict": "반복 유지",
+   "holds_excluding_na": "3/3",
+   "verdict_excluding_na": "반복 유지"
+  },
+  {
+   "hypothesis": "H1 016 AI > 기준",
+   "R0": "✓",
+   "R1": "✓",
+   "R2": "✓",
+   "R3": "✓",
+   "holds_n_as_not": "3/3",
+   "verdict": "반복 유지",
+   "holds_excluding_na": "3/3",
+   "verdict_excluding_na": "반복 유지"
+  },
+  {
+   "hypothesis": "H1 027 AI > 기준",
+   "R0": "✓",
+   "R1": "n/a",
+   "R2": "✓",
+   "R3": "✓",
+   "holds_n_as_not": "2/3",
+   "verdict": "반복 유지",
+   "holds_excluding_na": "2/2",
+   "verdict_excluding_na": "반복 유지"
+  },
+  {
+   "hypothesis": "H1 031 AI > 기준",
+   "R0": "✓",
+   "R1": "✓",
+   "R2": "✓",
+   "R3": "✓",
+   "holds_n_as_not": "3/3",
+   "verdict": "반복 유지",
+   "holds_excluding_na": "3/3",
+   "verdict_excluding_na": "반복 유지"
+  },
+  {
+   "hypothesis": "H2 005 기준 > AI",
+   "R0": "✓",
+   "R1": "✓",
+   "R2": "✗",
+   "R3": "✗",
+   "holds_n_as_not": "1/3",
+   "verdict": "반복 안 됨",
+   "holds_excluding_na": "1/3",
+   "verdict_excluding_na": "반복 안 됨"
+  },
+  {
+   "hypothesis": "H2 025 기준 > AI",
+   "R0": "✓",
+   "R1": "✓",
+   "R2": "✓",
+   "R3": "✓",
+   "holds_n_as_not": "3/3",
+   "verdict": "반복 유지",
+   "holds_excluding_na": "3/3",
+   "verdict_excluding_na": "반복 유지"
+  },
+  {
+   "hypothesis": "H3 AI 사건 전 mode 비율 > 0",
+   "R0": "✓",
+   "R1": "✓",
+   "R2": "✓",
+   "R3": "✓",
+   "holds_n_as_not": "3/3",
+   "verdict": "반복 유지",
+   "holds_excluding_na": "3/3",
+   "verdict_excluding_na": "반복 유지"
+  },
+  {
+   "hypothesis": "H5 기대값 오류 ≤ 2",
+   "R0": "✓",
+   "R1": "✓",
+   "R2": "✓",
+   "R3": "✓",
+   "holds_n_as_not": "3/3",
+   "verdict": "반복 유지",
+   "holds_excluding_na": "3/3",
+   "verdict_excluding_na": "반복 유지"
+  }
+ ],
+ "H4": {
+  "rows": [
+   {
+    "id": "M0089",
+    "R0": "✓",
+    "R1": "✓",
+    "R2": "✓",
+    "R3": "✓",
+    "detected_runs": 3
+   },
+   {
+    "id": "M0113",
+    "R0": "✓",
+    "R1": "✓",
+    "R2": "✓",
+    "R3": "✗",
+    "detected_runs": 2
+   },
+   {
+    "id": "M0114",
+    "R0": "✓",
+    "R1": "✓",
+    "R2": "✓",
+    "R3": "✗",
+    "detected_runs": 2
+   },
+   {
+    "id": "M0115",
+    "R0": "✓",
+    "R1": "✓",
+    "R2": "✗",
+    "R3": "✗",
+    "detected_runs": 1
+   },
+   {
+    "id": "M0117",
+    "R0": "✓",
+    "R1": "✓",
+    "R2": "✗",
+    "R3": "✗",
+    "detected_runs": 1
+   },
+   {
+    "id": "M0151",
+    "R0": "✓",
+    "R1": "✗",
+    "R2": "✓",
+    "R3": "✓",
+    "detected_runs": 2
+   },
+   {
+    "id": "M0155",
+    "R0": "✓",
+    "R1": "✗",
+    "R2": "✓",
+    "R3": "✓",
+    "detected_runs": 2
+   },
+   {
+    "id": "M0158",
+    "R0": "✓",
+    "R1": "✗",
+    "R2": "✗",
+    "R3": "✓",
+    "detected_runs": 1
+   }
+  ],
+  "not_always": [
+   "M0113",
+   "M0114",
+   "M0115",
+   "M0117",
+   "M0151",
+   "M0155",
+   "M0158"
+  ],
+  "holds": true
+ },
+ "tools": {
+  "M7": "tools/replication/m7_u8.py (tools/explore/u8 unchanged)",
+  "M8_M10": "tools/replication/m8_u456.py (tools/explore/u456, u2 unchanged)",
+  "ref_U3": "tools/replication/ref_u3.py + metrics.u3_rows (tools/explore/u3 helpers)"
+ }
+}

@@ -1,0 +1,13 @@
+req_id,mutants,ai_tests_passing_original,ai_killed,ai_mutation_score,base_killed_pilot,base_mutation_score_pilot,M2,recompute_from_mutants_csv,recompute_equal
+REQ-ACC-004,3,6,3,1.0,1,0.3333,>,1.0,True
+REQ-ACC-005,13,6,13,1.0,13,1.0,=,1.0,True
+REQ-ACC-007,2,5,2,1.0,0,0.0,>,1.0,True
+REQ-ACC-010,4,6,4,1.0,4,1.0,=,1.0,True
+REQ-ACC-011,2,5,2,1.0,2,1.0,=,1.0,True
+REQ-ACC-013,7,6,7,1.0,5,0.7143,>,1.0,True
+REQ-ACC-016,11,7,9,0.8182,6,0.5455,>,0.8182,True
+REQ-ACC-023,0,5,0,,0,,n/a,,True
+REQ-ACC-025,4,5,2,0.5,3,0.75,<,0.5,True
+REQ-ACC-027,27,5,18,0.6667,16,0.5926,>,0.6667,True
+REQ-ACC-031,13,5,11,0.8462,10,0.7692,>,0.8462,True
+REQ-ACC-034,13,5,11,0.8462,9,0.6923,>,0.8462,True

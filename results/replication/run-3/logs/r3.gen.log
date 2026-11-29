@@ -1,0 +1,14 @@
+run 20261129T190930Z-92cdab: gen/runs/20261129T190930Z-92cdab  csv: results/replication/run-3/generation.csv
+  req_id=REQ-ACC-004, requested=5, received=5, valid=5, e3_invalid=0, e3_unparsed_response=0, missing=0, extra=0, pass=5, fail=0, error=0, stop_reason=end_turn, api_error=
+  req_id=REQ-ACC-005, requested=5, received=5, valid=5, e3_invalid=0, e3_unparsed_response=0, missing=0, extra=0, pass=5, fail=0, error=0, stop_reason=end_turn, api_error=
+  req_id=REQ-ACC-007, requested=5, received=5, valid=5, e3_invalid=0, e3_unparsed_response=0, missing=0, extra=0, pass=5, fail=0, error=0, stop_reason=end_turn, api_error=
+  req_id=REQ-ACC-010, requested=5, received=5, valid=5, e3_invalid=0, e3_unparsed_response=0, missing=0, extra=0, pass=5, fail=0, error=0, stop_reason=end_turn, api_error=
+  req_id=REQ-ACC-011, requested=5, received=5, valid=5, e3_invalid=0, e3_unparsed_response=0, missing=0, extra=0, pass=5, fail=0, error=0, stop_reason=end_turn, api_error=
+  req_id=REQ-ACC-013, requested=5, received=5, valid=5, e3_invalid=0, e3_unparsed_response=0, missing=0, extra=0, pass=5, fail=0, error=0, stop_reason=end_turn, api_error=
+  req_id=REQ-ACC-016, requested=5, received=5, valid=5, e3_invalid=0, e3_unparsed_response=0, missing=0, extra=0, pass=5, fail=0, error=0, stop_reason=end_turn, api_error=
+  req_id=REQ-ACC-023, requested=5, received=5, valid=5, e3_invalid=0, e3_unparsed_response=0, missing=0, extra=0, pass=5, fail=0, error=0, stop_reason=end_turn, api_error=
+  req_id=REQ-ACC-025, requested=5, received=5, valid=5, e3_invalid=0, e3_unparsed_response=0, missing=0, extra=0, pass=5, fail=0, error=0, stop_reason=end_turn, api_error=
+  req_id=REQ-ACC-027, requested=5, received=5, valid=5, e3_invalid=0, e3_unparsed_response=0, missing=0, extra=0, pass=5, fail=0, error=0, stop_reason=end_turn, api_error=
+  req_id=REQ-ACC-031, requested=5, received=5, valid=5, e3_invalid=0, e3_unparsed_response=0, missing=0, extra=0, pass=5, fail=0, error=0, stop_reason=end_turn, api_error=
+  req_id=REQ-ACC-034, requested=5, received=5, valid=5, e3_invalid=0, e3_unparsed_response=0, missing=0, extra=0, pass=5, fail=0, error=0, stop_reason=end_turn, api_error=
+exit 0

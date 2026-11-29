@@ -1,0 +1,36 @@
+{
+ "dirty": false,
+ "commit": "40ddc04135664a5c174960e78e76448a69d5da4b",
+ "overrides": {},
+ "n_requirements": 12,
+ "api_error": {},
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "valid": 60,
+ "e3_invalid": 0,
+ "e3_unparsed_response": 0,
+ "missing": 0,
+ "extra": 0,
+ "pass": 60,
+ "fail": 0,
+ "error": 0,
+ "scenario_files": 60,
+ "stop_reasons": [
+  "end_turn"
+ ],
+ "input_tokens": 294216,
+ "output_tokens": 97983,
+ "created": "2026-11-29T19:09:32Z",
+ "results_non_pass": [],
+ "checks": {
+  "dirty_false": true,
+  "overrides_empty": true,
+  "twelve_requirements": true,
+  "no_api_error": true,
+  "model_all_claude-sonnet-5-5": true,
+  "valid+e3+missing=60": true,
+  "no_extra_no_unparsed": true,
+  "scenario_files=valid": true
+ }
+}

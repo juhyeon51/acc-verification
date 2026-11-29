@@ -1,0 +1,30 @@
+{
+ "base_cols": [
+  "base_tests",
+  "base_tests_passing_original",
+  "base_gate1_pass_rate",
+  "base_killed",
+  "base_mutation_score"
+ ],
+ "mutants_rows": [
+  98,
+  98
+ ],
+ "mutants_diff_rows": [],
+ "summary_rows": [
+  12,
+  12
+ ],
+ "summary_base_diff": [],
+ "reqs_equal": true,
+ "gate1_sec": 8.55,
+ "gate2_sec": 1.54,
+ "tracked_changes": "",
+ "untracked": "?? gen/runs/20261129T190930Z-92cdab/\n?? results/replication/run-3/",
+ "checks": {
+  "mutants_98_equal": true,
+  "summary_base_12_equal": true,
+  "reqs_equal_pilot": true,
+  "no_tracked_changes": true
+ }
+}

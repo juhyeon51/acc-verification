@@ -1,0 +1,70 @@
+{
+  "started": "2026-11-29T18:02:03+00:00",
+  "git_head": "db461fc (dirty)",
+  "seconds": 0.39,
+  "inputs": {
+    "baseline": "tests/baseline/acc/scenarios",
+    "ai": "gen/runs/20261126T152900Z-856565/scenarios",
+    "mutants": "results/mutants.csv",
+    "gates_run": "results/gates_run.json",
+    "gate1_review": "results/gate1_review.csv"
+  },
+  "execution": "original library only (build-explore/u456/orig), for U2 main-event trajectories",
+  "event_rules": {
+    "REQ-ACC-004": [
+      "prev.mode != OFF and btn_off",
+      "btn_off"
+    ],
+    "REQ-ACC-007": [
+      "prev.mode ACTIVE and driver_brake",
+      "driver_brake"
+    ],
+    "REQ-ACC-013": [
+      "prev.mode STANDBY/ACTIVE and fault_condition",
+      "fault_condition"
+    ],
+    "REQ-ACC-016": [
+      ">=2 priority conditions hold (given prev.mode)",
+      ">=2 priority-list inputs asserted at once, ignoring prev.mode"
+    ],
+    "REQ-ACC-027": [
+      "releasing (first cycle = system_exit or continued release)",
+      null
+    ],
+    "REQ-ACC-031": [
+      "entry cycle: REQ-ACC-010 applied (ACTIVE->STANDBY by v_ego < v_off)",
+      null
+    ],
+    "REQ-ACC-034": [
+      "mode ACTIVE and imminent and not accel_override",
+      "mode ACTIVE and imminent (TTC < 2.5), else ACTIVE and TTC defined (lead approaching)"
+    ]
+  },
+  "range_reqs": [
+    "REQ-ACC-011",
+    "REQ-ACC-020",
+    "REQ-ACC-023",
+    "REQ-ACC-024",
+    "REQ-ACC-025",
+    "REQ-ACC-036"
+  ],
+  "exact_reqs": [
+    "REQ-ACC-009",
+    "REQ-ACC-017",
+    "REQ-ACC-022",
+    "REQ-ACC-026",
+    "REQ-ACC-027",
+    "REQ-ACC-028",
+    "REQ-ACC-029",
+    "REQ-ACC-034",
+    "REQ-ACC-035"
+  ],
+  "checks": {
+    "trajectory_vs_gate2_original_outcome_mismatch": [],
+    "tests_run_mismatch": []
+  },
+  "counts": {
+    "base": 38,
+    "ai": 60
+  }
+}

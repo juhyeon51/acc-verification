@@ -1,0 +1,6 @@
+id,req,scenario,original,mutant,fail_cycle,output,expected,actual,n_failures
+M0087,REQ-ACC-016,tests/explore/u1_killers/U1-M0087-01.json,pass,fail,5,mode,eq STANDBY,ACTIVE_SPEED,3
+M0088,REQ-ACC-016,tests/explore/u1_killers/U1-M0088-01.json,pass,fail,5,mode,eq STANDBY,ACTIVE_SPEED,3
+M0088,REQ-ACC-016,tests/explore/u1_killers/U1-M0088-02.json,pass,fail,5,mode,eq STANDBY,ACTIVE_SPEED,3
+M0144,REQ-ACC-025,tests/explore/u1_killers/U1-M0144-01.json,pass,fail,9,target_accel,"in [-0.125, 0.0]",0.875,1
+M0165,REQ-ACC-027,tests/explore/u1_killers/U1-M0165-01.json,pass,fail,10,target_accel,eq 0.0,-0.5,1

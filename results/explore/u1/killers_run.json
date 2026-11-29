@@ -1,0 +1,221 @@
+{
+ "note": "failure details: first row = original failure if any, else mutant failure",
+ "runs": [
+  {
+   "scenario": "U1-M0087-01",
+   "mutant": "M0087",
+   "original": "pass",
+   "original_failures": [],
+   "mutant_outcome": "fail",
+   "mutant_failures": [
+    {
+     "step": 3,
+     "cycle": 5,
+     "where": "expect",
+     "output": "mode",
+     "expected": "eq STANDBY",
+     "actual": "ACTIVE_SPEED",
+     "req": "REQ-ACC-016"
+    },
+    {
+     "step": 4,
+     "cycle": 6,
+     "where": "expect",
+     "output": "mode",
+     "expected": "eq STANDBY",
+     "actual": "ACTIVE_SPEED",
+     "req": "REQ-ACC-016"
+    },
+    {
+     "step": 4,
+     "cycle": 7,
+     "where": "expect",
+     "output": "mode",
+     "expected": "eq STANDBY",
+     "actual": "ACTIVE_SPEED",
+     "req": "REQ-ACC-016"
+    }
+   ]
+  },
+  {
+   "scenario": "U1-M0088-01",
+   "mutant": "M0088",
+   "original": "pass",
+   "original_failures": [],
+   "mutant_outcome": "fail",
+   "mutant_failures": [
+    {
+     "step": 3,
+     "cycle": 5,
+     "where": "expect",
+     "output": "mode",
+     "expected": "eq STANDBY",
+     "actual": "ACTIVE_SPEED",
+     "req": "REQ-ACC-016"
+    },
+    {
+     "step": 4,
+     "cycle": 6,
+     "where": "expect",
+     "output": "mode",
+     "expected": "eq STANDBY",
+     "actual": "ACTIVE_SPEED",
+     "req": "REQ-ACC-016"
+    },
+    {
+     "step": 4,
+     "cycle": 7,
+     "where": "expect",
+     "output": "mode",
+     "expected": "eq STANDBY",
+     "actual": "ACTIVE_SPEED",
+     "req": "REQ-ACC-016"
+    }
+   ]
+  },
+  {
+   "scenario": "U1-M0088-02",
+   "mutant": "M0088",
+   "original": "pass",
+   "original_failures": [],
+   "mutant_outcome": "fail",
+   "mutant_failures": [
+    {
+     "step": 3,
+     "cycle": 5,
+     "where": "expect",
+     "output": "mode",
+     "expected": "eq STANDBY",
+     "actual": "ACTIVE_SPEED",
+     "req": "REQ-ACC-016"
+    },
+    {
+     "step": 4,
+     "cycle": 6,
+     "where": "expect",
+     "output": "mode",
+     "expected": "eq STANDBY",
+     "actual": "ACTIVE_SPEED",
+     "req": "REQ-ACC-016"
+    },
+    {
+     "step": 4,
+     "cycle": 7,
+     "where": "expect",
+     "output": "mode",
+     "expected": "eq STANDBY",
+     "actual": "ACTIVE_SPEED",
+     "req": "REQ-ACC-016"
+    }
+   ]
+  },
+  {
+   "scenario": "U1-M0144-01",
+   "mutant": "M0144",
+   "original": "pass",
+   "original_failures": [],
+   "mutant_outcome": "fail",
+   "mutant_failures": [
+    {
+     "step": 3,
+     "cycle": 9,
+     "where": "expect",
+     "output": "target_accel",
+     "expected": "in [-0.125, 0.0]",
+     "actual": 0.875,
+     "req": "REQ-ACC-025"
+    }
+   ]
+  },
+  {
+   "scenario": "U1-M0165-01",
+   "mutant": "M0165",
+   "original": "pass",
+   "original_failures": [],
+   "mutant_outcome": "fail",
+   "mutant_failures": [
+    {
+     "step": 4,
+     "cycle": 10,
+     "where": "expect",
+     "output": "target_accel",
+     "expected": "eq 0.0",
+     "actual": -0.5,
+     "req": "REQ-ACC-026"
+    }
+   ]
+  }
+ ],
+ "cross_matrix": {
+  "U1-M0087-01": {
+   "M0087": "fail",
+   "M0088": "fail",
+   "M0144": "pass",
+   "M0165": "pass",
+   "M0154": "pass",
+   "M0161": "pass",
+   "M0162": "pass",
+   "M0164": "pass",
+   "M0177": "pass",
+   "M0179": "pass",
+   "M0197": "pass",
+   "M0199": "pass"
+  },
+  "U1-M0088-01": {
+   "M0087": "pass",
+   "M0088": "fail",
+   "M0144": "pass",
+   "M0165": "pass",
+   "M0154": "pass",
+   "M0161": "pass",
+   "M0162": "pass",
+   "M0164": "pass",
+   "M0177": "pass",
+   "M0179": "pass",
+   "M0197": "pass",
+   "M0199": "pass"
+  },
+  "U1-M0088-02": {
+   "M0087": "fail",
+   "M0088": "fail",
+   "M0144": "pass",
+   "M0165": "pass",
+   "M0154": "pass",
+   "M0161": "pass",
+   "M0162": "pass",
+   "M0164": "pass",
+   "M0177": "pass",
+   "M0179": "pass",
+   "M0197": "pass",
+   "M0199": "pass"
+  },
+  "U1-M0144-01": {
+   "M0087": "pass",
+   "M0088": "pass",
+   "M0144": "fail",
+   "M0165": "pass",
+   "M0154": "pass",
+   "M0161": "pass",
+   "M0162": "pass",
+   "M0164": "pass",
+   "M0177": "pass",
+   "M0179": "pass",
+   "M0197": "pass",
+   "M0199": "pass"
+  },
+  "U1-M0165-01": {
+   "M0087": "pass",
+   "M0088": "pass",
+   "M0144": "pass",
+   "M0165": "fail",
+   "M0154": "pass",
+   "M0161": "pass",
+   "M0162": "pass",
+   "M0164": "pass",
+   "M0177": "pass",
+   "M0179": "pass",
+   "M0197": "pass",
+   "M0199": "pass"
+  }
+ }
+}

@@ -1,0 +1,146 @@
+{
+  "format": "scenario/1",
+  "id": "U1-M0165-01",
+  "title": "[U1] 저속 해제 후 점진 해제 중 OFF 버튼 -> 그 주기 0.0",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-027"
+  ],
+  "origin": "human",
+  "meta": {
+    "mutant": "M0165",
+    "purpose": "post-seal exploration U1 (results/explore/u1/); not used for RQ1",
+    "author": "Claude Code; expectations computed from requirements text (tools/explore/u1/build_killers.py comments); student reviewed 2026-11-30",
+    "kills": "inactive_now && (...) -> ||: OFF treated as releasing, ramp continues"
+  },
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 10.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 50.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON (precondition, 001)",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001",
+          "note": "precondition"
+        }
+      ]
+    },
+    {
+      "note": "SET (precondition, 005/012/022)",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-005",
+          "note": "precondition"
+        },
+        {
+          "out": "target_accel",
+          "eq": -0.125,
+          "req": "REQ-ACC-022",
+          "note": "precondition: clamp(-4, -0.125, 0.125)"
+        }
+      ]
+    },
+    {
+      "note": "decelerate to a_prev = -1.0 (precondition, 022)",
+      "repeat": 7,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-016",
+          "note": "hold; sub-mode by 012"
+        }
+      ],
+      "expect_last": [
+        {
+          "out": "target_accel",
+          "eq": -1.0,
+          "req": "REQ-ACC-022",
+          "note": "precondition: 8 cycles of -0.125 from 0"
+        }
+      ]
+    },
+    {
+      "note": "low-speed exit: v_ego 5.0 < v_off",
+      "in": {
+        "v_ego": 5.0
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-010",
+          "note": "precondition"
+        },
+        {
+          "out": "target_accel",
+          "eq": -0.75,
+          "req": "REQ-ACC-027",
+          "note": "releasing (system_exit): min(0, -1.0 + 0.25)"
+        }
+      ]
+    },
+    {
+      "note": "btn_off while releasing",
+      "pulse": {
+        "btn_off": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "OFF",
+          "req": "REQ-ACC-004",
+          "note": "precondition"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.0,
+          "req": "REQ-ACC-026",
+          "note": "mode OFF is never releasing -> 027 not applicable, 026 gives 0.0"
+        }
+      ]
+    },
+    {
+      "note": "OFF held",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "OFF",
+          "req": "REQ-ACC-003"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.0,
+          "req": "REQ-ACC-026"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+id,function,change,random_scenarios,total_cycles,random_cycles,designated_cases,designated_cycles,output_diff_cycles,state_only_diff_cycles,output_diff_scenarios,state_only_diff_scenarios,verdict,arbitrary_state_output_diffs,killer
+M0154,is_releasing,L518:45 && -> ||,3000,1871710,596590,9240,1275120,0,0,0,0,동등(차이 없음),0/200000,
+M0161,is_releasing,L519:81 && -> ||,3000,1871710,596590,9240,1275120,0,0,0,0,동등(차이 없음),3661/200000,
+M0162,is_releasing,L519:91 < -> <=,3000,1871710,596590,9240,1275120,0,0,0,0,동등(차이 없음),0/200000,
+M0164,is_releasing,L519:93 0.0 -> 1.0,3000,1871710,596590,9240,1275120,0,0,0,0,동등(차이 없음),0/200000,
+M0177,release_ramp_rule,L548:22 > -> >=,3000,1871710,596590,9240,1275120,0,0,0,0,동등(차이 없음),0/200000,
+M0179,release_ramp_rule,L548:24 0.0 -> 1.0,3000,1871710,596590,9240,1275120,0,0,0,0,동등(차이 없음),0/200000,
+M0197,update_notice,L615:24 > -> >=,3000,1871710,596590,9240,1275120,0,430816,0,12240,동등(상태 차이만),0/200000,
+M0199,update_notice,L615:26 0 -> 1,3000,1871710,596590,9240,1275120,0,0,0,0,동등(차이 없음),0/200000,

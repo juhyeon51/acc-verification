@@ -1,0 +1,105 @@
+{
+  "format": "scenario/1",
+  "id": "U1-M0087-01",
+  "title": "[U1] ACTIVE에서 driver_brake만 true -> 같은 주기 STANDBY",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-016"
+  ],
+  "origin": "human",
+  "meta": {
+    "mutant": "M0087",
+    "purpose": "post-seal exploration U1 (results/explore/u1/); not used for RQ1",
+    "author": "Claude Code; expectations computed from requirements text (tools/explore/u1/build_killers.py comments); student reviewed 2026-11-30",
+    "kills": "fault_hold || brake -> &&: brake rule skipped unless FAULT hold, ACTIVE kept"
+  },
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 50.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON (precondition, 001)",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001",
+          "note": "precondition"
+        }
+      ]
+    },
+    {
+      "note": "SET (precondition, 005/012)",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-005",
+          "note": "precondition; sub-mode by 012"
+        }
+      ]
+    },
+    {
+      "note": "ACTIVE held, no condition (016)",
+      "repeat": 3,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-016",
+          "note": "no transition condition -> hold; sub-mode by 012"
+        }
+      ]
+    },
+    {
+      "note": "driver_brake only, from ACTIVE",
+      "in": {
+        "driver_brake": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-016",
+          "note": "highest condition = driver brake -> STANDBY same cycle"
+        }
+      ]
+    },
+    {
+      "note": "brake released, STANDBY held",
+      "in": {
+        "driver_brake": false
+      },
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-016",
+          "note": "no condition -> hold prev.mode"
+        }
+      ]
+    }
+  ]
+}

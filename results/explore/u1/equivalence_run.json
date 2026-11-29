@@ -1,0 +1,780 @@
+{
+ "seed": 20261130,
+ "random_scenarios": 3000,
+ "comparison": "outputs (7) and next state (4) every cycle; doubles ==, NaN==NaN",
+ "verdict_rule": "any reachable output diff -> gap; arbitrary_state_probe is supplementary",
+ "coverage_original": {
+  "random": {
+   "ACTIVE->FAULT system_exit a_prev<0": 613,
+   "ACTIVE->FAULT system_exit a_prev=0": 399,
+   "ACTIVE->FAULT system_exit a_prev>0": 351,
+   "ACTIVE->STANDBY driver_exit(brake/cancel) a_prev<0": 3391,
+   "ACTIVE->STANDBY driver_exit(brake/cancel) a_prev=0": 2029,
+   "ACTIVE->STANDBY driver_exit(brake/cancel) a_prev>0": 1751,
+   "ACTIVE->STANDBY system_exit a_prev<0": 2423,
+   "ACTIVE->STANDBY system_exit a_prev=0": 759,
+   "ACTIVE->STANDBY system_exit a_prev>0": 418,
+   "STANDBY->FAULT": 5664,
+   "prev STANDBY/FAULT, a_prev<0": 3753,
+   "prev STANDBY/FAULT, a_prev=0": 416966,
+   "prev notice_remaining=0": 522008,
+   "prev notice_remaining=0 in STANDBY/FAULT": 350960,
+   "prev notice_remaining=1": 751,
+   "prev notice_remaining=40": 3591,
+   "releasing(prev) + accel_override": 252,
+   "releasing(prev) + btn_cancel": 365,
+   "releasing(prev) + btn_off": 356,
+   "releasing(prev) + btn_on": 45,
+   "releasing(prev) + btn_set": 1097,
+   "releasing(prev) + driver_brake": 286,
+   "releasing(prev) + fault input": 483
+  },
+  "designated": {
+   "ACTIVE->FAULT system_exit a_prev<0": 2430,
+   "ACTIVE->FAULT system_exit a_prev=0": 483,
+   "ACTIVE->FAULT system_exit a_prev>0": 1608,
+   "ACTIVE->STANDBY driver_exit(brake/cancel) a_prev<0": 732,
+   "ACTIVE->STANDBY driver_exit(brake/cancel) a_prev=0": 200,
+   "ACTIVE->STANDBY driver_exit(brake/cancel) a_prev>0": 476,
+   "ACTIVE->STANDBY system_exit a_prev<0": 10416,
+   "ACTIVE->STANDBY system_exit a_prev=0": 222,
+   "ACTIVE->STANDBY system_exit a_prev>0": 780,
+   "STANDBY->FAULT": 9834,
+   "prev STANDBY/FAULT, a_prev<0": 62936,
+   "prev STANDBY/FAULT, a_prev=0": 868049,
+   "prev notice_remaining=0": 823328,
+   "prev notice_remaining=0 in STANDBY/FAULT": 479325,
+   "prev notice_remaining=1": 11286,
+   "prev notice_remaining=40": 11418,
+   "releasing(prev) + accel_override": 156,
+   "releasing(prev) + btn_cancel": 78,
+   "releasing(prev) + btn_off": 78,
+   "releasing(prev) + btn_on": 78,
+   "releasing(prev) + btn_set": 78,
+   "releasing(prev) + driver_brake": 156,
+   "releasing(prev) + fault input": 2456
+  }
+ },
+ "results": [
+  {
+   "id": "M0154",
+   "random": {
+    "scenarios": 3000,
+    "cycles": 596590,
+    "output_diff_cycles": 0,
+    "state_only_diff_cycles": 0,
+    "output_diff_scenarios": 0,
+    "state_only_diff_scenarios": 0,
+    "first_diff": null
+   },
+   "designated": {
+    "scenarios": 9240,
+    "cycles": 1275120,
+    "output_diff_cycles": 0,
+    "state_only_diff_cycles": 0,
+    "output_diff_scenarios": 0,
+    "state_only_diff_scenarios": 0,
+    "first_diff": null
+   },
+   "arbitrary_state_probe": {
+    "steps": 200000,
+    "output_diffs": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "M0161",
+   "random": {
+    "scenarios": 3000,
+    "cycles": 596590,
+    "output_diff_cycles": 0,
+    "state_only_diff_cycles": 0,
+    "output_diff_scenarios": 0,
+    "state_only_diff_scenarios": 0,
+    "first_diff": null
+   },
+   "designated": {
+    "scenarios": 9240,
+    "cycles": 1275120,
+    "output_diff_cycles": 0,
+    "state_only_diff_cycles": 0,
+    "output_diff_scenarios": 0,
+    "state_only_diff_scenarios": 0,
+    "first_diff": null
+   },
+   "arbitrary_state_probe": {
+    "steps": 200000,
+    "output_diffs": 3661,
+    "examples": [
+     {
+      "state": {
+       "mode": 0,
+       "target_accel": -2.280362051775586,
+       "time_gap": 1.5,
+       "notice_remaining": 41
+      },
+      "input": {
+       "v_ego": 7.76338356615249,
+       "v_set": 32.521713698880006,
+       "lead_detected": false,
+       "range_valid": true,
+       "c": 50.668775632577834,
+       "dv": 0.5361803842634578,
+       "driver_brake": false,
+       "accel_override": false,
+       "btn_on": true,
+       "btn_off": false,
+       "btn_set": false,
+       "btn_cancel": false,
+       "btn_gap": false,
+       "sensor_valid": true,
+       "engine_fault": false,
+       "brake_fault": false
+      },
+      "orig_out": {
+       "mode": 1,
+       "target_accel": 0.0,
+       "time_gap": 1.5,
+       "fault_indicator": false,
+       "deactivation_notice": true,
+       "vehicle_detected": false,
+       "takeover_request": false
+      },
+      "mut_out": {
+       "mode": 1,
+       "target_accel": -2.05339024816019,
+       "time_gap": 1.5,
+       "fault_indicator": false,
+       "deactivation_notice": true,
+       "vehicle_detected": false,
+       "takeover_request": false
+      }
+     },
+     {
+      "state": {
+       "mode": 0,
+       "target_accel": -0.8646100069469353,
+       "time_gap": 1.0,
+       "notice_remaining": 35
+      },
+      "input": {
+       "v_ego": 4.87937061086948,
+       "v_set": 40.228209669483505,
+       "lead_detected": false,
+       "range_valid": true,
+       "c": 51.89982874593406,
+       "dv": 0.5623602206734596,
+       "driver_brake": false,
+       "accel_override": false,
+       "btn_on": true,
+       "btn_off": false,
+       "btn_set": false,
+       "btn_cancel": false,
+       "btn_gap": false,
+       "sensor_valid": true,
+       "engine_fault": false,
+       "brake_fault": false
+      },
+      "orig_out": {
+       "mode": 1,
+       "target_accel": 0.0,
+       "time_gap": 1.5,
+       "fault_indicator": false,
+       "deactivation_notice": true,
+       "vehicle_detected": false,
+       "takeover_request": false
+      },
+      "mut_out": {
+       "mode": 1,
+       "target_accel": -0.6146100069469353,
+       "time_gap": 1.5,
+       "fault_indicator": false,
+       "deactivation_notice": true,
+       "vehicle_detected": false,
+       "takeover_request": false
+      }
+     },
+     {
+      "state": {
+       "mode": 0,
+       "target_accel": -3.8803196261629536,
+       "time_gap": 1.5,
+       "notice_remaining": -1
+      },
+      "input": {
+       "v_ego": 18.525872587870687,
+       "v_set": 11.880616669588036,
+       "lead_detected": false,
+       "range_valid": true,
+       "c": 47.38480962724836,
+       "dv": -0.09648713297114327,
+       "driver_brake": false,
+       "accel_override": false,
+       "btn_on": true,
+       "btn_off": false,
+       "btn_set": true,
+       "btn_cancel": false,
+       "btn_gap": false,
+       "sensor_valid": true,
+       "engine_fault": false,
+       "brake_fault": false
+      },
+      "orig_out": {
+       "mode": 1,
+       "target_accel": 0.0,
+       "time_gap": 1.5,
+       "fault_indicator": false,
+       "deactivation_notice": false,
+       "vehicle_detected": false,
+       "takeover_request": false
+      },
+      "mut_out": {
+       "mode": 1,
+       "target_accel": -3.647412741212931,
+       "time_gap": 1.5,
+       "fault_indicator": false,
+       "deactivation_notice": false,
+       "vehicle_detected": false,
+       "takeover_request": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "M0162",
+   "random": {
+    "scenarios": 3000,
+    "cycles": 596590,
+    "output_diff_cycles": 0,
+    "state_only_diff_cycles": 0,
+    "output_diff_scenarios": 0,
+    "state_only_diff_scenarios": 0,
+    "first_diff": null
+   },
+   "designated": {
+    "scenarios": 9240,
+    "cycles": 1275120,
+    "output_diff_cycles": 0,
+    "state_only_diff_cycles": 0,
+    "output_diff_scenarios": 0,
+    "state_only_diff_scenarios": 0,
+    "first_diff": null
+   },
+   "arbitrary_state_probe": {
+    "steps": 200000,
+    "output_diffs": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "M0164",
+   "random": {
+    "scenarios": 3000,
+    "cycles": 596590,
+    "output_diff_cycles": 0,
+    "state_only_diff_cycles": 0,
+    "output_diff_scenarios": 0,
+    "state_only_diff_scenarios": 0,
+    "first_diff": null
+   },
+   "designated": {
+    "scenarios": 9240,
+    "cycles": 1275120,
+    "output_diff_cycles": 0,
+    "state_only_diff_cycles": 0,
+    "output_diff_scenarios": 0,
+    "state_only_diff_scenarios": 0,
+    "first_diff": null
+   },
+   "arbitrary_state_probe": {
+    "steps": 200000,
+    "output_diffs": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "M0177",
+   "random": {
+    "scenarios": 3000,
+    "cycles": 596590,
+    "output_diff_cycles": 0,
+    "state_only_diff_cycles": 0,
+    "output_diff_scenarios": 0,
+    "state_only_diff_scenarios": 0,
+    "first_diff": null
+   },
+   "designated": {
+    "scenarios": 9240,
+    "cycles": 1275120,
+    "output_diff_cycles": 0,
+    "state_only_diff_cycles": 0,
+    "output_diff_scenarios": 0,
+    "state_only_diff_scenarios": 0,
+    "first_diff": null
+   },
+   "arbitrary_state_probe": {
+    "steps": 200000,
+    "output_diffs": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "M0179",
+   "random": {
+    "scenarios": 3000,
+    "cycles": 596590,
+    "output_diff_cycles": 0,
+    "state_only_diff_cycles": 0,
+    "output_diff_scenarios": 0,
+    "state_only_diff_scenarios": 0,
+    "first_diff": null
+   },
+   "designated": {
+    "scenarios": 9240,
+    "cycles": 1275120,
+    "output_diff_cycles": 0,
+    "state_only_diff_cycles": 0,
+    "output_diff_scenarios": 0,
+    "state_only_diff_scenarios": 0,
+    "first_diff": null
+   },
+   "arbitrary_state_probe": {
+    "steps": 200000,
+    "output_diffs": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "M0197",
+   "random": {
+    "scenarios": 3000,
+    "cycles": 596590,
+    "output_diff_cycles": 0,
+    "state_only_diff_cycles": 180775,
+    "output_diff_scenarios": 0,
+    "state_only_diff_scenarios": 3000,
+    "first_diff": {
+     "index": 0,
+     "name": "random#0",
+     "has_output_diff": false,
+     "records": [
+      {
+       "cycle": 0,
+       "out_diff": [],
+       "state_diff": [
+        "notice_remaining"
+       ],
+       "orig_out": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "fault_indicator": false,
+        "deactivation_notice": false,
+        "vehicle_detected": false,
+        "takeover_request": false
+       },
+       "mut_out": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "fault_indicator": false,
+        "deactivation_notice": false,
+        "vehicle_detected": false,
+        "takeover_request": false
+       },
+       "orig_next": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "notice_remaining": 0
+       },
+       "mut_next": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "notice_remaining": -1
+       },
+       "prev_orig": {
+        "mode": 0,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "notice_remaining": 0
+       },
+       "input": {
+        "v_ego": 25.26175184361425,
+        "v_set": 25.814570187062102,
+        "lead_detected": false,
+        "range_valid": true,
+        "c": 47.47071151454808,
+        "dv": 0.7934249683005017,
+        "driver_brake": false,
+        "accel_override": false,
+        "btn_on": true,
+        "btn_off": false,
+        "btn_set": false,
+        "btn_cancel": false,
+        "btn_gap": false,
+        "sensor_valid": true,
+        "engine_fault": false,
+        "brake_fault": false
+       }
+      },
+      {
+       "cycle": 2,
+       "out_diff": [],
+       "state_diff": [
+        "notice_remaining"
+       ],
+       "orig_out": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "fault_indicator": false,
+        "deactivation_notice": false,
+        "vehicle_detected": false,
+        "takeover_request": false
+       },
+       "mut_out": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "fault_indicator": false,
+        "deactivation_notice": false,
+        "vehicle_detected": false,
+        "takeover_request": false
+       },
+       "orig_next": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "notice_remaining": 0
+       },
+       "mut_next": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "notice_remaining": -1
+       },
+       "prev_orig": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "notice_remaining": 0
+       },
+       "input": {
+        "v_ego": 25.076649012082665,
+        "v_set": 18.680092710364256,
+        "lead_detected": false,
+        "range_valid": true,
+        "c": 45.639036483664995,
+        "dv": -0.08998821930788281,
+        "driver_brake": false,
+        "accel_override": false,
+        "btn_on": false,
+        "btn_off": false,
+        "btn_set": false,
+        "btn_cancel": false,
+        "btn_gap": false,
+        "sensor_valid": true,
+        "engine_fault": false,
+        "brake_fault": false
+       }
+      },
+      {
+       "cycle": 15,
+       "out_diff": [],
+       "state_diff": [
+        "notice_remaining"
+       ],
+       "orig_out": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "fault_indicator": false,
+        "deactivation_notice": false,
+        "vehicle_detected": false,
+        "takeover_request": false
+       },
+       "mut_out": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "fault_indicator": false,
+        "deactivation_notice": false,
+        "vehicle_detected": false,
+        "takeover_request": false
+       },
+       "orig_next": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "notice_remaining": 0
+       },
+       "mut_next": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "notice_remaining": -1
+       },
+       "prev_orig": {
+        "mode": 0,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "notice_remaining": 0
+       },
+       "input": {
+        "v_ego": 24.410154134644774,
+        "v_set": 14.019918147315016,
+        "lead_detected": true,
+        "range_valid": true,
+        "c": 37.085362499653094,
+        "dv": 0.8691499592441163,
+        "driver_brake": false,
+        "accel_override": false,
+        "btn_on": true,
+        "btn_off": false,
+        "btn_set": false,
+        "btn_cancel": false,
+        "btn_gap": true,
+        "sensor_valid": true,
+        "engine_fault": false,
+        "brake_fault": false
+       }
+      }
+     ]
+    }
+   },
+   "designated": {
+    "scenarios": 9240,
+    "cycles": 1275120,
+    "output_diff_cycles": 0,
+    "state_only_diff_cycles": 250041,
+    "output_diff_scenarios": 0,
+    "state_only_diff_scenarios": 9240,
+    "first_diff": {
+     "index": 0,
+     "name": "a=-2|exit=low_5.5|j=0|event=none",
+     "has_output_diff": false,
+     "records": [
+      {
+       "cycle": 0,
+       "out_diff": [],
+       "state_diff": [
+        "notice_remaining"
+       ],
+       "orig_out": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "fault_indicator": false,
+        "deactivation_notice": false,
+        "vehicle_detected": false,
+        "takeover_request": false
+       },
+       "mut_out": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "fault_indicator": false,
+        "deactivation_notice": false,
+        "vehicle_detected": false,
+        "takeover_request": false
+       },
+       "orig_next": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "notice_remaining": 0
+       },
+       "mut_next": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "notice_remaining": -1
+       },
+       "prev_orig": {
+        "mode": 0,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "notice_remaining": 0
+       },
+       "input": {
+        "v_ego": 20.0,
+        "v_set": 25.0,
+        "lead_detected": false,
+        "range_valid": true,
+        "c": 50.0,
+        "dv": 0.0,
+        "driver_brake": false,
+        "accel_override": false,
+        "btn_on": true,
+        "btn_off": false,
+        "btn_set": false,
+        "btn_cancel": false,
+        "btn_gap": false,
+        "sensor_valid": true,
+        "engine_fault": false,
+        "brake_fault": false
+       }
+      },
+      {
+       "cycle": 62,
+       "out_diff": [],
+       "state_diff": [
+        "notice_remaining"
+       ],
+       "orig_out": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "fault_indicator": false,
+        "deactivation_notice": false,
+        "vehicle_detected": false,
+        "takeover_request": false
+       },
+       "mut_out": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "fault_indicator": false,
+        "deactivation_notice": false,
+        "vehicle_detected": false,
+        "takeover_request": false
+       },
+       "orig_next": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "notice_remaining": 0
+       },
+       "mut_next": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "notice_remaining": -1
+       },
+       "prev_orig": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "notice_remaining": 0
+       },
+       "input": {
+        "v_ego": 5.5,
+        "v_set": 15.0,
+        "lead_detected": false,
+        "range_valid": true,
+        "c": 50.0,
+        "dv": 0.0,
+        "driver_brake": false,
+        "accel_override": false,
+        "btn_on": false,
+        "btn_off": false,
+        "btn_set": false,
+        "btn_cancel": false,
+        "btn_gap": false,
+        "sensor_valid": true,
+        "engine_fault": false,
+        "brake_fault": false
+       }
+      },
+      {
+       "cycle": 64,
+       "out_diff": [],
+       "state_diff": [
+        "notice_remaining"
+       ],
+       "orig_out": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "fault_indicator": false,
+        "deactivation_notice": false,
+        "vehicle_detected": false,
+        "takeover_request": false
+       },
+       "mut_out": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "fault_indicator": false,
+        "deactivation_notice": false,
+        "vehicle_detected": false,
+        "takeover_request": false
+       },
+       "orig_next": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "notice_remaining": 0
+       },
+       "mut_next": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "notice_remaining": -1
+       },
+       "prev_orig": {
+        "mode": 1,
+        "target_accel": 0.0,
+        "time_gap": 1.5,
+        "notice_remaining": 0
+       },
+       "input": {
+        "v_ego": 5.5,
+        "v_set": 15.0,
+        "lead_detected": false,
+        "range_valid": true,
+        "c": 50.0,
+        "dv": 0.0,
+        "driver_brake": false,
+        "accel_override": false,
+        "btn_on": false,
+        "btn_off": false,
+        "btn_set": false,
+        "btn_cancel": false,
+        "btn_gap": false,
+        "sensor_valid": true,
+        "engine_fault": false,
+        "brake_fault": false
+       }
+      }
+     ]
+    }
+   },
+   "arbitrary_state_probe": {
+    "steps": 200000,
+    "output_diffs": 0,
+    "examples": []
+   }
+  },
+  {
+   "id": "M0199",
+   "random": {
+    "scenarios": 3000,
+    "cycles": 596590,
+    "output_diff_cycles": 0,
+    "state_only_diff_cycles": 0,
+    "output_diff_scenarios": 0,
+    "state_only_diff_scenarios": 0,
+    "first_diff": null
+   },
+   "designated": {
+    "scenarios": 9240,
+    "cycles": 1275120,
+    "output_diff_cycles": 0,
+    "state_only_diff_cycles": 0,
+    "output_diff_scenarios": 0,
+    "state_only_diff_scenarios": 0,
+    "first_diff": null
+   },
+   "arbitrary_state_probe": {
+    "steps": 200000,
+    "output_diffs": 0,
+    "examples": []
+   }
+  }
+ ],
+ "sec": 24.7
+}

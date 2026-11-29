@@ -1,0 +1,229 @@
+{
+ "random": 20000,
+ "cycles": 300,
+ "seed": 20261130,
+ "mutants": {
+  "M0087": {
+   "function": "resolve_transition",
+   "targets": [
+    "REQ-ACC-016"
+   ],
+   "change": "L326:9 || -> &&",
+   "random_out_diff": 2226,
+   "random_state_only_diff": 0,
+   "directed_state_only_diff": [],
+   "first_example": {
+    "source": "active_brake",
+    "cycle": 5,
+    "diff": "{'mode': (1, 2), 'target_accel': (0.0, 0.625)}"
+   },
+   "directed_cases": 331,
+   "directed_out_diff_n": 6,
+   "directed_state_only_diff_n": 0
+  },
+  "M0088": {
+   "function": "resolve_transition",
+   "targets": [
+    "REQ-ACC-016"
+   ],
+   "change": "L327:9 || -> &&",
+   "random_out_diff": 5585,
+   "random_state_only_diff": 0,
+   "directed_state_only_diff": [],
+   "first_example": {
+    "source": "active_brake",
+    "cycle": 5,
+    "diff": "{'mode': (1, 2), 'target_accel': (0.0, 0.625)}"
+   },
+   "directed_cases": 331,
+   "directed_out_diff_n": 10,
+   "directed_state_only_diff_n": 0
+  },
+  "M0144": {
+   "function": "apply_rate_limit",
+   "targets": [
+    "REQ-ACC-025"
+   ],
+   "change": "L480:44 0.0 -> 1.0",
+   "random_out_diff": 2519,
+   "random_state_only_diff": 0,
+   "directed_state_only_diff": [],
+   "first_example": {
+    "source": "active_v_off_edge",
+    "cycle": 5,
+    "diff": "{'target_accel': (0.0, 0.2546666666666667)}"
+   },
+   "directed_cases": 331,
+   "directed_out_diff_n": 23,
+   "directed_state_only_diff_n": 0
+  },
+  "M0154": {
+   "function": "is_releasing",
+   "targets": [
+    "REQ-ACC-026",
+    "REQ-ACC-027",
+    "REQ-ACC-028"
+   ],
+   "change": "L518:45 && -> ||",
+   "random_out_diff": 0,
+   "random_state_only_diff": 0,
+   "directed_state_only_diff": [],
+   "first_example": null,
+   "directed_cases": 331,
+   "directed_out_diff_n": 0,
+   "directed_state_only_diff_n": 0
+  },
+  "M0161": {
+   "function": "is_releasing",
+   "targets": [
+    "REQ-ACC-026",
+    "REQ-ACC-027",
+    "REQ-ACC-028"
+   ],
+   "change": "L519:81 && -> ||",
+   "random_out_diff": 0,
+   "random_state_only_diff": 0,
+   "directed_state_only_diff": [],
+   "first_example": null,
+   "directed_cases": 331,
+   "directed_out_diff_n": 0,
+   "directed_state_only_diff_n": 0
+  },
+  "M0162": {
+   "function": "is_releasing",
+   "targets": [
+    "REQ-ACC-026",
+    "REQ-ACC-027",
+    "REQ-ACC-028"
+   ],
+   "change": "L519:91 < -> <=",
+   "random_out_diff": 0,
+   "random_state_only_diff": 0,
+   "directed_state_only_diff": [],
+   "first_example": null,
+   "directed_cases": 331,
+   "directed_out_diff_n": 0,
+   "directed_state_only_diff_n": 0
+  },
+  "M0164": {
+   "function": "is_releasing",
+   "targets": [
+    "REQ-ACC-026",
+    "REQ-ACC-027",
+    "REQ-ACC-028"
+   ],
+   "change": "L519:93 0.0 -> 1.0",
+   "random_out_diff": 0,
+   "random_state_only_diff": 0,
+   "directed_state_only_diff": [],
+   "first_example": null,
+   "directed_cases": 331,
+   "directed_out_diff_n": 0,
+   "directed_state_only_diff_n": 0
+  },
+  "M0165": {
+   "function": "is_releasing",
+   "targets": [
+    "REQ-ACC-026",
+    "REQ-ACC-027",
+    "REQ-ACC-028"
+   ],
+   "change": "L521:25 && -> ||",
+   "random_out_diff": 101,
+   "random_state_only_diff": 0,
+   "directed_state_only_diff": [],
+   "first_example": {
+    "source": "decel2_sensor_off1",
+    "cycle": 6,
+    "diff": "{'target_accel': (0.0, -0.125)}"
+   },
+   "directed_cases": 331,
+   "directed_out_diff_n": 23,
+   "directed_state_only_diff_n": 0
+  },
+  "M0177": {
+   "function": "release_ramp_rule",
+   "targets": [
+    "REQ-ACC-027"
+   ],
+   "change": "L548:22 > -> >=",
+   "random_out_diff": 0,
+   "random_state_only_diff": 0,
+   "directed_state_only_diff": [],
+   "first_example": null,
+   "directed_cases": 331,
+   "directed_out_diff_n": 0,
+   "directed_state_only_diff_n": 0
+  },
+  "M0179": {
+   "function": "release_ramp_rule",
+   "targets": [
+    "REQ-ACC-027"
+   ],
+   "change": "L548:24 0.0 -> 1.0",
+   "random_out_diff": 0,
+   "random_state_only_diff": 0,
+   "directed_state_only_diff": [],
+   "first_example": null,
+   "directed_cases": 331,
+   "directed_out_diff_n": 0,
+   "directed_state_only_diff_n": 0
+  },
+  "M0197": {
+   "function": "update_notice",
+   "targets": [
+    "REQ-ACC-031"
+   ],
+   "change": "L615:24 > -> >=",
+   "random_out_diff": 0,
+   "random_state_only_diff": 20000,
+   "directed_state_only_diff": [
+    "active_brake",
+    "active_brake_pulse",
+    "active_cancel",
+    "active_cancel_pulse",
+    "active_brake+cancel"
+   ],
+   "first_example": null,
+   "directed_cases": 331,
+   "directed_out_diff_n": 0,
+   "directed_state_only_diff_n": 331
+  },
+  "M0199": {
+   "function": "update_notice",
+   "targets": [
+    "REQ-ACC-031"
+   ],
+   "change": "L615:26 0 -> 1",
+   "random_out_diff": 0,
+   "random_state_only_diff": 0,
+   "directed_state_only_diff": [],
+   "first_example": null,
+   "directed_cases": 331,
+   "directed_out_diff_n": 0,
+   "directed_state_only_diff_n": 0
+  }
+ },
+ "killers": {
+  "KM-M0087.json": {
+   "mutant": "M0087",
+   "orig": "pass",
+   "mutant_outcome": "fail"
+  },
+  "KM-M0088.json": {
+   "mutant": "M0088",
+   "orig": "pass",
+   "mutant_outcome": "fail"
+  },
+  "KM-M0144.json": {
+   "mutant": "M0144",
+   "orig": "pass",
+   "mutant_outcome": "fail"
+  },
+  "KM-M0165.json": {
+   "mutant": "M0165",
+   "orig": "pass",
+   "mutant_outcome": "fail"
+  }
+ }
+}

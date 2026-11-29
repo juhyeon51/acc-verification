@@ -1,0 +1,95 @@
+{
+  "format": "scenario/1",
+  "id": "KM-M0144",
+  "title": "[탐색] 가속 중(a_prev>0) 거리 불명 선행차 -> a_ref = 0 기준 허용 구간",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-025"
+  ],
+  "origin": "human",
+  "meta": {
+    "mutant": "M0144",
+    "purpose": "post-seal exploration (results/explore/both_missed.csv); not used for RQ1",
+    "author": "Claude Code, expectations derived from requirements text; student review pending",
+    "kills": "a_ref = min(a_prev, 1.0): keeps positive accel under inhibit"
+  },
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 50.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-005"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.125,
+          "tol": 1e-06,
+          "req": "REQ-ACC-022",
+          "note": "a_cmd = 0.4*(25-20) = 2.0; clamp to a_prev 0 + da_max 0.125"
+        }
+      ]
+    },
+    {
+      "expect": [
+        {
+          "out": "target_accel",
+          "eq": 0.25,
+          "tol": 1e-06,
+          "req": "REQ-ACC-022",
+          "note": "0.125 + 0.125"
+        }
+      ]
+    },
+    {
+      "in": {
+        "lead_detected": true,
+        "range_valid": false
+      },
+      "expect": [
+        {
+          "out": "target_accel",
+          "in": [
+            -0.125,
+            0.0
+          ],
+          "req": "REQ-ACC-025",
+          "note": "accel_inhibit (020): a_ref = min(0.25, 0) = 0, U = 0; I = [-0.125, 0.125] ∩ [-3.5, 0]"
+        }
+      ]
+    }
+  ]
+}

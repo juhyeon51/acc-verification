@@ -1,0 +1,297 @@
+{
+ "source": "results/gates_run.json",
+ "neutral": "/home/juhyeon/AJOU/4-1/Undergraduate_Project/acc-verification/gates/neutral/NEUTRAL-ACC.json",
+ "neutral_instrumented_lines_total": 282,
+ "neutral_executed_lines_total": 218,
+ "rows": [
+  {
+   "req_id": "REQ-ACC-005",
+   "function": "src/acc.c::rule_set_activate",
+   "tags": [
+    "REQ-ACC-005"
+   ],
+   "start": 237,
+   "end": 246,
+   "source_lines": 10,
+   "instrumented_lines": 6,
+   "instrumented": [
+    237,
+    239,
+    241,
+    242,
+    243,
+    245
+   ],
+   "neutral_executed_lines": 6,
+   "remaining_lines": 0,
+   "remaining": [],
+   "not_instrumented_in_range": [
+    238,
+    240,
+    244,
+    246
+   ],
+   "neutral_branches": 8,
+   "branches_hit_by_scenarios_not_neutral": [
+    [
+     241,
+     3
+    ],
+    [
+     241,
+     5
+    ],
+    [
+     241,
+     7
+    ],
+    [
+     242,
+     1
+    ]
+   ],
+   "first_line_text": "static Transition rule_set_activate(const RuleCtx *c)"
+  },
+  {
+   "req_id": "REQ-ACC-005",
+   "function": "(requirement total)",
+   "remaining_recomputed": 0,
+   "gate1_remaining_lines_in_gates_run": 0,
+   "match": true
+  },
+  {
+   "req_id": "REQ-ACC-011",
+   "function": "src/acc.c::inhibit_low_speed",
+   "tags": [
+    "REQ-ACC-011"
+   ],
+   "start": 465,
+   "end": 468,
+   "source_lines": 4,
+   "instrumented_lines": 2,
+   "instrumented": [
+    465,
+    467
+   ],
+   "neutral_executed_lines": 2,
+   "remaining_lines": 0,
+   "remaining": [],
+   "not_instrumented_in_range": [
+    466,
+    468
+   ],
+   "neutral_branches": 0,
+   "branches_hit_by_scenarios_not_neutral": [],
+   "first_line_text": "static bool inhibit_low_speed(double v_ego)"
+  },
+  {
+   "req_id": "REQ-ACC-011",
+   "function": "(requirement total)",
+   "remaining_recomputed": 0,
+   "gate1_remaining_lines_in_gates_run": 0,
+   "match": true
+  },
+  {
+   "req_id": "REQ-ACC-016",
+   "function": "src/acc.c::resolve_transition",
+   "tags": [
+    "REQ-ACC-016"
+   ],
+   "start": 318,
+   "end": 338,
+   "source_lines": 21,
+   "instrumented_lines": 16,
+   "instrumented": [
+    318,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    335,
+    336,
+    337
+   ],
+   "neutral_executed_lines": 16,
+   "remaining_lines": 0,
+   "remaining": [],
+   "not_instrumented_in_range": [
+    319,
+    320,
+    321,
+    334,
+    338
+   ],
+   "neutral_branches": 13,
+   "branches_hit_by_scenarios_not_neutral": [
+    [
+     322,
+     3
+    ],
+    [
+     323,
+     3
+    ],
+    [
+     324,
+     3
+    ],
+    [
+     325,
+     3
+    ],
+    [
+     326,
+     3
+    ],
+    [
+     328,
+     3
+    ],
+    [
+     330,
+     3
+    ],
+    [
+     332,
+     2
+    ]
+   ],
+   "first_line_text": "static ModeDecision resolve_transition(const RuleCtx *c)"
+  },
+  {
+   "req_id": "REQ-ACC-016",
+   "function": "(requirement total)",
+   "remaining_recomputed": 0,
+   "gate1_remaining_lines_in_gates_run": 0,
+   "match": true
+  },
+  {
+   "req_id": "REQ-ACC-023",
+   "function": "src/acc.c::apply_absolute_limits",
+   "tags": [
+    "REQ-ACC-023",
+    "REQ-ACC-024"
+   ],
+   "start": 433,
+   "end": 440,
+   "source_lines": 8,
+   "instrumented_lines": 5,
+   "instrumented": [
+    433,
+    435,
+    436,
+    437,
+    439
+   ],
+   "neutral_executed_lines": 5,
+   "remaining_lines": 0,
+   "remaining": [],
+   "not_instrumented_in_range": [
+    434,
+    438,
+    440
+   ],
+   "neutral_branches": 2,
+   "branches_hit_by_scenarios_not_neutral": [
+    [
+     436,
+     1
+    ],
+    [
+     437,
+     1
+    ]
+   ],
+   "first_line_text": "static double apply_absolute_limits(double a, double v_ego)"
+  },
+  {
+   "req_id": "REQ-ACC-023",
+   "function": "(requirement total)",
+   "remaining_recomputed": 0,
+   "gate1_remaining_lines_in_gates_run": 0,
+   "match": true
+  },
+  {
+   "req_id": "REQ-ACC-025",
+   "function": "src/acc.c::accel_step_limit",
+   "tags": [
+    "REQ-ACC-022",
+    "REQ-ACC-025",
+    "REQ-ACC-027",
+    "REQ-ACC-034"
+   ],
+   "start": 423,
+   "end": 428,
+   "source_lines": 6,
+   "instrumented_lines": 3,
+   "instrumented": [
+    423,
+    425,
+    427
+   ],
+   "neutral_executed_lines": 3,
+   "remaining_lines": 0,
+   "remaining": [],
+   "not_instrumented_in_range": [
+    424,
+    426,
+    428
+   ],
+   "neutral_branches": 1,
+   "branches_hit_by_scenarios_not_neutral": [
+    [
+     425,
+     2
+    ]
+   ],
+   "first_line_text": "static double accel_step_limit(double v_ego)"
+  },
+  {
+   "req_id": "REQ-ACC-025",
+   "function": "src/acc.c::apply_rate_limit",
+   "tags": [
+    "REQ-ACC-025"
+   ],
+   "start": 478,
+   "end": 483,
+   "source_lines": 6,
+   "instrumented_lines": 3,
+   "instrumented": [
+    478,
+    480,
+    482
+   ],
+   "neutral_executed_lines": 3,
+   "remaining_lines": 0,
+   "remaining": [],
+   "not_instrumented_in_range": [
+    479,
+    481,
+    483
+   ],
+   "neutral_branches": 1,
+   "branches_hit_by_scenarios_not_neutral": [
+    [
+     480,
+     0
+    ]
+   ],
+   "first_line_text": "static double apply_rate_limit(double a_lim, double a_prev, bool inhibit, double da_max)"
+  },
+  {
+   "req_id": "REQ-ACC-025",
+   "function": "(requirement total)",
+   "remaining_recomputed": 0,
+   "gate1_remaining_lines_in_gates_run": 0,
+   "match": true
+  }
+ ]
+}

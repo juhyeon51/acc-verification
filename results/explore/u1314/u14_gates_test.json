@@ -1,0 +1,80 @@
+{
+ "command": [
+  "make",
+  "-s",
+  "gates-test",
+  "GATES_PYTEST=python3 -m pytest -q -o addopts=\"\" -p no:cacheprovider -rA"
+ ],
+ "returncode": 0,
+ "sec": 4.56,
+ "result_line": "15 passed in 4.37s",
+ "tests": [
+  {
+   "outcome": "PASSED",
+   "node": "traceability/tests/test_gates.py::test_toy_tags_and_line_ranges"
+  },
+  {
+   "outcome": "PASSED",
+   "node": "traceability/tests/test_gates.py::test_bad_tags_are_errors[blank-line]"
+  },
+  {
+   "outcome": "PASSED",
+   "node": "traceability/tests/test_gates.py::test_bad_tags_are_errors[line-comment]"
+  },
+  {
+   "outcome": "PASSED",
+   "node": "traceability/tests/test_gates.py::test_bad_tags_are_errors[descriptive]"
+  },
+  {
+   "outcome": "PASSED",
+   "node": "traceability/tests/test_gates.py::test_bad_tags_are_errors[unknown-id]"
+  },
+  {
+   "outcome": "PASSED",
+   "node": "traceability/tests/test_gates.py::test_bad_tags_are_errors[declaration]"
+  },
+  {
+   "outcome": "PASSED",
+   "node": "traceability/tests/test_gates.py::test_bad_tags_are_errors[eof]"
+  },
+  {
+   "outcome": "PASSED",
+   "node": "traceability/tests/test_gates.py::test_multiline_tags_are_merged"
+  },
+  {
+   "outcome": "PASSED",
+   "node": "traceability/tests/test_gates.py::test_mutants_only_in_tagged_code"
+  },
+  {
+   "outcome": "PASSED",
+   "node": "traceability/tests/test_gates.py::test_test_without_checks_scores_zero_in_gate2"
+  },
+  {
+   "outcome": "PASSED",
+   "node": "traceability/tests/test_gates.py::test_test_running_only_other_requirements_fails_gate1"
+  },
+  {
+   "outcome": "PASSED",
+   "node": "traceability/tests/test_gates.py::test_failing_on_original_does_not_kill"
+  },
+  {
+   "outcome": "PASSED",
+   "node": "traceability/tests/test_gates.py::test_one_to_many_mutants_count_for_every_tagged_requirement"
+  },
+  {
+   "outcome": "PASSED",
+   "node": "traceability/tests/test_gates.py::test_other_requirement_lines_only_fails_gate1_on_original_toy"
+  },
+  {
+   "outcome": "PASSED",
+   "node": "traceability/tests/test_gates.py::test_requirement_with_no_remaining_lines_is_undecidable"
+  }
+ ],
+ "gates_main_prints": [
+  "gate 1: 2 rows (0.6s); gate 2: 13 mutants, 0 build errors (0.3s); wrote /tmp/pytest-of-juhyeon/pytest-1/test_test_without_checks_score0/out/gate1.csv mutants.csv summary.csv",
+  "gate 1: 2 rows (0.6s); gate 2: 10 mutants, 0 build errors (0.2s); wrote /tmp/pytest-of-juhyeon/pytest-1/test_test_running_only_other_r0/out/gate1.csv mutants.csv summary.csv",
+  "gate 1: 1 rows (0.5s); gate 2: 13 mutants, 0 build errors (0.2s); wrote /tmp/pytest-of-juhyeon/pytest-1/test_failing_on_original_does_0/out/gate1.csv mutants.csv summary.csv",
+  "gate 1: 7 rows (0.6s); gate 2: 37 mutants, 0 build errors (0.4s); wrote /tmp/pytest-of-juhyeon/pytest-1/test_one_to_many_mutants_count0/out/gate1.csv mutants.csv summary.csv",
+  "gate 1: 2 rows (0.6s); gate 2: 13 mutants, 0 build errors (0.3s); wrote /tmp/pytest-of-juhyeon/pytest-1/test_other_requirement_lines_o0/out/gate1.csv mutants.csv summary.csv"
+ ]
+}

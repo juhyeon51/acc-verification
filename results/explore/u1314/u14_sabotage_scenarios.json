@@ -1,0 +1,37 @@
+{
+ "rule": "first two AI scenarios (ID order) with REQ-ACC-010 in verifies",
+ "scenarios": [
+  {
+   "source": "gen/runs/20261126T152900Z-856565/scenarios/AI-20261126T152900Z-856565-0016.json",
+   "copy": "build-explore/u1314/sabotage/AI-20261126T152900Z-856565-0016.json",
+   "id": "AI-20261126T152900Z-856565-0016",
+   "verifies": [
+    "REQ-ACC-010"
+   ],
+   "steps": 5,
+   "cycles": 8,
+   "removed_checks": {
+    "expect": 5,
+    "expect_last": 0,
+    "expect_eventually": 0
+   },
+   "expect_keys_left": 0
+  },
+  {
+   "source": "gen/runs/20261126T152900Z-856565/scenarios/AI-20261126T152900Z-856565-0017.json",
+   "copy": "build-explore/u1314/sabotage/AI-20261126T152900Z-856565-0017.json",
+   "id": "AI-20261126T152900Z-856565-0017",
+   "verifies": [
+    "REQ-ACC-010"
+   ],
+   "steps": 4,
+   "cycles": 6,
+   "removed_checks": {
+    "expect": 4,
+    "expect_last": 0,
+    "expect_eventually": 0
+   },
+   "expect_keys_left": 0
+  }
+ ]
+}

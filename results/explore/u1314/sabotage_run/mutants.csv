@@ -1,0 +1,5 @@
+id,function,targets,one_to_many,operator,line,col,original,replacement,status,tests_run_base,killed_by_base,tests_run_ai,killed_by_ai
+M0033,src/acc.c::rule_low_speed,REQ-ACC-010,False,NEG,230,9,is_active(c->prev_mode) && c->in->v_ego < V_OFF,!(is_active(c->prev_mode) && c->in->v_ego < V_OFF),ran,3,BL-010-02(fail) BL-010-03(fail),2,
+M0034,src/acc.c::rule_low_speed,REQ-ACC-010,False,LCR,230,33,&&,||,ran,3,BL-010-02(fail),2,
+M0035,src/acc.c::rule_low_speed,REQ-ACC-010,False,ROR,230,49,<,<=,ran,3,BL-010-02(fail),2,
+M0036,src/acc.c::rule_low_speed,REQ-ACC-010,False,ROR,230,49,<,>=,ran,3,BL-010-01(fail) BL-010-02(fail),2,

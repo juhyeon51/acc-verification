@@ -1,0 +1,280 @@
+{
+ "sabotage_run": {
+  "summary_sabotage": {
+   "gate1_remaining_lines": "1",
+   "mutants": "4",
+   "build_errors": "0",
+   "base_tests": "3",
+   "base_tests_passing_original": "3",
+   "base_gate1_pass_rate": "0.3333",
+   "base_killed": "4",
+   "base_mutation_score": "1.0",
+   "ai_tests": "2",
+   "ai_tests_passing_original": "2",
+   "ai_gate1_pass_rate": "1.0",
+   "ai_killed": "0",
+   "ai_mutation_score": "0.0"
+  },
+  "summary_main": {
+   "gate1_remaining_lines": "1",
+   "mutants": "4",
+   "build_errors": "0",
+   "base_tests": "3",
+   "base_tests_passing_original": "3",
+   "base_gate1_pass_rate": "0.3333",
+   "base_killed": "4",
+   "base_mutation_score": "1.0",
+   "ai_tests": "7",
+   "ai_tests_passing_original": "7",
+   "ai_gate1_pass_rate": "0.7143",
+   "ai_killed": "4",
+   "ai_mutation_score": "1.0"
+  },
+  "gate1_rows_sabotage": [
+   {
+    "group": "base",
+    "test_id": "BL-010-01",
+    "req_id": "REQ-ACC-010",
+    "gate1": "pass",
+    "remaining_lines": "1",
+    "tagged_functions": "rule_low_speed",
+    "hit_functions": "rule_low_speed",
+    "scenario_outcome": "pass"
+   },
+   {
+    "group": "base",
+    "test_id": "BL-010-02",
+    "req_id": "REQ-ACC-010",
+    "gate1": "fail",
+    "remaining_lines": "1",
+    "tagged_functions": "rule_low_speed",
+    "hit_functions": "",
+    "scenario_outcome": "pass"
+   },
+   {
+    "group": "base",
+    "test_id": "BL-010-03",
+    "req_id": "REQ-ACC-010",
+    "gate1": "fail",
+    "remaining_lines": "1",
+    "tagged_functions": "rule_low_speed",
+    "hit_functions": "",
+    "scenario_outcome": "pass"
+   },
+   {
+    "group": "ai",
+    "test_id": "AI-20261126T152900Z-856565-0016",
+    "req_id": "REQ-ACC-010",
+    "gate1": "pass",
+    "remaining_lines": "1",
+    "tagged_functions": "rule_low_speed",
+    "hit_functions": "rule_low_speed",
+    "scenario_outcome": "pass"
+   },
+   {
+    "group": "ai",
+    "test_id": "AI-20261126T152900Z-856565-0017",
+    "req_id": "REQ-ACC-010",
+    "gate1": "pass",
+    "remaining_lines": "1",
+    "tagged_functions": "rule_low_speed",
+    "hit_functions": "rule_low_speed",
+    "scenario_outcome": "pass"
+   }
+  ],
+  "mutants": [
+   {
+    "id": "M0033",
+    "same_mutant": true,
+    "base_killers_sabotage_run": [
+     "BL-010-02",
+     "BL-010-03"
+    ],
+    "base_killers_main_run": [
+     "BL-010-02",
+     "BL-010-03"
+    ],
+    "ai_tests_run_sabotage": 2,
+    "ai_killers_sabotage_run": [],
+    "ai_killers_main_run": [
+     "AI-20261126T152900Z-856565-0016",
+     "AI-20261126T152900Z-856565-0017",
+     "AI-20261126T152900Z-856565-0018",
+     "AI-20261126T152900Z-856565-0019",
+     "AI-20261126T152900Z-856565-0020",
+     "AI-20261126T152900Z-856565-0046",
+     "AI-20261126T152900Z-856565-0050"
+    ]
+   },
+   {
+    "id": "M0034",
+    "same_mutant": true,
+    "base_killers_sabotage_run": [
+     "BL-010-02"
+    ],
+    "base_killers_main_run": [
+     "BL-010-02"
+    ],
+    "ai_tests_run_sabotage": 2,
+    "ai_killers_sabotage_run": [],
+    "ai_killers_main_run": [
+     "AI-20261126T152900Z-856565-0016",
+     "AI-20261126T152900Z-856565-0017",
+     "AI-20261126T152900Z-856565-0020",
+     "AI-20261126T152900Z-856565-0046"
+    ]
+   },
+   {
+    "id": "M0035",
+    "same_mutant": true,
+    "base_killers_sabotage_run": [
+     "BL-010-02"
+    ],
+    "base_killers_main_run": [
+     "BL-010-02"
+    ],
+    "ai_tests_run_sabotage": 2,
+    "ai_killers_sabotage_run": [],
+    "ai_killers_main_run": [
+     "AI-20261126T152900Z-856565-0017"
+    ]
+   },
+   {
+    "id": "M0036",
+    "same_mutant": true,
+    "base_killers_sabotage_run": [
+     "BL-010-01",
+     "BL-010-02"
+    ],
+    "base_killers_main_run": [
+     "BL-010-01",
+     "BL-010-02"
+    ],
+    "ai_tests_run_sabotage": 2,
+    "ai_killers_sabotage_run": [],
+    "ai_killers_main_run": [
+     "AI-20261126T152900Z-856565-0016",
+     "AI-20261126T152900Z-856565-0017",
+     "AI-20261126T152900Z-856565-0020",
+     "AI-20261126T152900Z-856565-0046",
+     "AI-20261126T152900Z-856565-0050"
+    ]
+   }
+  ],
+  "ai_coverage_vs_main": [
+   {
+    "test_id": "AI-20261126T152900Z-856565-0016",
+    "lines_sabotage": 226,
+    "lines_main_original": 226,
+    "same_lines": true,
+    "scenario_outcome_sabotage": "pass",
+    "scenario_outcome_main_original": "pass"
+   },
+   {
+    "test_id": "AI-20261126T152900Z-856565-0017",
+    "lines_sabotage": 223,
+    "lines_main_original": 223,
+    "same_lines": true,
+    "scenario_outcome_sabotage": "pass",
+    "scenario_outcome_main_original": "pass"
+   }
+  ],
+  "base_and_neutral_coverage_same_as_main": true,
+  "gate1_sec": 3.83,
+  "gate2_sec": 0.38,
+  "original_sec": 0.036
+ },
+ "gate2_probe": {
+  "reqs": [
+   "REQ-ACC-004",
+   "REQ-ACC-005",
+   "REQ-ACC-007",
+   "REQ-ACC-010",
+   "REQ-ACC-011",
+   "REQ-ACC-013",
+   "REQ-ACC-016",
+   "REQ-ACC-023",
+   "REQ-ACC-025",
+   "REQ-ACC-027",
+   "REQ-ACC-031",
+   "REQ-ACC-034"
+  ],
+  "scenarios": 98,
+  "jobs": 16,
+  "os_cpu_count": 16,
+  "main_run_gate2_sec": 1.27,
+  "main_run_original_sec": 0.043,
+  "main_run_jobs_recorded": false,
+  "runs": [
+   {
+    "gate2_sec_same_span": 1.468,
+    "mutants": 98,
+    "build_calls": 99,
+    "build_calls_original": 1,
+    "build_calls_mutant": 98,
+    "mutant_build_errors": 1,
+    "distinct_mutant_build_dirs": 98,
+    "worker_calls": 98,
+    "worker_calls_mutant": 97,
+    "original_build_sec": 0.101,
+    "original_worker_sec": 0.052,
+    "meta_original_sec": 0.052,
+    "mutant_build_sec_sum": 14.072,
+    "mutant_build_sec_mean": 0.1436,
+    "mutant_worker_sec_sum": 5.451,
+    "mutant_worker_sec_mean": 0.0562,
+    "max_concurrent_builds": 16,
+    "mut_dirs_left_after_run": [
+     "M0037"
+    ],
+    "kills_match_main_mutants_csv": true
+   },
+   {
+    "gate2_sec_same_span": 1.529,
+    "mutants": 98,
+    "build_calls": 99,
+    "build_calls_original": 1,
+    "build_calls_mutant": 98,
+    "mutant_build_errors": 1,
+    "distinct_mutant_build_dirs": 98,
+    "worker_calls": 98,
+    "worker_calls_mutant": 97,
+    "original_build_sec": 0.152,
+    "original_worker_sec": 0.052,
+    "meta_original_sec": 0.052,
+    "mutant_build_sec_sum": 13.77,
+    "mutant_build_sec_mean": 0.1405,
+    "mutant_worker_sec_sum": 5.517,
+    "mutant_worker_sec_mean": 0.0569,
+    "max_concurrent_builds": 16,
+    "mut_dirs_left_after_run": [
+     "M0037"
+    ],
+    "kills_match_main_mutants_csv": true
+   },
+   {
+    "gate2_sec_same_span": 1.591,
+    "mutants": 98,
+    "build_calls": 99,
+    "build_calls_original": 1,
+    "build_calls_mutant": 98,
+    "mutant_build_errors": 1,
+    "distinct_mutant_build_dirs": 98,
+    "worker_calls": 98,
+    "worker_calls_mutant": 97,
+    "original_build_sec": 0.173,
+    "original_worker_sec": 0.047,
+    "meta_original_sec": 0.047,
+    "mutant_build_sec_sum": 14.303,
+    "mutant_build_sec_mean": 0.146,
+    "mutant_worker_sec_sum": 5.668,
+    "mutant_worker_sec_mean": 0.0584,
+    "max_concurrent_builds": 16,
+    "mut_dirs_left_after_run": [
+     "M0037"
+    ],
+    "kills_match_main_mutants_csv": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+group,test_id,req_id,gate1,remaining_lines,tagged_functions,hit_functions,scenario_outcome
+base,BL-010-01,REQ-ACC-010,pass,1,rule_low_speed,rule_low_speed,pass
+base,BL-010-02,REQ-ACC-010,fail,1,rule_low_speed,,pass
+base,BL-010-03,REQ-ACC-010,fail,1,rule_low_speed,,pass
+ai,AI-20261126T152900Z-856565-0016,REQ-ACC-010,pass,1,rule_low_speed,rule_low_speed,pass
+ai,AI-20261126T152900Z-856565-0017,REQ-ACC-010,pass,1,rule_low_speed,rule_low_speed,pass

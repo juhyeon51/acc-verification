@@ -1,0 +1,126 @@
+{
+  "req_id": "REQ-ACC-027",
+  "index": 4,
+  "problems": [
+    "<root>: 'format' is a required property"
+  ],
+  "scenario": {
+    "id": "REQ-ACC-027-E",
+    "title": "v_ego가 NaN(무효)인 고장 주기에는 보수적 저크(da_max=0.125)로 해제",
+    "target": "acc",
+    "verifies": [
+      "REQ-ACC-027"
+    ],
+    "origin": "ai",
+    "defaults": {
+      "v_ego": 10.0,
+      "v_set": 8.5,
+      "lead_detected": false,
+      "range_valid": true,
+      "c": 50.0,
+      "dv": 0.0,
+      "driver_brake": false,
+      "accel_override": false,
+      "btn_on": false,
+      "btn_off": false,
+      "btn_cancel": false,
+      "btn_set": false,
+      "btn_gap": false,
+      "sensor_valid": true,
+      "engine_fault": false,
+      "brake_fault": false
+    },
+    "steps": [
+      {
+        "note": "ON 펄스로 STANDBY 진입",
+        "pulse": {
+          "btn_on": true
+        },
+        "expect": [
+          {
+            "out": "mode",
+            "eq": "STANDBY",
+            "req": "REQ-ACC-001"
+          }
+        ]
+      },
+      {
+        "note": "v_ego=10(da_max≈0.20833), v_set=8.5. 2주기 후 target_accel≈-0.416667",
+        "pulse": {
+          "btn_set": true
+        },
+        "repeat": 2,
+        "expect": [
+          {
+            "out": "mode",
+            "eq": "ACTIVE_SPEED",
+            "req": "REQ-ACC-012"
+          }
+        ],
+        "expect_last": [
+          {
+            "out": "target_accel",
+            "eq": -0.416667,
+            "tol": 1e-05
+          }
+        ]
+      },
+      {
+        "note": "v_ego NaN: 타당성 실패로 FAULT. 무효 속도의 J_max=2.5, da_max=0.125 -> r≈-0.291667",
+        "in": {
+          "v_ego": "NaN"
+        },
+        "expect": [
+          {
+            "out": "mode",
+            "eq": "FAULT",
+            "req": "REQ-ACC-014"
+          },
+          {
+            "out": "target_accel",
+            "eq": -0.291667,
+            "tol": 1e-05,
+            "req": "REQ-ACC-027"
+          }
+        ]
+      },
+      {
+        "note": "해제 계속: ≈-0.166667",
+        "expect": [
+          {
+            "out": "mode",
+            "eq": "FAULT"
+          },
+          {
+            "out": "target_accel",
+            "eq": -0.166667,
+            "tol": 1e-05,
+            "req": "REQ-ACC-027"
+          }
+        ]
+      },
+      {
+        "note": "≈-0.041667",
+        "expect": [
+          {
+            "out": "target_accel",
+            "eq": -0.041667,
+            "tol": 1e-05,
+            "req": "REQ-ACC-027"
+          }
+        ]
+      },
+      {
+        "note": "a_prev+da_max>0 이므로 min(0, ·)=0.0",
+        "expect": [
+          {
+            "out": "target_accel",
+            "eq": 0.0,
+            "tol": 1e-05,
+            "req": "REQ-ACC-027"
+          }
+        ]
+      }
+    ]
+  }
+}

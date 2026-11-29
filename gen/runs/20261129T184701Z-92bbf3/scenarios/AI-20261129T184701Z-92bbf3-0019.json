@@ -1,0 +1,83 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T184701Z-92bbf3-0019",
+  "title": "가속 페달 오버라이드 중이어도 v_ego가 0이면 저속 해제로 STANDBY",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-010"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 15.0,
+    "v_set": 20.0,
+    "lead_detected": false,
+    "range_valid": false,
+    "c": 0.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        }
+      ]
+    },
+    {
+      "note": "accel_override는 모드 전환 조건이 아니라 출력 수정자이므로 저속 해제를 막지 않는다. v_ego = 0은 유효 범위",
+      "in": {
+        "v_ego": 0.0,
+        "accel_override": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-010"
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T184701Z-92bbf3",
+      "req_id": "REQ-ACC-010",
+      "index": 3,
+      "ai_id": "REQ-ACC-010-D"
+    }
+  }
+}

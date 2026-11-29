@@ -1,0 +1,105 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T184701Z-92bbf3-0052",
+  "title": "충돌 임박 감속 증가가 최대 감속 한계 -3.5 에서 포화",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-034"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 30.0,
+    "v_set": 30.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 0.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스로 활성화",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        }
+      ]
+    },
+    {
+      "note": "c=30, dv=-15 로 TTC=2.0 인 imminent. v_ego=30 에서 D_max=3.5, da_max=0.125. 27주기 동안 감속이 -3.375 까지 증가하며 한계 안쪽",
+      "repeat": 27,
+      "in": {
+        "lead_detected": true,
+        "range_valid": true,
+        "c": 30.0,
+        "dv": -15.0
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW"
+        },
+        {
+          "out": "target_accel",
+          "ge": -3.5,
+          "req": "REQ-ACC-024"
+        }
+      ],
+      "expect_last": [
+        {
+          "out": "target_accel",
+          "eq": -3.375,
+          "req": "REQ-ACC-034"
+        }
+      ]
+    },
+    {
+      "note": "28번째 주기에 -3.5 에 도달하고 이후 한계에서 유지",
+      "repeat": 4,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW"
+        },
+        {
+          "out": "target_accel",
+          "eq": -3.5,
+          "req": "REQ-ACC-034"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T184701Z-92bbf3",
+      "req_id": "REQ-ACC-034",
+      "index": 1,
+      "ai_id": ""
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T184701Z-92bbf3-0043",
+  "title": "거리를 모르는 선행차(가속 금지)에서 허용 구간의 상한이 0이고 변화율은 da_max로 제한된다",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-025"
+  ],
+  "origin": "ai",
+  "meta": {
+    "계산": "v_ego=15 → J_max=10/3, da_max=0.1666666667. lead_detected ∧ ¬range_valid → accel_inhibit. U=min(A_max,0)=0, a_ref=min(a_prev,0). 첫 ACTIVE 주기 a_prev=0 → I=[-da_max, 0]",
+    "generation": {
+      "run_id": "20261129T184701Z-92bbf3",
+      "req_id": "REQ-ACC-025",
+      "index": 2,
+      "ai_id": "ACC-025-C"
+    }
+  },
+  "defaults": {
+    "v_ego": 15.0,
+    "v_set": 30.0,
+    "lead_detected": true,
+    "range_valid": false,
+    "c": 50.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스: a_speed=6이지만 가속 금지이므로 target_accel은 [-da_max, 0] 안이다",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW"
+        },
+        {
+          "out": "target_accel",
+          "in": [
+            -0.1666666667,
+            0.0
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    },
+    {
+      "note": "두 번째 주기: 상한 0 유지, 하한은 누적 2×da_max",
+      "expect": [
+        {
+          "out": "target_accel",
+          "in": [
+            -0.3333333333,
+            0.0
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    },
+    {
+      "note": "세 번째 주기: 상한 0 유지, 하한은 누적 3×da_max",
+      "expect": [
+        {
+          "out": "target_accel",
+          "in": [
+            -0.5,
+            0.0
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    },
+    {
+      "note": "4~8번째 주기: 계속 [-8×da_max, 0] 안",
+      "repeat": 5,
+      "expect": [
+        {
+          "out": "target_accel",
+          "in": [
+            -1.3333333333,
+            0.0
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    }
+  ]
+}

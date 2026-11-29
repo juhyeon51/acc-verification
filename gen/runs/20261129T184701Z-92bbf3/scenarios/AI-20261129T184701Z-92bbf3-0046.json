@@ -1,0 +1,120 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T184701Z-92bbf3-0046",
+  "title": "저속 해제 진입 주기부터 정확히 40주기 동안 고지 true, 그다음 주기에 false",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-031"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 15.0,
+    "v_set": 15.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 50.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "진입 주기가 없는 초기 OFF 구간에서는 고지가 false",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "OFF"
+        },
+        {
+          "out": "deactivation_notice",
+          "eq": false,
+          "req": "REQ-ACC-031"
+        }
+      ]
+    },
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        },
+        {
+          "out": "deactivation_notice",
+          "eq": false,
+          "req": "REQ-ACC-031"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스로 ACTIVE 진입. 활성화 주기에는 고지 false",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        },
+        {
+          "out": "deactivation_notice",
+          "eq": false,
+          "req": "REQ-ACC-031"
+        }
+      ]
+    },
+    {
+      "note": "v_ego 5.0 < v_off 이므로 저속 해제 진입 주기 k부터 k+39까지 40주기 true",
+      "in": {
+        "v_ego": 5.0
+      },
+      "repeat": 40,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        },
+        {
+          "out": "deactivation_notice",
+          "eq": true,
+          "req": "REQ-ACC-031"
+        }
+      ]
+    },
+    {
+      "note": "k+40부터는 false",
+      "repeat": 5,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        },
+        {
+          "out": "deactivation_notice",
+          "eq": false,
+          "req": "REQ-ACC-031"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T184701Z-92bbf3",
+      "req_id": "REQ-ACC-031",
+      "index": 0,
+      "ai_id": ""
+    }
+  }
+}

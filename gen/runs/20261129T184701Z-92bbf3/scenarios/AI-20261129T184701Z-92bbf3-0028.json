@@ -1,0 +1,85 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T184701Z-92bbf3-0028",
+  "title": "ACTIVE에서 v_ego가 NaN이면(타당성 실패) 같은 주기에 FAULT",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-013"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": false,
+    "c": 0.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "SET으로 활성화",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        }
+      ]
+    },
+    {
+      "note": "정상 입력에서는 ACTIVE 유지",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        }
+      ]
+    },
+    {
+      "note": "v_ego가 NaN: v_ego_valid가 거짓이므로 plausible이 거짓, 고장 조건 성립",
+      "in": {
+        "v_ego": "NaN"
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "FAULT",
+          "req": "REQ-ACC-013"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T184701Z-92bbf3",
+      "req_id": "REQ-ACC-013",
+      "index": 2,
+      "ai_id": "REQ-ACC-013-S3"
+    }
+  }
+}

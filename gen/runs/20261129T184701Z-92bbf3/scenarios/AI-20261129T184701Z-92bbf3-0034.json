@@ -1,0 +1,114 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T184701Z-92bbf3-0034",
+  "title": "ACTIVE에서 전환 조건이 없으면 유지 (BTN_ON·GAP·SET·오버라이드, v_off 경계 포함)",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-016",
+    "REQ-ACC-010"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 100.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "ACTIVE 진입",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        }
+      ]
+    },
+    {
+      "note": "ACTIVE에서 ON, SET, GAP 버튼과 가속 오버라이드는 모드 전환 조건이 아니므로 ACTIVE 유지",
+      "pulse": {
+        "btn_on": true,
+        "btn_set": true,
+        "btn_gap": true,
+        "accel_override": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-016"
+        }
+      ]
+    },
+    {
+      "note": "v_ego = v_off(5.56) 경계: v_ego < v_off가 아니므로 ACTIVE 유지",
+      "in": {
+        "v_ego": 5.56
+      },
+      "repeat": 3,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-016"
+        },
+        {
+          "out": "deactivation_notice",
+          "eq": false
+        }
+      ]
+    },
+    {
+      "note": "v_ego가 v_off 바로 아래: 저속 해제로 STANDBY",
+      "in": {
+        "v_ego": 5.55
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-016"
+        },
+        {
+          "out": "deactivation_notice",
+          "eq": true
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T184701Z-92bbf3",
+      "req_id": "REQ-ACC-016",
+      "index": 3,
+      "ai_id": "AI-ACC016-0004"
+    }
+  }
+}

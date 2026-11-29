@@ -1,0 +1,112 @@
+{
+  "req_id": "REQ-ACC-027",
+  "index": 2,
+  "problems": [
+    "<root>: 'format' is a required property"
+  ],
+  "scenario": {
+    "id": "REQ-ACC-027-C",
+    "title": "해제 중 v_ego 상승으로 D_max가 줄면 해제값을 -D_max로 클램프",
+    "target": "acc",
+    "verifies": [
+      "REQ-ACC-027"
+    ],
+    "origin": "ai",
+    "defaults": {
+      "v_ego": 10.0,
+      "v_set": 15.0,
+      "lead_detected": true,
+      "range_valid": true,
+      "c": 10.0,
+      "dv": -10.0,
+      "driver_brake": false,
+      "accel_override": false,
+      "btn_on": false,
+      "btn_off": false,
+      "btn_set": false,
+      "btn_cancel": false,
+      "btn_gap": false,
+      "sensor_valid": true,
+      "engine_fault": false,
+      "brake_fault": false
+    },
+    "steps": [
+      {
+        "note": "ON 펄스로 STANDBY 진입",
+        "pulse": {
+          "btn_on": true
+        },
+        "expect": [
+          {
+            "out": "mode",
+            "eq": "STANDBY",
+            "req": "REQ-ACC-001"
+          }
+        ]
+      },
+      {
+        "note": "v_ego=10, TTC=1s 충돌 임박. 감속이 주기당 증가해 D_max(4.5)에서 포화",
+        "pulse": {
+          "btn_set": true
+        },
+        "repeat": 25,
+        "expect": [
+          {
+            "out": "mode",
+            "eq": "ACTIVE_FOLLOW",
+            "req": "REQ-ACC-012"
+          },
+          {
+            "out": "target_accel",
+            "ge": -4.5,
+            "tol": 1e-05,
+            "req": "REQ-ACC-024"
+          }
+        ],
+        "expect_last": [
+          {
+            "out": "target_accel",
+            "eq": -4.5,
+            "tol": 1e-05,
+            "req": "REQ-ACC-034"
+          }
+        ]
+      },
+      {
+        "note": "엔진 고장과 동시에 v_ego=20. a_prev+da_max=-4.375 이지만 D_max=3.5로 클램프",
+        "in": {
+          "engine_fault": true,
+          "v_ego": 20.0
+        },
+        "expect": [
+          {
+            "out": "mode",
+            "eq": "FAULT",
+            "req": "REQ-ACC-013"
+          },
+          {
+            "out": "target_accel",
+            "eq": -3.5,
+            "tol": 1e-05,
+            "req": "REQ-ACC-027"
+          }
+        ]
+      },
+      {
+        "note": "다음 주기: a_prev=-3.5 -> -3.375 (한계 안)",
+        "expect": [
+          {
+            "out": "mode",
+            "eq": "FAULT"
+          },
+          {
+            "out": "target_accel",
+            "eq": -3.375,
+            "tol": 1e-05,
+            "req": "REQ-ACC-027"
+          }
+        ]
+      }
+    ]
+  }
+}

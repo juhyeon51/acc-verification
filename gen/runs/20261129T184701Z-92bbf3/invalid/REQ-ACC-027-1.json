@@ -1,0 +1,108 @@
+{
+  "req_id": "REQ-ACC-027",
+  "index": 1,
+  "problems": [
+    "<root>: 'format' is a required property"
+  ],
+  "scenario": {
+    "id": "REQ-ACC-027-B",
+    "title": "가속 중(a_prev>0) 엔진 고장 시 제동 해제 없이 즉시 0.0",
+    "target": "acc",
+    "verifies": [
+      "REQ-ACC-027"
+    ],
+    "origin": "ai",
+    "defaults": {
+      "v_ego": 20.0,
+      "v_set": 25.0,
+      "lead_detected": false,
+      "range_valid": true,
+      "c": 50.0,
+      "dv": 0.0,
+      "driver_brake": false,
+      "accel_override": false,
+      "btn_on": false,
+      "btn_off": false,
+      "btn_set": false,
+      "btn_cancel": false,
+      "btn_gap": false,
+      "sensor_valid": true,
+      "engine_fault": false,
+      "brake_fault": false
+    },
+    "steps": [
+      {
+        "note": "ON 펄스로 STANDBY 진입",
+        "pulse": {
+          "btn_on": true
+        },
+        "expect": [
+          {
+            "out": "mode",
+            "eq": "STANDBY",
+            "req": "REQ-ACC-001"
+          }
+        ]
+      },
+      {
+        "note": "v_set=25, v_ego=20으로 SET. 4주기 후 target_accel=0.5 (양수)",
+        "pulse": {
+          "btn_set": true
+        },
+        "repeat": 4,
+        "expect": [
+          {
+            "out": "mode",
+            "eq": "ACTIVE_SPEED",
+            "req": "REQ-ACC-012"
+          },
+          {
+            "out": "target_accel",
+            "gt": 0.0
+          }
+        ],
+        "expect_last": [
+          {
+            "out": "target_accel",
+            "eq": 0.5,
+            "tol": 1e-05
+          }
+        ]
+      },
+      {
+        "note": "엔진 고장: a_prev>0이므로 r=0.0",
+        "in": {
+          "engine_fault": true
+        },
+        "expect": [
+          {
+            "out": "mode",
+            "eq": "FAULT",
+            "req": "REQ-ACC-013"
+          },
+          {
+            "out": "target_accel",
+            "eq": 0.0,
+            "tol": 1e-06,
+            "req": "REQ-ACC-027"
+          }
+        ]
+      },
+      {
+        "note": "이후에도 0.0 유지",
+        "repeat": 2,
+        "expect": [
+          {
+            "out": "mode",
+            "eq": "FAULT"
+          },
+          {
+            "out": "target_accel",
+            "eq": 0.0,
+            "tol": 1e-06
+          }
+        ]
+      }
+    ]
+  }
+}

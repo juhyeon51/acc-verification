@@ -1,0 +1,101 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T184701Z-92bbf3-0005",
+  "title": "ACTIVE에서 다른 모든 조건이 동시에 성립해도 OFF 버튼이 우선",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-004"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": false,
+    "c": 50.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스로 활성화",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-012"
+        }
+      ]
+    },
+    {
+      "note": "한 주기에 OFF 외에 브레이크, CANCEL, 오버라이드, 모든 고장, 저속, NaN 입력, 다른 버튼을 모두 동시에 준다. OFF가 이겨야 한다",
+      "pulse": {
+        "btn_off": true,
+        "btn_cancel": true,
+        "btn_set": true,
+        "btn_on": true,
+        "btn_gap": true,
+        "driver_brake": true,
+        "accel_override": true,
+        "engine_fault": true,
+        "brake_fault": true,
+        "sensor_valid": false,
+        "v_ego": 4.0,
+        "v_set": "NaN",
+        "lead_detected": true,
+        "range_valid": true,
+        "c": "NaN",
+        "dv": "NaN"
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "OFF",
+          "req": "REQ-ACC-004"
+        }
+      ]
+    },
+    {
+      "note": "입력이 정상으로 돌아와도 OFF 유지",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "OFF"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T184701Z-92bbf3",
+      "req_id": "REQ-ACC-004",
+      "index": 4,
+      "ai_id": ""
+    }
+  }
+}

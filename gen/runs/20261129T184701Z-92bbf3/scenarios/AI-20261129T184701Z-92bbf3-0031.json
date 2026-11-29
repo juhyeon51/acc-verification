@@ -1,0 +1,105 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T184701Z-92bbf3-0031",
+  "title": "ACTIVE에서 OFF 버튼은 고장·브레이크·CANCEL·저속·SET이 동시에 성립해도 최우선",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-016",
+    "REQ-ACC-004"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 100.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입 (자가 테스트 통과)",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스로 ACTIVE 진입 (선행차 없음, 속도 제어)",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        }
+      ]
+    },
+    {
+      "note": "ACTIVE 유지 확인",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        }
+      ]
+    },
+    {
+      "note": "OFF 버튼과 센서 고장, 브레이크, CANCEL, 저속(v_ego<v_off), SET이 같은 주기에 성립. OFF가 최우선",
+      "pulse": {
+        "btn_off": true,
+        "sensor_valid": false,
+        "driver_brake": true,
+        "btn_cancel": true,
+        "btn_set": true,
+        "v_ego": 4.0
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "OFF",
+          "req": "REQ-ACC-016"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.0
+        }
+      ]
+    },
+    {
+      "note": "입력이 해소된 뒤에도 OFF 유지",
+      "repeat": 3,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "OFF"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T184701Z-92bbf3",
+      "req_id": "REQ-ACC-016",
+      "index": 0,
+      "ai_id": "AI-ACC016-0001"
+    }
+  }
+}

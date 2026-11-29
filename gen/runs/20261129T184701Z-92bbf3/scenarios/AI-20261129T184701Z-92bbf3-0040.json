@@ -1,0 +1,79 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T184701Z-92bbf3-0040",
+  "title": "활성 중 v_ego가 NaN이 되어도(무효 속도) A_max=2.0 이하",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-023"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 40.0,
+    "lead_detected": false,
+    "range_valid": false,
+    "c": 0.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "target_accel",
+          "le": 2.0,
+          "req": "REQ-ACC-023"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스로 ACTIVE 진입 후 가속을 쌓는다",
+      "pulse": {
+        "btn_set": true
+      },
+      "repeat": 20,
+      "expect": [
+        {
+          "out": "target_accel",
+          "le": 2.0,
+          "req": "REQ-ACC-023"
+        }
+      ]
+    },
+    {
+      "note": "v_ego가 NaN이 되어 v_ego_valid가 거짓이다. 무효 속도의 A_max는 보수값 2.0이므로 모든 주기에서 2.0 이하여야 한다. 출력이 NaN이어도 비교가 거짓이라 실패한다",
+      "in": {
+        "v_ego": "NaN"
+      },
+      "repeat": 5,
+      "expect": [
+        {
+          "out": "target_accel",
+          "le": 2.0,
+          "req": "REQ-ACC-023"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T184701Z-92bbf3",
+      "req_id": "REQ-ACC-023",
+      "index": 4,
+      "ai_id": ""
+    }
+  }
+}

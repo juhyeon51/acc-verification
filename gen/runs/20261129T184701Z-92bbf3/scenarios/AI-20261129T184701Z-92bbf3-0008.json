@@ -1,0 +1,165 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T184701Z-92bbf3-0008",
+  "title": "경계: v_set 하한(8.33)과 상한(41.67)에서 SET으로 ACTIVE, CANCEL 후 재활성화",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-005"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 8.33,
+    "lead_detected": false,
+    "range_valid": false,
+    "c": 100.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_cancel": false,
+    "btn_set": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "note": "v_set = 8.33(하한, 범위 안)에서 SET 펄스 → ACTIVE",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "ne": "STANDBY",
+          "req": "REQ-ACC-005"
+        },
+        {
+          "out": "mode",
+          "ne": "OFF",
+          "req": "REQ-ACC-005"
+        },
+        {
+          "out": "mode",
+          "ne": "FAULT",
+          "req": "REQ-ACC-005"
+        }
+      ]
+    },
+    {
+      "note": "ACTIVE 유지 (v_set이 범위 안이므로 고장 아님)",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "ne": "STANDBY"
+        },
+        {
+          "out": "mode",
+          "ne": "OFF"
+        },
+        {
+          "out": "mode",
+          "ne": "FAULT"
+        }
+      ]
+    },
+    {
+      "note": "CANCEL 펄스로 STANDBY 복귀 (REQ-ACC-008). 이 전환은 시스템 주도 종료가 아니므로 제동 해제 중이 아니다",
+      "pulse": {
+        "btn_cancel": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.0
+        }
+      ]
+    },
+    {
+      "note": "CANCEL 이후 STANDBY 유지, a_prev = 0.0",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.0
+        }
+      ]
+    },
+    {
+      "note": "v_set을 상한 41.67로 바꾸고 SET 펄스 → 다시 ACTIVE",
+      "in": {
+        "v_set": 41.67
+      },
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "ne": "STANDBY",
+          "req": "REQ-ACC-005"
+        },
+        {
+          "out": "mode",
+          "ne": "OFF",
+          "req": "REQ-ACC-005"
+        },
+        {
+          "out": "mode",
+          "ne": "FAULT",
+          "req": "REQ-ACC-005"
+        }
+      ]
+    },
+    {
+      "note": "ACTIVE 유지",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "mode",
+          "ne": "STANDBY"
+        },
+        {
+          "out": "mode",
+          "ne": "OFF"
+        },
+        {
+          "out": "mode",
+          "ne": "FAULT"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T184701Z-92bbf3",
+      "req_id": "REQ-ACC-005",
+      "index": 2,
+      "ai_id": "AI-ACC-005-03"
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "req_id": "REQ-ACC-027",
+  "index": 0,
+  "problems": [
+    "<root>: 'format' is a required property"
+  ],
+  "scenario": {
+    "id": "REQ-ACC-027-A",
+    "title": "제동 중 센서 고장으로 FAULT 전환 시 감속을 주기당 da_max씩 풀어 0.0까지 점진 해제",
+    "target": "acc",
+    "verifies": [
+      "REQ-ACC-027"
+    ],
+    "origin": "ai",
+    "defaults": {
+      "v_ego": 20.0,
+      "v_set": 15.0,
+      "lead_detected": false,
+      "range_valid": true,
+      "c": 50.0,
+      "dv": 0.0,
+      "driver_brake": false,
+      "accel_override": false,
+      "btn_on": false,
+      "btn_off": false,
+      "btn_set": false,
+      "btn_cancel": false,
+      "btn_gap": false,
+      "sensor_valid": true,
+      "engine_fault": false,
+      "brake_fault": false
+    },
+    "steps": [
+      {
+        "note": "ON 펄스로 STANDBY 진입",
+        "pulse": {
+          "btn_on": true
+        },
+        "expect": [
+          {
+            "out": "mode",
+            "eq": "STANDBY",
+            "req": "REQ-ACC-001"
+          }
+        ]
+      },
+      {
+        "note": "v_ego=20, v_set=15로 SET. 변화율 제한 0.125/주기로 8주기 후 target_accel=-1.0",
+        "pulse": {
+          "btn_set": true
+        },
+        "repeat": 8,
+        "expect": [
+          {
+            "out": "mode",
+            "eq": "ACTIVE_SPEED",
+            "req": "REQ-ACC-012"
+          }
+        ],
+        "expect_last": [
+          {
+            "out": "target_accel",
+            "eq": -1.0,
+            "tol": 1e-05
+          }
+        ]
+      },
+      {
+        "note": "센서 고장: 고장 전환 주기에 a_prev=-1.0 -> r=-0.875 (v_ego=20, da_max=0.125)",
+        "in": {
+          "sensor_valid": false
+        },
+        "expect": [
+          {
+            "out": "mode",
+            "eq": "FAULT",
+            "req": "REQ-ACC-013"
+          },
+          {
+            "out": "target_accel",
+            "eq": -0.875,
+            "tol": 1e-05,
+            "req": "REQ-ACC-027"
+          }
+        ]
+      },
+      {
+        "note": "해제 지속 2~7주기: -0.75에서 -0.125까지 단조 증가. 마지막 주기 -0.125",
+        "repeat": 6,
+        "expect": [
+          {
+            "out": "mode",
+            "eq": "FAULT"
+          },
+          {
+            "out": "target_accel",
+            "in": [
+              -0.875,
+              -0.125
+            ],
+            "tol": 1e-05,
+            "req": "REQ-ACC-027"
+          }
+        ],
+        "expect_last": [
+          {
+            "out": "target_accel",
+            "eq": -0.125,
+            "tol": 1e-05,
+            "req": "REQ-ACC-027"
+          }
+        ]
+      },
+      {
+        "note": "8번째 주기에 0.0 도달",
+        "expect": [
+          {
+            "out": "target_accel",
+            "eq": 0.0,
+            "tol": 1e-05,
+            "req": "REQ-ACC-027"
+          }
+        ]
+      },
+      {
+        "note": "해제 종료 후에는 releasing이 아니므로 0.0 유지",
+        "repeat": 3,
+        "expect": [
+          {
+            "out": "mode",
+            "eq": "FAULT"
+          },
+          {
+            "out": "target_accel",
+            "eq": 0.0,
+            "tol": 1e-05,
+            "req": "REQ-ACC-026"
+          }
+        ]
+      }
+    ]
+  }
+}

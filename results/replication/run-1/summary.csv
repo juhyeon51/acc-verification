@@ -1,0 +1,13 @@
+req_id,one_to_many,tagged_functions,gate1_remaining_lines,mutants,build_errors,base_tests,base_tests_passing_original,base_gate1_pass_rate,base_killed,base_mutation_score,ai_tests,ai_tests_passing_original,ai_gate1_pass_rate,ai_killed,ai_mutation_score
+REQ-ACC-004,False,1,1,3,0,3,3,1.0,1,0.3333,6,6,1.0,3,1.0
+REQ-ACC-005,False,1,0,13,1,3,3,판정 불가(항상 실행),13,1.0,6,6,판정 불가(항상 실행),12,0.9231
+REQ-ACC-007,False,1,1,2,0,3,3,0.6667,0,0.0,6,6,0.6667,2,1.0
+REQ-ACC-010,False,1,1,4,0,3,3,0.3333,4,1.0,7,7,0.5714,4,1.0
+REQ-ACC-011,False,1,0,2,0,3,3,판정 불가(항상 실행),2,1.0,5,5,판정 불가(항상 실행),2,1.0
+REQ-ACC-013,False,1,1,7,0,3,3,1.0,5,0.7143,6,6,0.8333,7,1.0
+REQ-ACC-016,False,1,0,11,0,3,3,판정 불가(항상 실행),6,0.5455,8,8,판정 불가(항상 실행),9,0.8182
+REQ-ACC-023,True,1,0,0,0,3,3,판정 불가(항상 실행),0,,5,5,판정 불가(항상 실행),0,
+REQ-ACC-025,True,2,0,4,0,4,4,판정 불가(항상 실행),3,0.75,5,5,판정 불가(항상 실행),2,0.5
+REQ-ACC-027,True,4,5,27,0,4,4,1.0,16,0.5926,0,0,,,
+REQ-ACC-031,False,1,2,13,0,3,3,1.0,10,0.7692,5,5,1.0,11,0.8462
+REQ-ACC-034,True,3,3,13,0,3,3,1.0,9,0.6923,6,6,1.0,12,0.9231

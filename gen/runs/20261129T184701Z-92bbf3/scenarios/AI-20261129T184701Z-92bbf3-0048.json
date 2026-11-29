@@ -1,0 +1,127 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T184701Z-92bbf3-0048",
+  "title": "고지 창 안에서 ACTIVE로 복귀하면 고지가 false가 되고 재진입 시 새 40주기 창이 시작된다",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-031"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 15.0,
+    "v_set": 15.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 50.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    },
+    {
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        }
+      ]
+    },
+    {
+      "note": "첫 진입 주기 k부터 3주기 true",
+      "in": {
+        "v_ego": 5.0
+      },
+      "repeat": 3,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        },
+        {
+          "out": "deactivation_notice",
+          "eq": true,
+          "req": "REQ-ACC-031"
+        }
+      ]
+    },
+    {
+      "note": "창 안에서 SET으로 ACTIVE 복귀. mode가 ACTIVE인 주기이므로 false (직전 해제로 a_prev는 0)",
+      "in": {
+        "v_ego": 15.0
+      },
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        },
+        {
+          "out": "deactivation_notice",
+          "eq": false,
+          "req": "REQ-ACC-031"
+        }
+      ]
+    },
+    {
+      "note": "다시 v_ego 5.0: 새 진입 주기가 새 k가 되어 40주기 true (처음 창 끝을 넘어서도 유지)",
+      "in": {
+        "v_ego": 5.0
+      },
+      "repeat": 40,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        },
+        {
+          "out": "deactivation_notice",
+          "eq": true,
+          "req": "REQ-ACC-031"
+        }
+      ]
+    },
+    {
+      "note": "새 k+40에서 false",
+      "repeat": 3,
+      "expect": [
+        {
+          "out": "deactivation_notice",
+          "eq": false,
+          "req": "REQ-ACC-031"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T184701Z-92bbf3",
+      "req_id": "REQ-ACC-031",
+      "index": 2,
+      "ai_id": ""
+    }
+  }
+}

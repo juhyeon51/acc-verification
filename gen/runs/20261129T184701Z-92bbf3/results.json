@@ -1,0 +1,625 @@
+{
+  "run_id": "20261129T184701Z-92bbf3",
+  "records": [
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0001",
+      "req_id": "REQ-ACC-004",
+      "verifies": [
+        "REQ-ACC-004"
+      ],
+      "outcome": "pass",
+      "cycles": 7,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0002",
+      "req_id": "REQ-ACC-004",
+      "verifies": [
+        "REQ-ACC-004"
+      ],
+      "outcome": "pass",
+      "cycles": 8,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0003",
+      "req_id": "REQ-ACC-004",
+      "verifies": [
+        "REQ-ACC-004"
+      ],
+      "outcome": "pass",
+      "cycles": 8,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0004",
+      "req_id": "REQ-ACC-004",
+      "verifies": [
+        "REQ-ACC-004"
+      ],
+      "outcome": "pass",
+      "cycles": 6,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0005",
+      "req_id": "REQ-ACC-004",
+      "verifies": [
+        "REQ-ACC-004"
+      ],
+      "outcome": "pass",
+      "cycles": 5,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0006",
+      "req_id": "REQ-ACC-005",
+      "verifies": [
+        "REQ-ACC-005"
+      ],
+      "outcome": "pass",
+      "cycles": 8,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0007",
+      "req_id": "REQ-ACC-005",
+      "verifies": [
+        "REQ-ACC-005"
+      ],
+      "outcome": "pass",
+      "cycles": 6,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0008",
+      "req_id": "REQ-ACC-005",
+      "verifies": [
+        "REQ-ACC-005"
+      ],
+      "outcome": "pass",
+      "cycles": 10,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0009",
+      "req_id": "REQ-ACC-005",
+      "verifies": [
+        "REQ-ACC-005"
+      ],
+      "outcome": "pass",
+      "cycles": 7,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0010",
+      "req_id": "REQ-ACC-005",
+      "verifies": [
+        "REQ-ACC-005"
+      ],
+      "outcome": "pass",
+      "cycles": 7,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0011",
+      "req_id": "REQ-ACC-007",
+      "verifies": [
+        "REQ-ACC-007"
+      ],
+      "outcome": "pass",
+      "cycles": 9,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0012",
+      "req_id": "REQ-ACC-007",
+      "verifies": [
+        "REQ-ACC-007"
+      ],
+      "outcome": "pass",
+      "cycles": 7,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0013",
+      "req_id": "REQ-ACC-007",
+      "verifies": [
+        "REQ-ACC-007"
+      ],
+      "outcome": "pass",
+      "cycles": 13,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0014",
+      "req_id": "REQ-ACC-007",
+      "verifies": [
+        "REQ-ACC-007",
+        "REQ-ACC-016"
+      ],
+      "outcome": "pass",
+      "cycles": 7,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0015",
+      "req_id": "REQ-ACC-007",
+      "verifies": [
+        "REQ-ACC-007",
+        "REQ-ACC-016"
+      ],
+      "outcome": "pass",
+      "cycles": 8,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0016",
+      "req_id": "REQ-ACC-010",
+      "verifies": [
+        "REQ-ACC-010"
+      ],
+      "outcome": "pass",
+      "cycles": 8,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0017",
+      "req_id": "REQ-ACC-010",
+      "verifies": [
+        "REQ-ACC-010"
+      ],
+      "outcome": "pass",
+      "cycles": 8,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0018",
+      "req_id": "REQ-ACC-010",
+      "verifies": [
+        "REQ-ACC-010"
+      ],
+      "outcome": "pass",
+      "cycles": 7,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0019",
+      "req_id": "REQ-ACC-010",
+      "verifies": [
+        "REQ-ACC-010"
+      ],
+      "outcome": "pass",
+      "cycles": 5,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0020",
+      "req_id": "REQ-ACC-010",
+      "verifies": [
+        "REQ-ACC-010",
+        "REQ-ACC-016"
+      ],
+      "outcome": "pass",
+      "cycles": 5,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0021",
+      "req_id": "REQ-ACC-011",
+      "verifies": [
+        "REQ-ACC-011"
+      ],
+      "outcome": "pass",
+      "cycles": 12,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0022",
+      "req_id": "REQ-ACC-011",
+      "verifies": [
+        "REQ-ACC-011"
+      ],
+      "outcome": "pass",
+      "cycles": 7,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0023",
+      "req_id": "REQ-ACC-011",
+      "verifies": [
+        "REQ-ACC-011"
+      ],
+      "outcome": "pass",
+      "cycles": 22,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0024",
+      "req_id": "REQ-ACC-011",
+      "verifies": [
+        "REQ-ACC-011"
+      ],
+      "outcome": "pass",
+      "cycles": 12,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0025",
+      "req_id": "REQ-ACC-011",
+      "verifies": [
+        "REQ-ACC-011"
+      ],
+      "outcome": "pass",
+      "cycles": 12,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0026",
+      "req_id": "REQ-ACC-013",
+      "verifies": [
+        "REQ-ACC-013"
+      ],
+      "outcome": "pass",
+      "cycles": 5,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0027",
+      "req_id": "REQ-ACC-013",
+      "verifies": [
+        "REQ-ACC-013"
+      ],
+      "outcome": "pass",
+      "cycles": 5,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0028",
+      "req_id": "REQ-ACC-013",
+      "verifies": [
+        "REQ-ACC-013"
+      ],
+      "outcome": "pass",
+      "cycles": 5,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0029",
+      "req_id": "REQ-ACC-013",
+      "verifies": [
+        "REQ-ACC-013"
+      ],
+      "outcome": "pass",
+      "cycles": 4,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0030",
+      "req_id": "REQ-ACC-013",
+      "verifies": [
+        "REQ-ACC-013"
+      ],
+      "outcome": "pass",
+      "cycles": 5,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0031",
+      "req_id": "REQ-ACC-016",
+      "verifies": [
+        "REQ-ACC-016",
+        "REQ-ACC-004"
+      ],
+      "outcome": "pass",
+      "cycles": 8,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0032",
+      "req_id": "REQ-ACC-016",
+      "verifies": [
+        "REQ-ACC-016",
+        "REQ-ACC-013",
+        "REQ-ACC-015"
+      ],
+      "outcome": "pass",
+      "cycles": 7,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0033",
+      "req_id": "REQ-ACC-016",
+      "verifies": [
+        "REQ-ACC-016",
+        "REQ-ACC-007",
+        "REQ-ACC-008",
+        "REQ-ACC-010"
+      ],
+      "outcome": "pass",
+      "cycles": 6,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0034",
+      "req_id": "REQ-ACC-016",
+      "verifies": [
+        "REQ-ACC-016",
+        "REQ-ACC-010"
+      ],
+      "outcome": "pass",
+      "cycles": 7,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0035",
+      "req_id": "REQ-ACC-016",
+      "verifies": [
+        "REQ-ACC-016",
+        "REQ-ACC-005",
+        "REQ-ACC-006"
+      ],
+      "outcome": "pass",
+      "cycles": 4,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0036",
+      "req_id": "REQ-ACC-023",
+      "verifies": [
+        "REQ-ACC-023"
+      ],
+      "outcome": "pass",
+      "cycles": 44,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0037",
+      "req_id": "REQ-ACC-023",
+      "verifies": [
+        "REQ-ACC-023"
+      ],
+      "outcome": "pass",
+      "cycles": 41,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0038",
+      "req_id": "REQ-ACC-023",
+      "verifies": [
+        "REQ-ACC-023"
+      ],
+      "outcome": "pass",
+      "cycles": 31,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0039",
+      "req_id": "REQ-ACC-023",
+      "verifies": [
+        "REQ-ACC-023"
+      ],
+      "outcome": "pass",
+      "cycles": 41,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0040",
+      "req_id": "REQ-ACC-023",
+      "verifies": [
+        "REQ-ACC-023"
+      ],
+      "outcome": "pass",
+      "cycles": 26,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0041",
+      "req_id": "REQ-ACC-025",
+      "verifies": [
+        "REQ-ACC-025"
+      ],
+      "outcome": "pass",
+      "cycles": 14,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0042",
+      "req_id": "REQ-ACC-025",
+      "verifies": [
+        "REQ-ACC-025"
+      ],
+      "outcome": "pass",
+      "cycles": 11,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0043",
+      "req_id": "REQ-ACC-025",
+      "verifies": [
+        "REQ-ACC-025"
+      ],
+      "outcome": "pass",
+      "cycles": 9,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0044",
+      "req_id": "REQ-ACC-025",
+      "verifies": [
+        "REQ-ACC-025",
+        "REQ-ACC-034"
+      ],
+      "outcome": "pass",
+      "cycles": 29,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0045",
+      "req_id": "REQ-ACC-025",
+      "verifies": [
+        "REQ-ACC-025",
+        "REQ-ACC-009"
+      ],
+      "outcome": "pass",
+      "cycles": 10,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0046",
+      "req_id": "REQ-ACC-031",
+      "verifies": [
+        "REQ-ACC-031"
+      ],
+      "outcome": "pass",
+      "cycles": 49,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0047",
+      "req_id": "REQ-ACC-031",
+      "verifies": [
+        "REQ-ACC-031"
+      ],
+      "outcome": "pass",
+      "cycles": 49,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0048",
+      "req_id": "REQ-ACC-031",
+      "verifies": [
+        "REQ-ACC-031"
+      ],
+      "outcome": "pass",
+      "cycles": 49,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0049",
+      "req_id": "REQ-ACC-031",
+      "verifies": [
+        "REQ-ACC-031"
+      ],
+      "outcome": "pass",
+      "cycles": 45,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0050",
+      "req_id": "REQ-ACC-031",
+      "verifies": [
+        "REQ-ACC-031"
+      ],
+      "outcome": "pass",
+      "cycles": 14,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0051",
+      "req_id": "REQ-ACC-034",
+      "verifies": [
+        "REQ-ACC-034"
+      ],
+      "outcome": "pass",
+      "cycles": 6,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0052",
+      "req_id": "REQ-ACC-034",
+      "verifies": [
+        "REQ-ACC-034"
+      ],
+      "outcome": "pass",
+      "cycles": 33,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0053",
+      "req_id": "REQ-ACC-034",
+      "verifies": [
+        "REQ-ACC-034"
+      ],
+      "outcome": "pass",
+      "cycles": 7,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0054",
+      "req_id": "REQ-ACC-034",
+      "verifies": [
+        "REQ-ACC-034",
+        "REQ-ACC-009"
+      ],
+      "outcome": "pass",
+      "cycles": 7,
+      "error": null,
+      "failures": []
+    },
+    {
+      "test_id": "AI-20261129T184701Z-92bbf3-0055",
+      "req_id": "REQ-ACC-034",
+      "verifies": [
+        "REQ-ACC-034"
+      ],
+      "outcome": "pass",
+      "cycles": 3,
+      "error": null,
+      "failures": []
+    }
+  ]
+}

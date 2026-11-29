@@ -1,0 +1,127 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T184701Z-92bbf3-0044",
+  "title": "허용 구간이 비는 경우: 직전 강한 감속에서 v_ego가 올라 D_max가 줄면 -D_max로 클램프",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-025",
+    "REQ-ACC-034"
+  ],
+  "origin": "ai",
+  "meta": {
+    "계산": "v_ego=10: D_max=4.5, da_max=0.2083333333. dv=-10, c=10 → TTC=1 < 2.5 → imminent가 계속 성립하여 REQ-ACC-034로 매 주기 da_max씩 감속이 커지고 22주기째 -4.5에서 포화된다. 이후 v_ego=20: D_max=3.5. imminent 해제 → accel_inhibit 아님, a_ref=a_prev=-4.5. I=[-4.7083,-4.2917]∩[-3.5,2.0]=∅ → target_accel=clamp(-4.5,-3.5,2.0)=-3.5",
+    "generation": {
+      "run_id": "20261129T184701Z-92bbf3",
+      "req_id": "REQ-ACC-025",
+      "index": 3,
+      "ai_id": "ACC-025-D"
+    }
+  },
+  "defaults": {
+    "v_ego": 10.0,
+    "v_set": 30.0,
+    "lead_detected": true,
+    "range_valid": true,
+    "c": 10.0,
+    "dv": -10.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스: 첫 ACTIVE 주기부터 충돌 임박. a_ref=0이므로 구간은 [-da_max, 0]",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW",
+          "req": "REQ-ACC-012"
+        },
+        {
+          "out": "target_accel",
+          "in": [
+            -0.2083333333,
+            0.0
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    },
+    {
+      "note": "임박 상태 25주기 유지: 모든 주기에서 -D_max(-4.5)와 0 사이. 마지막에는 -4.5에서 포화",
+      "repeat": 25,
+      "expect": [
+        {
+          "out": "target_accel",
+          "in": [
+            -4.5,
+            0.0
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ],
+      "expect_last": [
+        {
+          "out": "target_accel",
+          "eq": -4.5,
+          "req": "REQ-ACC-034"
+        }
+      ]
+    },
+    {
+      "note": "v_ego를 20으로 올리고 선행차를 멀리 두어 imminent 해제. 허용 구간이 비므로 a_ref(-4.5)에 가장 가까운 한계값 -3.5",
+      "in": {
+        "v_ego": 20.0,
+        "c": 100.0,
+        "dv": 0.0
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        },
+        {
+          "out": "target_accel",
+          "eq": -3.5,
+          "req": "REQ-ACC-025"
+        }
+      ]
+    },
+    {
+      "note": "다음 주기: a_ref=-3.5, I=[-3.625,-3.375]∩[-3.5,2]=[-3.5,-3.375]",
+      "expect": [
+        {
+          "out": "target_accel",
+          "in": [
+            -3.5,
+            -3.375
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    }
+  ]
+}

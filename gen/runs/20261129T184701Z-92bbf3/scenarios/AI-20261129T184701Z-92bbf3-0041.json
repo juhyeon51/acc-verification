@@ -1,0 +1,112 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T184701Z-92bbf3-0041",
+  "title": "속도 제어 진입 직후 가속도 증가가 주기당 da_max 이내로 제한된다",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-025"
+  ],
+  "origin": "ai",
+  "meta": {
+    "계산": "v_ego=10 → J_max=25/6, da_max=J_max×0.05=0.2083333333, A_max=3.3333. 선행차 없음, 비억제. 첫 ACTIVE 주기의 a_prev=0 (STANDBY 출력 0.0)",
+    "generation": {
+      "run_id": "20261129T184701Z-92bbf3",
+      "req_id": "REQ-ACC-025",
+      "index": 0,
+      "ai_id": "ACC-025-A"
+    }
+  },
+  "defaults": {
+    "v_ego": 10.0,
+    "v_set": 30.0,
+    "lead_detected": false,
+    "range_valid": false,
+    "c": 0.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스: 첫 ACTIVE 주기. a_ref=0이므로 허용 구간은 [-da_max, +da_max]. a_speed=8이 요구되어도 da_max를 넘지 못한다",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        },
+        {
+          "out": "target_accel",
+          "in": [
+            -0.2083333333,
+            0.2083333333
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    },
+    {
+      "note": "두 번째 ACTIVE 주기: 누적해서 2×da_max 이내",
+      "expect": [
+        {
+          "out": "target_accel",
+          "in": [
+            -0.4166666667,
+            0.4166666667
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    },
+    {
+      "note": "세 번째 ACTIVE 주기: 누적해서 3×da_max 이내",
+      "expect": [
+        {
+          "out": "target_accel",
+          "in": [
+            -0.625,
+            0.625
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    },
+    {
+      "note": "4~13번째 ACTIVE 주기: 어느 주기에도 13×da_max를 넘지 않는다",
+      "repeat": 10,
+      "expect": [
+        {
+          "out": "target_accel",
+          "in": [
+            -2.7083333333,
+            2.7083333333
+          ],
+          "req": "REQ-ACC-025"
+        }
+      ]
+    }
+  ]
+}

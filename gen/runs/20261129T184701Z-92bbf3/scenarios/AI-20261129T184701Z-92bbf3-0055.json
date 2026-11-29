@@ -1,0 +1,86 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T184701Z-92bbf3-0055",
+  "title": "활성화 주기에 이미 imminent 이면 같은 주기에 감속 증가, v_ego=12 의 속도 의존 da_max",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-034"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 12.0,
+    "v_set": 30.0,
+    "lead_detected": true,
+    "range_valid": true,
+    "c": 10.0,
+    "dv": -5.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스. 입력은 타당하므로 대기 진입, OFF/STANDBY 에서는 목표 가속도 0",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.0
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스로 활성화되는 주기. v_ego=12 에서 J_max=5-2.5*7/15=3.83333, da_max=0.19166667. TTC=10/5=2.0 < 2.5 이므로 imminent. a_prev=0 이므로 -0.19166667",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW",
+          "req": "REQ-ACC-012"
+        },
+        {
+          "out": "target_accel",
+          "eq": -0.19166667,
+          "req": "REQ-ACC-034"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스 종료 후에도 ACTIVE 유지. 두 번째 감속 증가 -0.38333333",
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_FOLLOW"
+        },
+        {
+          "out": "target_accel",
+          "eq": -0.38333333,
+          "req": "REQ-ACC-034"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T184701Z-92bbf3",
+      "req_id": "REQ-ACC-034",
+      "index": 4,
+      "ai_id": ""
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T184701Z-92bbf3-0011",
+  "title": "ACTIVE_SPEED에서 운전자 브레이크를 밟으면 같은 주기에 STANDBY",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-007"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 25.0,
+    "lead_detected": false,
+    "range_valid": true,
+    "c": 50.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "ON 펄스: 자가 테스트 통과로 STANDBY",
+      "pulse": {
+        "btn_on": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-001"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스: 선행차 없음, v_ego 20 > v_low 이므로 ACTIVE_SPEED로 활성화",
+      "pulse": {
+        "btn_set": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED",
+          "req": "REQ-ACC-005"
+        }
+      ]
+    },
+    {
+      "note": "브레이크 없이 ACTIVE_SPEED 유지",
+      "repeat": 3,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "ACTIVE_SPEED"
+        }
+      ]
+    },
+    {
+      "note": "브레이크를 밟은 첫 주기에 STANDBY. 시스템 주도 종료가 아니므로 target_accel은 0.0",
+      "in": {
+        "driver_brake": true
+      },
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY",
+          "req": "REQ-ACC-007"
+        },
+        {
+          "out": "target_accel",
+          "eq": 0.0,
+          "req": "REQ-ACC-026"
+        },
+        {
+          "out": "fault_indicator",
+          "eq": false,
+          "req": "REQ-ACC-030"
+        }
+      ]
+    },
+    {
+      "note": "브레이크를 계속 밟고 있어도 STANDBY 유지",
+      "repeat": 3,
+      "expect": [
+        {
+          "out": "mode",
+          "eq": "STANDBY"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T184701Z-92bbf3",
+      "req_id": "REQ-ACC-007",
+      "index": 0,
+      "ai_id": ""
+    }
+  }
+}

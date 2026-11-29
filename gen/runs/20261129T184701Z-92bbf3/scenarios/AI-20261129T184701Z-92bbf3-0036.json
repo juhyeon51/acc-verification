@@ -1,0 +1,77 @@
+{
+  "format": "scenario/1",
+  "id": "AI-20261129T184701Z-92bbf3-0036",
+  "title": "고속(20 m/s)에서 큰 속도 오차로 가속해도 target_accel이 2.0 이하",
+  "target": "acc",
+  "verifies": [
+    "REQ-ACC-023"
+  ],
+  "origin": "ai",
+  "defaults": {
+    "v_ego": 20.0,
+    "v_set": 40.0,
+    "lead_detected": false,
+    "range_valid": false,
+    "c": 0.0,
+    "dv": 0.0,
+    "driver_brake": false,
+    "accel_override": false,
+    "btn_on": false,
+    "btn_off": false,
+    "btn_set": false,
+    "btn_cancel": false,
+    "btn_gap": false,
+    "sensor_valid": true,
+    "engine_fault": false,
+    "brake_fault": false
+  },
+  "steps": [
+    {
+      "note": "OFF 상태에서는 모든 주기에 A_max(v_ego=20) = 2.0 이하",
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "target_accel",
+          "le": 2.0,
+          "req": "REQ-ACC-023"
+        }
+      ]
+    },
+    {
+      "note": "ON 펄스로 STANDBY 진입",
+      "pulse": {
+        "btn_on": true
+      },
+      "repeat": 2,
+      "expect": [
+        {
+          "out": "target_accel",
+          "le": 2.0,
+          "req": "REQ-ACC-023"
+        }
+      ]
+    },
+    {
+      "note": "SET 펄스로 ACTIVE 진입 후 v_set과 v_ego의 차가 커서 가속 요구가 크다. 전 주기에서 2.0 이하여야 한다",
+      "pulse": {
+        "btn_set": true
+      },
+      "repeat": 40,
+      "expect": [
+        {
+          "out": "target_accel",
+          "le": 2.0,
+          "req": "REQ-ACC-023"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "generation": {
+      "run_id": "20261129T184701Z-92bbf3",
+      "req_id": "REQ-ACC-023",
+      "index": 0,
+      "ai_id": ""
+    }
+  }
+}

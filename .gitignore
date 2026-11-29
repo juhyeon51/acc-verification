@@ -32,3 +32,4 @@ gen/runs-toy/
 # Gate builds (traceability/gates.py)
 build-gates/
 build-explore/
+docs/poster/figures/.drawio-tmp/

@@ -1,0 +1,69 @@
+{
+ "started": "2026-11-30T02:59:19+00:00",
+ "finished": "2026-11-30T02:59:20+00:00",
+ "git": {
+  "head": "9cb8d63f6e28b24a5bf8d2d54d39ca4837d3c73d",
+  "dirty_paths": [
+   "case_materials.txt",
+   "case_materials2.txt",
+   "case_materials3.txt",
+   "results/explore/u27_m0146_trace/",
+   "tools/explore/u27/"
+  ]
+ },
+ "mutant": {
+  "id": "M0146",
+  "function": "src/acc.c::apply_rate_limit",
+  "targets": "REQ-ACC-025",
+  "operator": "AOR",
+  "line": "482",
+  "col": "49",
+  "original": "+",
+  "replacement": "-",
+  "killed_by_base": "BL-025-04(fail)",
+  "killed_by_ai": ""
+ },
+ "libs": {
+  "orig": "build-explore/u27/orig/libacc.so",
+  "mut": "build-explore/u27/M0146/libacc.so"
+ },
+ "verdicts": {
+  "AI-0041": {
+   "orig": "pass",
+   "mut": "pass"
+  },
+  "BL-025-04": {
+   "orig": "pass",
+   "mut": "fail"
+  }
+ },
+ "mutants_csv_view": {
+  "AI-0041_killed": false,
+  "BL-025-04_killed": true
+ },
+ "consistent": true,
+ "last_cycle": {
+  "AI-0041": {
+   "cycle": 20,
+   "v_ego": 20.0,
+   "da_max": 0.125,
+   "A_max": 2.0,
+   "D_max": 3.5,
+   "a_orig": 2.0,
+   "a_mut": -2.5,
+   "mode_diff_cycles": 0,
+   "first_a_diff_cycle": 1
+  },
+  "BL-025-04": {
+   "cycle": 32,
+   "v_ego": 20.0,
+   "da_max": 0.125,
+   "A_max": 2.0,
+   "D_max": 3.5,
+   "a_orig": 2.0,
+   "a_mut": -3.5,
+   "mode_diff_cycles": 0,
+   "first_a_diff_cycle": 1
+  }
+ }
+}

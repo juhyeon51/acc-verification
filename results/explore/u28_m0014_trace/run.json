@@ -1,0 +1,77 @@
+{
+ "started": "2026-11-30T11:04:47+00:00",
+ "finished": "2026-11-30T11:04:47+00:00",
+ "git": {
+  "head": "f45c22b9c14136526aeeadc866a3735bd2a1c278",
+  "dirty_paths": [
+   "case_materials.txt",
+   "case_materials2.txt",
+   "case_materials3.txt",
+   "results/explore/u28_m0014_trace/",
+   "tools/explore/u28/"
+  ]
+ },
+ "mutant": {
+  "id": "M0014",
+  "function": "src/acc.c::rule_off_button",
+  "targets": "REQ-ACC-004",
+  "operator": "LCR",
+  "line": "173",
+  "col": "33",
+  "original": "&&",
+  "replacement": "||",
+  "killed_by_base": "",
+  "killed_by_ai": "AI-20261126T152900Z-856565-0001(fail) AI-20261126T152900Z-856565-0002(fail) AI-20261126T152900Z-856565-0003(fail) AI-20261126T152900Z-856565-0004(fail) AI-20261126T152900Z-856565-0005(fail)"
+ },
+ "libs": {
+  "orig": "build-explore/u28/orig/libacc.so",
+  "mut": "build-explore/u28/M0014/libacc.so"
+ },
+ "verdicts": {
+  "BL-004-01": {
+   "orig": "pass",
+   "mut": "pass"
+  },
+  "AI-0001": {
+   "orig": "pass",
+   "mut": "fail"
+  }
+ },
+ "mutants_csv_view": {
+  "BL-004-01_killed": false,
+  "AI-0001_killed": true
+ },
+ "consistent": true,
+ "scenarios": {
+  "BL-004-01": {
+   "cycles": 3,
+   "fail_cycles": {
+    "orig": [],
+    "mut": []
+   },
+   "mode_diff_cycles": [
+    1
+   ],
+   "accel_diff_cycles": [
+    1
+   ]
+  },
+  "AI-0001": {
+   "cycles": 8,
+   "fail_cycles": {
+    "orig": [],
+    "mut": [
+     1,
+     2,
+     3
+    ]
+   },
+   "mode_diff_cycles": [
+    1,
+    2,
+    3
+   ],
+   "accel_diff_cycles": []
+  }
+ }
+}

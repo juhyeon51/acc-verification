@@ -193,3 +193,7 @@
 ### 봉인 후 탐색 U27: 결함 주입 M0146 주기별 궤적 (2026-11-30)
 
 - 목적: 발표 사례(M0146, REQ-ACC-025 상한 `a_ref + da_max` → `−`)의 수치 확인. RQ 판정에 쓰지 않는다. 대상은 AI-0041(못 잡음)과 BL-025-04(잡음) 2개다. M0146을 재생성해 mutants.csv와 일치를 확인하고 관문 ②와 같은 방식으로 `build-explore/u27/`에 빌드했다. 판정은 원본 둘 다 pass, M0146 AI-0041 pass·BL-025-04 fail로 mutants.csv와 같다. 결함 출력은 cycle 1부터 원본과 부호가 반대로 주기당 da_max씩 내려간다. AI-0041은 cycle 20에 −2.5로 기대 하한 −2.5에 정확히 닿아 통과한다. BL-025-04 마지막 주기(v_ego 20, D_max 3.5, A_max 2.0)의 결함 출력 −3.5는 −D_max이고, 원본 2.0은 A_max다(빈 허용 구간). Claude Code 수행. 결과: `results/explore/u27_m0146_trace/`, 스크립트: `tools/explore/u27/trace_m0146.py`
+
+### 봉인 후 탐색 U28: 결함 주입 M0014 주기별 모드 (2026-11-30)
+
+- 목적: 발표 사례(M0014, REQ-ACC-004 `rule_off_button` 173:33 `&&` → `||`)의 수치 확인. RQ 판정에 쓰지 않는다. 대상은 BL-004-01(못 잡음)과 AI-0001(잡음) 2개다. U27과 같은 방식으로 M0014를 재생성해 mutants.csv와 일치를 확인하고 `build-explore/u28/`에 빌드했다. 판정은 원본 둘 다 pass, M0014 BL-004-01 pass·AI-0001 fail로 mutants.csv와 같다. 결함은 직전 모드가 OFF가 아니면 버튼과 무관하게 OFF로 가서, ON 다음 주기(cycle 1)부터 OFF가 된다. BL-004-01은 cycle 1(SET)에서 원본 ACTIVE_SPEED·결함 OFF로 다르지만, 기대값이 원본도 OFF인 cycle 2에만 있어 통과한다. AI-0001은 cycle 1–3의 "STANDBY 유지" 기대(mode eq STANDBY)에서 실패한다. Claude Code 수행. 결과: `results/explore/u28_m0014_trace/`, 스크립트: `tools/explore/u28/trace_m0014.py`

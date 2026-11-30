@@ -1,0 +1,12 @@
+scenario,cycle,note,inputs,mode_orig,mode_mut,target_accel_orig,target_accel_mut,expect,pass_orig,pass_mut
+BL-004-01,0,,btn_on,STANDBY,STANDBY,0.0,0.0,none,,
+BL-004-01,1,,btn_set,ACTIVE_SPEED,OFF,0.125,0.0,none,,
+BL-004-01,2,,btn_off,OFF,OFF,0.0,0.0,mode eq OFF,True,True
+AI-0001,0,ON 펄스로 STANDBY 진입,btn_on,STANDBY,STANDBY,0.0,0.0,mode eq STANDBY,True,True
+AI-0001,1,STANDBY 유지 확인,none,STANDBY,OFF,0.0,0.0,mode eq STANDBY,True,False
+AI-0001,2,STANDBY 유지 확인,none,STANDBY,OFF,0.0,0.0,mode eq STANDBY,True,False
+AI-0001,3,STANDBY 유지 확인,none,STANDBY,OFF,0.0,0.0,mode eq STANDBY,True,False
+AI-0001,4,OFF 펄스: 누른 주기에 OFF,btn_off,OFF,OFF,0.0,0.0,mode eq OFF; target_accel eq 0.0,True,True
+AI-0001,5,펄스 종료 후에도 OFF 유지,none,OFF,OFF,0.0,0.0,mode eq OFF,True,True
+AI-0001,6,펄스 종료 후에도 OFF 유지,none,OFF,OFF,0.0,0.0,mode eq OFF,True,True
+AI-0001,7,펄스 종료 후에도 OFF 유지,none,OFF,OFF,0.0,0.0,mode eq OFF,True,True

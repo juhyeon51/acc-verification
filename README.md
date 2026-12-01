@@ -177,21 +177,31 @@ gcc, GNU Make, Cppcheck, Python 3, gcovr, pytest. 확인한 버전(gcc 13.3.0, G
 
 ### 설치와 전체 점검
 
+아래 순서대로 실행합니다. `make runner-build` 는 반드시 `make check` 보다 먼저 실행해야 합니다.
+
 ```bash
+# 1. 가상 환경과 의존성
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-make runner-build            # 새로 clone 한 폴더에서는 먼저 필요 (아래 알려진 문제 1)
+# 2. 러너용 라이브러리 build-runner/libacc.so 빌드 (기준 테스트가 사용)
+make runner-build
+
+# 3. 전체 점검 (관문 출력은 임시 폴더로)
 make check GATES_OUT=/tmp/acc-gates
+
+# 4. make check 가 gen-test 에서 멈추므로, 그 뒤의 자체 시험을 따로 실행 (아래 알려진 사항 2)
+make reqs-test runner-test toy-test
 ```
 
 `make check` 는 빌드, 정적 분석(`src/`, `traceability/csrc/`), 기준 테스트, 커버리지 보고, 그리고 관문·생성 스크립트·요구사항 로더·러너·장난감 대상의 자체 시험을 차례로 실행합니다. 관문 자체 시험(`gates-test`)은 임시 폴더만 쓰지만, 습관적으로 `GATES_OUT` 을 임시 폴더로 지정해 두는 것을 권합니다.
 
-**알려진 문제 (2026-12-02 새 폴더 재현에서 확인, 코드는 고치지 않음)**
+**알려진 사항 (2026-12-02 새 폴더 재현에서 확인)**
 
-1. 기준 테스트는 러너용 라이브러리 `build-runner/libacc.so` 를 씁니다([runner/targets/acc.target.json](runner/targets/acc.target.json)). `make check` 는 기준 테스트(`make test`) 전에 이것을 만들지 않으므로, 새로 clone 한 폴더에서 바로 실행하면 기준 테스트 38개가 "libacc.so not found"로 실패합니다. `make runner-build` 를 먼저 실행하면 41개(기준 38 + 연결 확인 예제 3)가 통과합니다. 같은 이유로 `make coverage` 보고에서 `src/acc.c` 는 0% 로 나옵니다(기준 테스트가 커버리지 빌드 `build/libacc.so` 를 쓰지 않음. 요구사항별 실행 경로는 관문 ①이 따로 측정함).
-2. `gen-test` 의 `test_unsealed_protocol_refuses_real_run` 1건이 실패하고 `make check` 가 거기서 멈춥니다. 이 시험은 `gen/protocol.json` 이 봉인되기 전 상태를 가정하는데, 프로토콜은 `7e64c98` 에서 봉인되었습니다. 이 시험은 가짜 클라이언트를 써서 API 를 부르지 않지만, `results/generation/` 에 미추적 CSV 파일 하나를 남기므로 지우십시오. 뒤의 시험은 `make reqs-test runner-test toy-test` 로 따로 돌릴 수 있습니다(모두 통과).
+1. **`make runner-build` 를 먼저 실행해야 하는 이유.** 기준 테스트는 러너용 라이브러리 `build-runner/libacc.so` 를 씁니다([runner/targets/acc.target.json](runner/targets/acc.target.json)). `make check` 는 기준 테스트(`make test`) 전에 이것을 만들지 않으므로, 새로 clone 한 폴더에서 2단계를 건너뛰면 기준 테스트 38개가 "libacc.so not found"로 실패합니다. 2단계를 거치면 41개(기준 38 + 연결 확인 예제 3)가 통과합니다. 같은 이유로 `make coverage` 보고에서 `src/acc.c` 는 0% 로 나옵니다(기준 테스트가 커버리지 빌드 `build/libacc.so` 를 쓰지 않음. 요구사항별 실행 경로는 관문 ①이 따로 측정함).
+2. **`gen-test` 의 실패 1건은 정상입니다.** `gen/tests/test_generate.py::test_unsealed_protocol_refuses_real_run` 은 실험 프로토콜(`gen/protocol.json`)이 봉인되기 전 상태, 즉 설정 덮어쓰기 없이 실행하면 생성 스크립트가 거부하던 상태를 가정합니다. 봉인(`c792042`)과 대상 요구사항 12개 기록(`7e64c98`) 뒤에는 스크립트가 거부하지 않고 끝까지 실행하므로, 이 시험이 실패하는 것이 정상입니다. 시험은 가짜 클라이언트를 써서 API 를 부르지 않으며, **실험 결과와 무관합니다.** 봉인된 생성 도구(`gen/`)를 바꾸지 않으려고 이 시험을 고치지 않았습니다. 이 시험 하나만 실패하고 `make check` 가 여기서 멈추므로, 4단계로 나머지 시험을 실행합니다(모두 통과).
+3. **2번 시험을 돌리면 미추적 파일이 생깁니다.** `results/generation/<실행 ID>.csv`(예: `results/generation/20261201T175508Z-8e0030.csv`) 하나가 생깁니다. 가짜 응답으로 만든 기록이라 실험 결과가 아닙니다. `git status` 로 확인한 뒤 지우십시오(커밋하지 마십시오).
 
 ### 관문 다시 실행하기
 
@@ -238,4 +248,4 @@ make gates BASE=tests/baseline/acc/scenarios \
   (`docs/`, `requirements/`, `results/`, `gen/runs/`, `gen/prompts/`, `tests/` 의 시나리오 JSON, 그림)
 - 위 목록으로 정해지지 않는 파일은 **코드는 MIT, 그 밖은 CC BY 4.0** 원칙을 따릅니다.
 
-ISO 15622, ISO 26262, KS 조항·표 번호는 참조용으로만 적었으며, 표준 문서 자체에 대한 권리는 각 권리자에게 있습니다. 이 저장소에는 표준 원문을 싣지 않았습니다.
+ISO 15622, ISO 26262, KS 조항·표 번호와 조항 확인을 위한 짧은 인용은 출처를 밝혀 참조용으로만 실었으며, 표준 문서 자체에 대한 권리는 각 권리자에게 있습니다. 표준 문서의 전문이나 표 전체는 싣지 않았습니다.

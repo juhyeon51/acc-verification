@@ -21,7 +21,7 @@ reports/*
 !reports/.gitkeep
 
 # 에디터
-.vscode/settings.json
+.vscode/
 # Per-test coverage spike output
 traceability/out/
 *:Zone.Identifier
@@ -34,3 +34,9 @@ build-gates/
 build-explore/
 docs/poster/figures/.drawio-tmp/
 build-replication/
+
+# All build output folders (build-runner/, build-toy/, ...)
+build-*/
+
+# Local case notes (not part of the repository)
+case_materials*.txt
